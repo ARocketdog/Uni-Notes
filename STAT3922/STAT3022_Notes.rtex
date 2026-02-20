@@ -1,0 +1,3985 @@
+\documentclass[colorful]{tufte-style-thesis}
+\usepackage{bchow}
+
+\author{Brendan Chow}
+\title{STAT3022/3922/4022}
+\subtitle{Applied Linear Models}
+\university{University of Sydney}
+\type{Notes}
+\date{Semester 1, 2025}
+
+%font
+\setmainfont{KpLight}[SmallCapsFeatures={Letters=SmallCaps},Numbers=Lowercase]
+\setsansfont{Gillius ADF}
+\setmonofont{DroidSansMono}
+\setmathfont{KpMath-Light.otf}[math-style=ISO,bold-style=TeX,StylisticSet={1,2,3,4},CharacterVariant={2,3,6}]
+
+\renewcommand{\familydefault}{\rmdefault}
+
+%image path
+\graphicspath{{./figure/}}
+
+%math operators
+\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator*{\se}{se}
+\DeclareMathOperator*{\SSF}{SS}
+\DeclareMathOperator*{\SST}{SST}
+\DeclareMathOperator*{\SSR}{SSR}
+\DeclareMathOperator*{\SSE}{SSE}
+\DeclareMathOperator*{\MSE}{MSE}
+\DeclareMathOperator*{\MSF}{MS}
+\DeclareMathOperator*{\MSR}{MSR}
+\DeclareMathOperator*{\rank}{rank}
+\DeclareMathOperator*{\df}{df}
+\DeclareMathOperator*{\trace}{trace}
+\DeclareMathOperator*{\cor}{Cor}
+
+
+%R
+\lstset{breaklines=true, showstringspaces=false, language=R, basicstyle={\ttfamily\color{myblue}}}
+<<setup, include=FALSE>>=
+library(knitr)
+library(kableExtra)
+library(tidyverse)
+library(GGally)
+library(skimr)
+library(multcomp)
+library(data.table)
+library(emmeans)
+library(lme4)
+library(lmerTest)
+library(showtext)
+font_add("KpRoman", 
+regular="C:\\texlive\\2025\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Light.otf", italic="C:\\texlive\\2025\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Italic.otf",
+bold="C:\\texlive\\2025\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Bold.otf")
+knitr::opts_chunk$set(
+comment = '', fig.dim=c(4,3), message = FALSE, echo = TRUE, tidy=TRUE, cache=TRUE, cache.path = 'cache/Notes/',fig.align='center', fig.path = 'figure/Notes_', echo = TRUE, fig.showtext = TRUE
+)
+options(replace.assign = TRUE, width=80, knitr.table.format = "latex")
+render_listings()
+@
+
+\begin{document}
+
+\maketitle
+
+\frontmatter
+\chapter{Abstract}
+Notes for \textsc{stat3022}, taken in Semester 1, 2025.
+\chapter{Acknowledgements}
+Based on the course materials by Linh Nghiem
+
+\tableofcontents
+%\listoffigures
+%\listoftables
+%\listoflistings
+
+\mainmatter
+%start document
+\chapter{Simple Linear Regression Model}\label{sec:1}
+\section{Model description}
+\subsection{Population model}
+\begin{itemize}
+	\item In the population, we have two variables in which one can be predicted or explained (\( Y \), a response or an outcome) from the other (\( X \), a covariant or predictor).
+	\item Assume the \blue{conditional mean} \( \expectCond{Y}{X=x} \) is linear in \( x \)
+	\[
+		\expectCond{Y}{X = x} = \beta_0 + \beta_1 x, 
+	\]
+	where \( \beta_0 \) is the \purple{intercept} and \( \beta_1 \) is the \purple{slope}.
+	\item Assume the \blue{conditional variance} \( \var(Y \mid X = x) \) is constant:
+	\[
+		\var(Y \mid X = x) = \sigma^2
+	\]
+\end{itemize}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\draw[<->] (0,4) node[above] {y} -- (0,0) -- (4,0) node[right] {x};
+		\def\betaZero{1.0}
+		\def\betaOne{0.5}
+		\draw[myblue,thick, domain=0:4] plot(\x, {\betaZero + \betaOne * \x}) node[right]{\( \expectCond{y}{X = x} = \beta_0 + \beta_1 x \)};
+		\node[left, myblue,thick] at (0,1) {\( \beta_0 \)};
+		\def\xOne{1}
+		\def\xTwo{3}
+		\def\yOne{\betaZero + \betaOne * \xOne}
+		\def\yTwo{\betaZero + \betaOne * \xTwo}
+		\draw[dashed, color=myred] (\xOne,0) -- (\xOne,\yOne);
+		\draw[dashed, color=mygreen] (\xTwo,0) -- (\xTwo,\yTwo);
+		\def\boxHalfHeight{0.5}
+		\filldraw[fill opacity=0.4, fill=myred, draw=myred] (\xOne-0.2,\yOne - 0.5) rectangle (\xOne+0.2 ,\yOne+0.5);
+		\filldraw[fill opacity=0.4, fill=mygreen, draw=mygreen] (\xTwo-0.2,\yTwo - 0.5) rectangle (\xTwo+0.2 ,\yTwo+0.5);
+	\end{tikzpicture}
+\end{figure}
+Equivalently we can write
+\[
+	Y = \beta_0 + \beta_1 X + \epsilon
+\]
+with \( \epsilon \) being a \gold{random noise} satisfying
+\begin{enumerate}
+	\item \( \epsilon \) is independent or at least uncorrelated of \( X \).
+	\item \( \expect{\epsilon} = 0 \)
+	\item \( \var(\epsilon) = \sigma^2 \)  
+\end{enumerate}
+This model is called the \gold{\textbf{simple linear regression model}}, or SLR. Finally in addition the assumptions above, if we assume
+\begin{enumerate}[resume]
+	\item \( \epsilon = \gaussian{0}{\sigma^{2}} \),
+\end{enumerate}
+then we have a \blue{\textbf{normal}} \gold{\textbf{SLR}}
+\subsection{Sample}
+\begin{itemize}
+	\item For SLR, we have 3 parameters of interest \( \beta_0, \beta_1 \) and \( \sigma^2 \).
+	\item Assume we have sample \( (x_i,y_i) \) from the above model:
+	\[
+		y_i = \beta_0 + \beta_1 + x_i + \epsilon_i, \ i = 1,\dotsc, n, \text{ where}
+	\]
+	\begin{enumerate}[label=(A\arabic*)]
+		\item \( \expect{\epsilon_i} = 0, \var(\epsilon_i) = \sigma^2 \); for normal SLR: \( \epsilon_i \sim \gaussian{0}{\sigma^{2}} \)
+		\item \( \epsilon_i \)'s are independent, or at least (A2') uncorrelated \( \cov(\epsilon_i,\epsilon_j) = 0 \), when \( i \neq j \)     
+	\end{enumerate}
+\end{itemize}
+\subsection{What do we want to do from the sample?}
+\begin{itemize}
+	\item Major problems:
+	\begin{enumerate}
+		\item Point estimate for \( \beta_0, \beta_1 \) and \( \sigma^2 \)
+		\item Interval estimate and hypothesis testing for \( \beta_0 \)  and \( \beta_1 \)
+		\item Prediction problems
+		\item Checking model assumptions and quality of models.
+	\end{enumerate}
+	\item As we condition on \( X \), we can treat \( x_i \) to be \gold{\textbf{fixed}} (\ie deterministic).
+	\begin{itemize}
+		\item Only \( \epsilon_i \) and \( y_i \) are random variables in the model. For example, with the normal SLR, we have \(  \epsilon_i \sim \gaussian{0}{\sigma^{2}} \) and \( y_i \sim \gaussian{\beta_0 + \beta_{1x_i}}{\sigma^2} \)   
+	\end{itemize}
+\end{itemize}
+
+\subsection{Sleep data}
+\begin{itemize}
+	\item It is of interest to know whether brain weight \( (Y) \) for different mammal species truly depends on body weight \( (X) \).
+	\item The sleep data contains observations of \( n = 62 \) species.
+\end{itemize}
+
+<<sleep1, include=FALSE>>=
+dat <- read_csv("data/sleep.csv")
+dat2 <- dat |> 
+  tidyr::gather("Type", "Weight", BodyWt:BrainWt) |> 
+  mutate(Type=gsub("Wt", "", Type))
+p <- dat |>
+  ggplot(aes(BodyWt, BrainWt)) + geom_point() +
+  theme_bw() + 
+  labs(x="Body Weight (kg)", y="Brain Weight (g)")
+par(mfrow = c(1, 2))
+p + labs(title = "Original scale") + theme(text = element_text(family = "KpRoman"))
+p + coord_trans(x ="log", y="log") + labs(title = "log scale") + theme(text = element_text(family = "KpRoman"))
+@
+\begin{figure*}[H]
+	\centering
+	\begin{subfigure}[t]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Notes_sleep1-1.pdf}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[t]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Notes_sleep1-2.pdf}
+	\end{subfigure}	
+\end{figure*}
+
+\section{Point Estimators}
+\subsection{Ordinary Least Square}
+\begin{itemize}
+	\item OLS estimators minimize the \gold{total square between the observations and the fitted line}
+	\begin{align*}
+		\mleft( \hat{\beta}_0, \hat{\beta}_1 \mright) &= \argmin_{b_0,b_1} Q (b_0,b_1)\\
+		&= \argmin_{b_0,b_1} \sum_{i=1}^{n} \mleft( y_i - b_0 - b_1 x_i \mright)^2
+	\end{align*}
+	\item Solution for this optimization problem is done using calculus
+	\item We differentiate \( Q \) with respect to these two parameters and set the first derivative to zero to obtain the \gold{\textbf{normal equations}}
+	\begin{align*}
+		\frac{\partial Q}{\partial b_0} &= -2 \sum_{i=1}^{n} (y_i - b_0 - b_1 x_i) = 0,\\
+		\frac{\partial Q}{\partial b_1} &= -2 \sum_{i=1}^{n} (y_i - b_0 - b_1 x_i) = 0
+	\end{align*}
+	\item Solving this system of equations gives
+	\[
+		\hat{\beta}_1 = \frac{S_{xy}}{S_{xx}}, \hat{\beta}_0 = \overbar{y} - \hat{\beta}_1 \overbar{x}
+	\]
+	with \( S_{xy} = \sum_{i=1}^{n} (x_i - \overbar{x})(y_i - \overbar{y}) = \sum_{i=1}^{n} (x_i - \overbar{x}) y_i \) and \( S_{xx} = \sum_{i=1}^{n} (x_i - \overbar{x})^2 \)  
+\end{itemize}
+
+\subsection{Relationship with correlation coefficient}
+The sample correlation coefficient between \( X \) and \( Y \) is
+\[
+	r_{xy} = \frac{\sum_{i=1}^{n} (x_i - \overbar{x})(y_i - \overbar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \overbar{x})^2}\sqrt{\sum_{i=1}^{n} (y_i - \overbar{y})^2}} = \frac{S_{xy}}{s_x s_y}
+\]
+where \( s_x = \sqrt{S_{xx}} \), and \( s_y = \sqrt{S_{yy}} = \sqrt{\sum_{i=1}^{n} (y_i - \overbar{y})^2} \). Then
+\[
+	S_{xy} = r_{xy} s_x s_y, \text{ so } \hat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{r_{xy} s_x s_y}{s_x^2} = r_{xy} \frac{s_y}{s_x}
+\]
+As a result, \red{\( \hat{\beta}_1 \) is positive (negative) if and only if \( r > 0 (r < 0) \)}, and \blue{\( \hat{\beta}_1 = 0 \) if and only if \( r = 0 \)}.
+
+Remember \( r_{xy} \) measures the strength and direction of the linear relationship between \( X \) and \( Y \), so
+\begin{itemize}
+	\item \( \hat{\beta}_1 \) is also a measure of the linear relationship between two variables \( X \) and \( Y \).
+	\item \( r_{xy} = 0 \) means \( X \) and \( Y \) does not mean \( X \) and \( Y \) do not have any relationship, it just means \( X \) and \( Y \) \green{do \textbf{not} have linear relationship}.
+	\item Hence, it is \blue{essential} to plot the data before fitting the SLR. 
+\end{itemize}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{different_correlation_coefficients.png}
+\end{figure}
+
+\subsection{Fitted line}
+\begin{itemize}
+	\item The equation of the fitted line is \( \hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x \) and \blue{fitted value} at \( x_i \) is \( \hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1 x_i \).
+	\item When \( x \) changes 1 (unit of \( x \)), \( y \) is expected/predicted to change \( \hat{\beta}_1 \) (unit of \( y \)) \gold{on average}.
+	\item When \( x=0 \), the value of \( y \) is estimated to be \( \hat{\beta}_0 \) (unit of \( y \))
+	\begin{itemize}
+		\item Consider whether \( x=0 \) makes sense or fall into the range of the data; if not, do not interpret the intercept.
+	\end{itemize}
+\end{itemize}
+
+\subsection{Sleep data}
+<<sleep2>>=
+# Manually computing the OLS estimate
+X <- log(dat$BodyWt)
+Y <- log(dat$BrainWt)
+xbar <- mean(X)
+ybar <- mean(Y)
+Sxx <- sum((X - xbar)^2)
+Syy <- sum((Y - ybar)^2)
+Sxy <- sum((X - xbar) * (Y - ybar))
+b1hat <- Sxy / Sxx
+# using correlation
+r <- cor(X, Y)
+b1hat.2 <- r * sqrt(Syy) / sqrt(Sxx)
+b0hat <- ybar - b1hat * xbar
+
+c(b1hat, b1hat.2, b0hat)
+
+# Verify the numerical results with the lm function
+fit.sleep <- lm(log(BrainWt) ~ log(BodyWt), data = dat)
+fit.sleep
+
+# adding fitted line to the plot
+ggplot(dat, aes(log(BodyWt), log(BrainWt))) +
+  geom_point() +
+  geom_smooth(
+    method = "lm", formula = "y ~ x",
+    se = FALSE, color = "#224099"
+  ) +
+  theme_bw() + 
+  theme(text = element_text(family = "KpRoman"))
+@
+
+\subsection{Properties of Least Square Estimator}
+We will prove the results on the expectation and the variance of the least square estimators in a more general setting of multiple linear regression later.
+\begin{itemize}
+	\item The least square estimators are \blue{unbiased}:
+	\[
+		\shortexpect \mleft( \hat{\beta}_0 \mright) = \beta_0, \shortexpect \mleft( \hat{\beta}_1 \mright) = \beta_1
+	\]
+	\item The variance of \( \hat{\beta}_0 \) and \( \hat{\beta}_1 \) are given by
+	\[
+		\var \mleft( \hat{\beta}_0 \mright) = \sigma^2 \mleft( \frac{1}{n} + \frac{\overbar{x}^2}{S_{xx}} \mright), \var\mleft( \hat{\beta}_1 \mright) = \frac{\sigma^2}{S_{xx}}.
+	\]
+	\item \( \hat{\beta}_0 \) and \( \hat{\beta}_1 \) correlated, except when \( \overbar{x} = 0 \).
+	\[
+		\cov\mleft( \overbar{y},\hat{\beta}_1 \mright) = 0;\ \cov\mleft( \hat{\beta}_0,\hat{\beta}_1 \mright) = -\frac{\overbar{x}\sigma^2}{S_{xx}}.
+	\]
+	\item Another important property of \( \hat{\beta}_0 \) and \( \hat{\beta}_1 \): they are \red{linear} in \( y \); \ie they are weighted sum of \( y_i, i=1,\dotsc,n \)
+	\begin{itemize}
+		\item This is referred to as the linear property of the estimator.
+		\item Note that they are not linear in \( x \).
+	\end{itemize}
+	\item Among all the linear and unbiased estimators, \( \hat{\beta}_0 \) and \( \hat{\beta}_1 \) have the smallest variance for \( \beta_0 \) and \( \beta_1 \) respectively.
+	\item Together, the least square estimate \( \mleft( \hat{\beta}_0, \hat{\beta}_1 \mright) \) is called the \blue{Best Linear Unbiased Estimator} (BLUE) for \( \mleft( \hat{\beta}_0, \hat{\beta}_1 \mright) \).
+	\begin{itemize}
+		\item ``Best'' = Minimum variance.
+	\end{itemize}
+\end{itemize}
+All the above properties are for the all SLR. If we assume \red{normal SLR model}, then \( \hat{\beta}_0 \) and \( \hat{\beta}_1 \) are \blue{bivariately} normally distributed:
+\[
+	\renewcommand\arraystretch{1.5}
+	\begin{bmatrix}
+		\hat{\beta}_0 \\
+		\hat{\beta}_1  \\
+	\end{bmatrix}
+	\sim
+	\gaussian
+	{\begin{bmatrix}
+		\hat{\beta}_0 \\
+		\hat{\beta}_1  \\
+	\end{bmatrix}}
+	{\sigma^2
+	\begin{bmatrix}
+		\mleft(\frac{1}{n} + \frac{\overbar{x}^2}{S_{xx}}\mright) & \frac{-\overbar{x}}{S_{xx}}  \\
+		\frac{-\overbar{x}}{S_{xx}} & \frac{1}{S_{xx}}  \\
+	\end{bmatrix}}
+\]
+In other words, for any constant \( c_0 \) and \( c_1 \), any linear combination \( V = c_0 \hat{\beta}_0 + c_1 \hat{\beta}_1 \) is normally distributed with mean and variance
+\begin{gather*}
+	\expect{V} = c_0 \beta_0 + c_1 \beta_1,\\
+	\var(V) = c^2_0 \var(\hat{\beta}_0) + c_1^2 \var(\hat{\beta}_1) + 2c_0 c_1 \cov\mleft( \hat{\beta}_0, \hat{\beta}_1 \mright)
+\end{gather*}
+
+\subsection{Estimating \texorpdfstring{\( \sigma^2 \)}{sigma \textsuperscript{2}}}
+\begin{itemize}
+	\item By model assumption (A2), all the error terms \( \epsilon_i \) have mean 0 and variance \( \sigma^2 \), so
+	\[
+		\sigma^2 = \expect{\epsilon_i^2}.
+	\]
+	\item However, we do not observer the error terms \( \epsilon_i \) directly, so we replace it by the residuals
+	\[
+		\gold{e_i = y_i = \hat{y}_i = y_i - \beta_0 - \beta_1 x_i}.
+	\]
+	\item \red{Any two residuals \( e_i \) and \( e_j \) \( (j \neq i) \) are correlated}. This is the main difference between residuals and error terms.
+	
+\end{itemize}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{estimating_sigma^2.png}
+\end{figure}
+
+\subsection{Properties of the residuals}
+Remember the normal equations for OLS estimates
+\[
+	\sum_{i=1}^{n} \gold{\mleft( y_i - \hat{\beta}_0 - \hat{\beta}_1 x_iy_i - \hat{\beta}_0 - \hat{\beta}_1 x_i \mright)} = 0, \sum_{i=1}^{n} \gold{\mleft( y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i \mright) x_i} = 0
+\]
+so we have
+\[
+	\red{\sum_{i=1}^{n} e_i = 0, \text{ and } \sum_{i=1}^{n} x_i e_i = 0}
+\]
+As a consequence,
+\[
+	\sum_{i=1}^{n} e_i \hat{y}_i = \sum_{i=1}^{n} e_i + \hat{\beta}_1 \sum_{i=1}^{n} e_i x_i = 0
+\]
+\subsection{Analysis of variance for SLR}
+Next we have
+\begin{align*}
+	\green{\sum_{i=1}^{n} (y_i - \overbar{y}^2)} &= \sum_{i=1}^{n} (y_i - \red{\overbar{y}_y - \hat{y}_i}) - \overbar{y}^2 \\
+	&= \purple{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2} + \blue{\sum_{i=1}^{n} (\hat{y}_i - \overbar{y})^2} + 2 \sum_{i=1}^{n} (y_i - \hat{y}_i)(\hat{y}_i - \overbar{y})
+\end{align*}
+The last term \( \sum_{i=1}^{n} (y_i - \hat{y}_i)(\hat{y}_i - y) = \sum_{i=1}^{n} e_i \hat{y}_i - y \sum_{i=1}^{n} e_i = 0 \), so
+\[
+	\tcbhighmath{\green{\sum_{i=1}^{n} (y_i - \overbar{y})^{2}} + \purple{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2} + \blue{\sum_{i=1}^{n} (\hat{y}_i - \overbar{y})^2}}
+\]
+Each term in the box has a specific interpretation:
+\begin{itemize}
+	\item \( \SST = \green{\sum_{i=1}^{n} (y_i - \overbar{y}^2)} = S_{yy} \): Sum of Squares Total, measuring total variation in the response \( y \) around its mean. 
+	\item \( \SSR = \blue{\sum_{i=1}^{n} (\hat{y}_i - \overbar{y})^2} \): Sum of Squares due to Regression, measuring part of variation in the response \( y \) can be attributed to the fact that the conditional mean response changes as \( x_i \) changes
+	\item \( \SSE = \purple{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2} \): Sum of Squares Errors, measuring part of variation in the response \( y \) can be attributed to the randomness or fluctuation around the conditional mean.
+\end{itemize}
+\begin{center}
+	SST = SSR + SSE
+\end{center}
+
+\subsection{Distributional properties}
+Furthermore, we can prove that
+\begin{align*}
+	\expect{\SSR} &= \sigma^2 + \beta_1^2 S_{xx}\\
+	\expect{\SSE} &= (n-2) \sigma^2\\
+	\expect{\SST} &= (n-1) \sigma^2 + \beta_1^2 S_{xx}
+\end{align*}
+The coefficients associated with \( \sigma^2 \) in the above expression are \gold{degrees of freedom} for the corresponding sum of squares.
+
+\subsection{Degrees of freedom (df)}
+\begin{itemize}
+	\item SST: \( n-1 \) degrees of freedom (df), roughly because the mean \( \overbar{y} \) is estimated from the data.
+	\item SSR: 1 df, roughly because only the slope controls it value.
+	\begin{itemize}
+		\item \( \hat{y}_i - \overbar{y} = \hat{\beta}_0 + \hat{\beta}_1 x_i - \mleft( \hat{\beta}_0 + \hat{\beta}_1 \overbar{x} \mright) = \hat{\beta}_1 \mleft( x_i - \overbar{x} \mright) \)
+		\item SSR \( = \beta_{1}^{2} \sum_{i=1}^{n} (x_i - \overbar{x})^{2} = \beta_1^{2} S_{xx} \).
+	\end{itemize}
+	\item SSE: \( n-2 \) df, roughly because we have to estimate \( \hat{\beta}_0 \) and \( \hat{\beta}_1 \) from the data.
+\end{itemize}
+A complete partitioning of variability:
+\begin{alignat*}{2}
+	\SST &= \SSR &&+ \SSE\\
+	(n-1) \text{ df } &= 1 \text{ df} &&+ (n-2) \text{ df}
+\end{alignat*}
+
+\subsection{Estimating \texorpdfstring{\( \sigma^2 \)}{sigma \textsuperscript{2}}}
+As a result, an unbiased estimate for \( \sigma^2 \) is
+\[
+	\sigma^2 = \frac{1}{n-2} \sum_{i=1}^{n} e_i^2 = \frac{1}{n-2} \SSE
+\]
+We also say we \blue{``lose 2 degrees of freedom''} when we estimate \( \sigma^2 \) from the estimated slope and intercept.
+<<sleep3>>=
+# fitted values, residuals, and anova
+n <- nrow(dat)
+yhat <- fitted.values(fit.sleep)
+e <- residuals(fit.sleep)
+SST <- Syy
+SSE <- sum(e^2)
+SSR <- b1hat^2 * Sxx
+sigmahat <- sqrt(SSE / (n - 2))
+
+c(SST, SSR, SSE)
+
+sigmahat
+sigma(fit.sleep)
+@
+
+\section{Inference}
+\subsection{Assumptions}
+Any inference (confidence interval and hypothesis testing) on the linear model is based on \blue{normality} assumption of the errors \( \epsilon_i \).
+\begin{itemize}
+	\item As a result, it is essential to perform whether normality is a reasonable assumption.
+	\item We will move on for now and come back with the issue of checking normality later.
+\end{itemize}
+
+\subsection{Confidence interval for \texorpdfstring{\( \beta_0 \)}{beta \textsubscript{0}} and \texorpdfstring{\( \beta_1 \)}{beta \textsubscript{1}}}
+Remember the sampling distribution of \( \hat{\beta}_0, \hat{\beta}_1 \) for normal SLR:
+\begin{gather*}
+	\hat{\beta}_0 \sim \gaussian{\beta_0}{\sigma^2 \mleft( \frac{1}{n} + \frac{\overbar{x}^2}{S_{xx}} \mright)}\\
+	\hat{\beta}_1 \sim \gaussian{\beta_1}{\frac{\sigma^2}{S_{xx}}}
+\end{gather*}
+We do not know \( \sigma^2 \), so we replace it by the estimate \( \hat{\sigma}^{2} \). Then the standard errors (se) for \( \hat{\beta}_0 \) and \( \hat{\beta}_1 \) are given by
+\[
+	\se \mleft( \hat{\beta}_0 \mright) = \sqrt{\sigma^{2} \mleft( \frac{1}{n} + \frac{\overbar{x}^2}{S_{xx}} \mright)}, \se \mleft( \hat{\beta}_1 \mright) = \sqrt{\frac{\hat{\sigma}^{2}}{S_{xx}}} 
+\]
+Hence, we form the ratio
+\[
+	T_0 = \frac{\hat{\beta}_0 - \beta_0}{\se \mleft( \hat{\beta}_0 \mright)} \sim t_{n-2}, T_1 = \frac{\hat{\beta}_1 - \beta_1}{\se \mleft( \hat{\beta}_1 \mright)} \sim t_{n-2}
+\]
+where \( t_d \) denotes the Student-t distribution with \( d \) df.
+
+Finally, a \( 100(1-\alpha) \% \) confidence interval for \( \beta_0 \) and \( \beta_1 \) are,
+\begin{align*}
+	\text{Intercept}: \quad &\hat{\beta}_0 \pm t_{n-2,1-\frac{\alpha}{2}} \se \left( \hat{\beta}_0 \right) \\
+	\text{Slope}: \quad &\hat{\beta}_1 \pm t_{n-2,1-\frac{\alpha}{2}} \se \left( \hat{\beta}_1 \right) \\
+\end{align*}   
+where \( t_{n-2,1-\frac{\alpha}{2}} \) is the \( (1-\frac{\alpha}{2}) \)-th quantile of a t-distribution with \( n-2 \) degrees of freedom.
+
+\subsection{Hypothesis testing}
+\begin{itemize}
+	\item Let \( \alpha \) be a given constant, and assume we want to test against \( H_0\colon \beta_j = a \).
+	\item Test statistic:
+	\[
+		T = \frac{\hat{\beta}_j - a}{\se \mleft( \hat{\beta}_j \mright)}
+	\]
+	Under \( H_0, T \sim t_{n-2} \) 
+	\begin{center}
+	\begin{tabular}{@{}llll@{}}
+	Alternative & \( H_1\colon \beta_j \neq a \) & \( H_1\colon \beta_j > a \) & \( H_1\colon \beta_j < a \) \\
+	p-value & \( 2\probaOf{t_{n-2} > \lvert T \rvert} \) & \( \probaOf{t_{n-2} > T} \) & \( \probaOf{t_{n-2} < T} \)
+	\end{tabular}
+	\end{center}
+	\item At significance level \( \alpha \), we reject \( H_0 \) if p-value \( < \alpha \).
+	\item If \( a = 0 \) and we reject \( H_0 \), we say \( \beta_j \) is significant.
+\end{itemize}
+
+\subsection{Summary of model fit in R}
+<<sleep4>>=
+summary(fit.sleep)
+summary(fit.sleep) |> broom::tidy()
+confint(fit.sleep)
+@
+
+\subsection{Another way to test \texorpdfstring{\( \beta_0 \)}{beta \textsubscript{0}} and \texorpdfstring{\( \beta_1 \)}{beta \textsubscript{1}}}
+We consider a particular case of the hypothesis tests above
+\[
+	H_0\colon \beta_1 = 0 \text{ vs } H_1\colon \beta_1 \neq 0
+\]
+Under \( H_1 \), we are assuming in general
+\begin{equation}
+	y_i = \beta_0 + \beta_1 x_i + \epsilon_i \tag{1}\label{eq:3.1}
+\end{equation}
+Under \( H_0 \) if \( \beta_1 = 0 \), then our model becomes
+\begin{equation}
+	y_i = \beta_0 + \epsilon_i \tag{2}\label{eq:3.2}
+\end{equation}
+We can see that model \ref{eq:3.2} is contained in model \ref{eq:3.1}, so essentially, we can view the above hypothesis testing as a \gold{model selection} problem.
+
+\subsection{Model selection}
+How to do model selection? The first idea is to \blue{compare the SSE after fitting the two models}.
+\begin{itemize}
+	\item We already know how to fit the model \ref{eq:3.1} under \( H_1 \) by OLS, so the sum of squared errors is \( \purple{\SSE (H_1) = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2} \), with \( \hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1 x_i \).
+	\item How to fit the model \ref{eq:3.2} under \( H_0 \)?
+	\begin{itemize}
+		\item Using the same OLS idea, we estimate \( \beta_0 \) by finding \( \hat{\beta}_0 \) that minimizes \( \sum_{i=1}^{n} (y_i - b_0)^{2} \). Similar derivations give \( \hat{\beta}_0 = \overbar{y} \).
+		\item Hence the sum of squared errors under \( H_0 \) is \( \gold{\SSE(H_0)= \sum_{i=1}^{n}(y_i - \overbar{y})^{2}} = \SST(H_1) \).
+	\end{itemize}
+	\item Since \( \SSE(H_0) = \SSE(H_1) + \SSR(H_1) \), the SSE of model under \( H_1 \) is never bigger than SSE of model under \( H_0 \).
+	\begin{itemize}
+		\item It can be proved that SSE of a bigger model \gold{\textbf{always}} is never bigger than that of any model contained in it.	
+	\end{itemize}
+	\item Nevertheless, the model under \( H_1 \) is \gold{more complex} tha the model under \( H_0 \) (\ie more parameters), so to favor \( H_1 \), we need the \( \SSE(H_1) \) to be \blue{significantly smaller} than \( \SSE(H_0) \).
+		\item Hence instead of comparing two SSEs, we want the ratio
+		\[
+			\frac{\SSE(H_0) - \SSE(H_1)}{\SSE(H_1)} = \frac{\SST(H_1) - \SSE(H_1)}{\SSE(H_1)} = \frac{\SSR(H_1)}{\SSE(H_1)}
+		\]
+		is big to favour \( H_1 \).
+\end{itemize}
+
+\subsection{Distributional properties under \texorpdfstring{\( H_0 \)}{H \textsubscript{0}}}
+\begin{itemize}
+	\item To quantify how big/small it is, we need to know distribution of this ratio under \( H_0 \).
+	\item Under \( H_0 \), we have \( \expect{\MSR}(H_1)= \sigma^2 \), and by the Cochran's theorem,
+	\[
+		\frac{\SSR(H_1)}{\sigma^2} \sim \chi^2_1
+	\]
+	\item Furthermore, we always have
+	\[
+		\frac{\SSE(H_1)}{\sigma^2} \sim \chi^2_{n-2}	
+	\]
+	\item We form the \( F \)-statistic
+	\[
+		F = \frac{\MSR(H_1)}{\MSE(H_1)} = \frac{\SSR(H_1)/1}{\SSE(H_1)/(n-2)} \sim F_{1,n-2}
+	\]
+	\begin{itemize}
+		\item Under \( H_0 \), \( \MSR(H_1) \thickapprox \MSE(H_1) \thickapprox \sigma^2 \), so \( F \thickapprox 1 \)
+		\item Under \( H_1 \), \( \MSR(H_1) > \MSE(H_1) \), so \( F > 1 \). 
+	\end{itemize}
+	\item We reject \( H_0\colon \beta_1 = 0 \) if \( F \) is large. More formally, we compute
+	\[
+		\text{p-value} = \probaOf{F_{1,n-2} > F} 
+	\]
+	and reject \( H_0 \) at significance level \( \alpha \) if p-value \( < \alpha \).
+\end{itemize}
+
+\subsection{Analysis of Variance (ANOVA)}
+The above analysis is summarized in the ANOVA table below:
+\begin{table}[H]
+	\centering
+	\begin{tabular}{@{}llllll@{}}
+		\toprule
+		& df & Sum Sq. & Mean Sq. & \( F \) value & \( \probaOf{> F} \) \\ \midrule
+		x & 1 & SSR & MSR & MSR/MSE & p-value  \\
+		Residuals & \( n-2 \) & SSE & MSE & & \\
+		\midrule
+		Total & \( n-1 \) & \( \SST \) & & & \\ \bottomrule
+	\end{tabular}
+\end{table}
+<<sleep5>>=
+anova(fit.sleep)
+
+@
+This F-statistic and p-value is also reported in the last line of the summary table.
+
+If we want to be more explicit:
+<<sleep6>>=
+fit.sleep.H0 <- lm(log(BrainWt) ~ 1, data = dat)
+anova(fit.sleep.H0, fit.sleep)
+@
+
+\subsection{General full-reduced model approach}
+\begin{itemize}
+	\item Step 1: Fit the reduced model under \( H_0 \) and the full model under \( H_1 \), obtain the sum of squared residuals, \( \SSE(H_0) \) and \( \SSE(H_1) \), and their df.
+	\begin{itemize}
+		\item \( df \) of each model = \( n-\# \) of estimated coefficients
+	\end{itemize}
+	\item Step 2: Obtain the test statistic
+	\[
+		F = \frac{\SSE(H_0) - \SSE(H_1)/\text{df}(H_0) - \text{df}(H_1)}{\SSE(H_1)/\text{df}(H_1)}
+	\]
+	Under \( H_0, F \sim F_{\text{df}(H_0)-\text{df}(H_1),\text{df}(H_1)} \), so
+	\[
+		\text{p-value} = \probaOf{F_{\text{df}(H_0)-\text{df}(H_1),\text{df}(H_1)} > F}
+	\]
+	\item Step 3: Reject \( H_0 \) if p-value \( < \alpha \).
+\end{itemize}
+
+\subsection{Relationship between t-test and F-test}
+Now, for testing \( \beta_1 = 0 \) vs \( \beta_1 \neq 0 \), we have two choices:
+\begin{enumerate}
+	\item t-test from estimation perspective: \( T = \frac{\hat{\beta}_1}{\se\mleft( \hat{\beta}_1 \mright)} \sim t_{n-2} \)
+	\item F-test from model selection perspective: \( F = \frac{\MSR}{\MSE} \sim F_{1,n-2} \)  
+\end{enumerate}  
+For this particular pair of hypotheses, they are exactly the same.
+\begin{itemize}
+	\item It can be proved that \( F = t^2 \), and \( t_{n-2}^{2} \overset{d}{=} F_{1,n-2} \). The p-value of the two tests will be exactly the same.
+	\item The \( t \)-test can be used for one-sided tests.
+	\item The \( F \)-test can be used to test hypotheses on more than one coefficient simultaneously. We will discuss it in multiple linear model.
+\end{itemize}
+All of the above also hold for testing \( \beta_0 = 0 \) vs \( \beta_0 \neq 0 \).
+
+\section{Prediction}
+\subsection{Prediction problem}
+Problem: given a set of new covariate value, say \( x = x_0 \), we want to \blue{\textbf{predict the value of the response and an associated interval estimate around this.}}
+\subsection{Two types of prediction}
+\begin{itemize}
+	\item \red{\textbf{On the regression line}}: we want to predict the mean response \( \shortexpect[y \mid x_0] \) (\ie the conditional expectation of \( y \) given \( X = x_0 \))
+	\[
+		y_0 = \shortexpect[y \mid x_0] = \beta_0 + \beta_1 x_0
+	\]
+	\begin{enumerate}[1.]
+		\item There is only \gold{\textbf{one}} source of variability due to the fact we have to estimate \( \beta_0 \) and \( \beta_1 \). 
+		\item Condition on \( x_0,y_0 \) is a \blue{fixed} quantity (non random).
+	\end{enumerate}
+	\item \green{\textbf{Off the regression line}}: we want to predict a actual observation of the response at the point \( x_0 \). Denote this new response to be \( y_0^\ast \).
+	\[
+		y_0^\ast = \beta_0 + \beta_1 x_0 + \epsilon_0
+	\]
+	For off the regression line predictions, there are \gold{\textbf{two}} sources of variation:
+	\begin{enumerate}
+		\item Variation due to the fact that we have to estimate \( \beta_0 \) and \( \beta_1 \).
+		\item Variation due to the random noise term \( \epsilon_0 \).
+	\end{enumerate}
+	So conditioning on \( x_0, y_0^\ast \) is still a \blue{\textbf{random}} variable.
+\end{itemize}
+
+\subsection{Confidence interval for the mean response}
+\begin{itemize}
+	\item Point estimate: substitute \( \hat{\beta}_0 \) and \( \hat{\beta}_1 \) and obtain \( \hat{y}_0 = \hat{\beta}_0 + \hat{\beta}_1 x_0 \).
+	\item Because \( \hat{\beta}_0 \) and \( \hat{\beta}_1 \) are unbiased for \( \beta_0 \) and \( \beta_1 \), the point estimate \( \hat{y}_0 \) is unbiased for \( y_0 \).
+	\item Now we compute the variance of \( \hat{y}_0 \):
+	\begin{align*}
+		\var( \hat{y}_0) &= \var(\hat{\beta}_0 + \hat{\beta}_1 x_0)\\
+		&= \var(\hat{\beta}_0) + x_0^2 \var\hat{\beta}_1) + 2x_0 \cov(\hat{\beta}_0, \hat{\beta}_1)\\
+		&= \sigma^2 \mleft( \frac{1}{n} + \frac{\overbar{x}^2}{S_{xx}} \mright) + \frac{\sigma^2 x_0^2}{S_{xx}} - \frac{2 \sigma^2 x_0 \overbar{x}}{S_{xx}}\\
+		&= \sigma^2 \mleft( \frac{1}{n} + \frac{(x_0 - \overbar{x})^2}{S_{xx}} \mright)
+	\end{align*}
+	\item Sampling distribution for normal SLR: \( \hat{y}_0 \sim \gaussian{y_0}{\var(\hat{y}_0)} \)
+	\item \( \var(\hat{y}_0) \) depends on \( \sigma^2 \) in to estimate it.
+	\[
+		\se(\hat{y}_0) = \hat{\sigma}^2\sqrt{ \frac{1}{n} + \frac{(x_0 - \overbar{x})^2}{S_{xx}}}
+	\]
+	\item This variance depends on how far the covariate value \( x_0 \) is from the mean covariate value \( \overbar{x} \) from the mean covariate value \( \overbar{x} \).
+	\item The further you are away from the center of the observed data, the more uncertainty you have regarding the prediction.
+\end{itemize}
+Finally, we also have
+\[
+	\frac{\hat{y}_0 - y_0}{\se(\hat{y}_0)} \sim t_{n-2}
+\]
+Therefore, the on the regression line prediction interval, or the \( 100(1-\alpha) \% \) confidence interval for the mean response is defined as
+\[
+	\hat{y}_0 \pm t_{n-2,1-\frac{\alpha}{2}} \hat{\sigma}^2\sqrt{ \frac{1}{n} + \frac{(x_0 - \overbar{x})^2}{S_{xx}}}
+\]
+Interpretation: On the long run, the conditional mean \( y_0 = \expectCond{y}{x_0} \) should line within this interval \( 100(1-\alpha) \% \) of the time.
+
+\subsection{Prediction interval for a new observation}
+Now we want to predict an actual observation of the response at the point \( x_0 \). Note that \( y_0^\ast = \hat{\beta}_0 + \hat{\beta}_1 x_0 \)
+\begin{itemize}
+	\item Point estimate is the same as before:
+	\[
+		\hat{y}_0^\ast = \hat{\beta}_0 + \hat{\beta}_1 x_0
+	\]
+	\item The key point is instead of looking at the sampling distribution of \( \hat{y}_0 \), \blue{, we look at the distribution of the random variable \( \hat{y}_0 - y_0^\ast \)}.
+\end{itemize}
+First we compute its expectation:
+\begin{align*}
+	\expect{\hat{y}_0 - y_0^\ast} &= \expect{\hat{\beta}_0} + \expect{\hat{\beta}_1}x_0 - \expect{\beta_0 + \beta_1 x_0 + \epsilon_0} \\
+	&= \beta_0 + \beta_1 x_0 - \beta_0 - \beta_1 x_0 - \underbrace{\expect{\epsilon_0}}_0 \\
+	&= \beta_0 + \beta_1 x_0 - \beta_0 - \beta_1 x_0 - 0 = 0
+\end{align*}
+so the mean of \( \hat{y}_0 \) is the same as the mean of \( y_0^\ast \).
+
+Now we compute its variance. Note that \( y_0^\ast \) and \( \hat{y}_0 \) are independent due to the fact that \( x_0 \) is a new observation. Hence,
+\begin{align*}
+	\var(y_0^\ast - \hat{y}_0) &= \var(y_0^\ast) + \var(\hat{y}_0)\\
+	&= \var(\epsilon_0) + \var(\hat{\beta}_0 + \hat{\beta}_1 x_0)\\
+	&= \sigma^2 + \sigma^2 \mleft( \frac{1}{n} + \frac{(x_0 - \overbar{x})^2}{S_{xx}} \mright)\\
+	&= \sigma^2 \mleft( 1 + \frac{1}{n} + \frac{(x_0 - \overbar{x})^2}{S_{xx}} \mright)
+\end{align*}
+Again, we can replace \( \sigma^2 \) by its estimates \( \hat{\sigma}^2 \) to obtain the standard error.
+\[
+	\se(y_0^\ast - \hat{y}_0) = \hat{\sigma}^2 \sqrt{1 + \frac{1}{n} + \frac{(x_0 - \overbar{x})^2}{S_{xx}}}
+\]
+Then
+\[
+	\frac{y_0^\ast - \hat{y}_0 - -}{\se(y_0^\ast - \hat{y}_0)} \sim t_{n-2}
+\]
+Hence, a \( 100(1-\alpha)\% \) prediction interval for a new observation is
+\[
+	\hat{y}_0^\ast \pm t_{n-2,1-\frac{\alpha}{2}} \hat{\sigma}^2 \sqrt{1 + \frac{1}{n} + \frac{(x_0 - \overbar{x})^2}{S_{xx}}}
+\]
+\subsection{Summary of Confidence Interval and Prediction Interval}
+At a new point \( x_0 \), confidence interval for the mean response is
+\[
+	\hat{y}_0 \pm t_{n-2,1-\frac{\alpha}{2}} \hat{\sigma}^2\sqrt{ \frac{1}{n} + \frac{(x_0 - \overbar{x})^2}{S_{xx}}}	
+\]
+while the prediction interval for a new observation is
+\[
+	\hat{y}_0^\ast \pm t_{n-2,1-\frac{\alpha}{2}} \hat{\sigma}^2 \sqrt{\gold{1} + \frac{1}{n} + \frac{(x_0 - \overbar{x})^2}{S_{xx}}}
+\]
+with \( \hat{y}_0 = \hat{\beta}_0 + \beta_1 x_0 \)
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{PI_vs_CI.png}
+\end{figure}
+The width of the prediction interval is always bigger than the width of the confidence interval to reflect the fact that \gold{there are two sources of variation for a new observation compared to one source of variation in the mean response}.
+
+\subsection{Sleep data}
+<<sleep7>>=
+ci <- predict(fit.sleep,
+  newdata = data.frame(BodyWt = 100),
+  interval = "confidence"
+)
+
+pi <- predict(fit.sleep,
+  newdata = data.frame(BodyWt = 100),
+  interval = "prediction"
+)
+
+ci
+pi
+# Converting back to original scale
+exp(ci)
+exp(pi)
+@
+
+\section{Quality of the fitted model}
+We can reject \( H_0\colon \beta_1 = 0 \) in favor of \( H_1\colon \beta_1 \neq 0 \) (by the \( t \) or \( F \) test) \gold{\textbf{but still have a model with a poor fit of the data}}.
+
+A large sample size may detect very trivial relationship, so statistical significance is not the end of the story!
+
+\subsection{Coefficient of determination \texorpdfstring{\( R^2 \)}{R\textsuperscript{2}}}
+\begin{itemize}
+	\item Since SST = SSR + SSE, so a measure of whether a linear model is a good fit is
+	\[
+		R^2 = \frac{\SSR}{\SST} = 1 - \frac{\SSE}{\SST}.
+	\]
+	\item Interpretation: \( R^2 \) tells us the proportion of variation in the response \( y \) that can be explained by the linear model (\ie the variation in the predictor \( x \)).
+	\item Note that \( 0 \leq R^2 \leq 1 \), and for SLR, we have \( R^2 = r^2_{xy} \). 
+\end{itemize}
+
+\subsection{Sleep data}
+In R, the coefficient of determination is reported in the summary table under the name ``Multiple R-squared''.
+
+About 92.08\% the variability in brain weight (in log scale) can be explained by the body weight (in log scale)
+<<sleep8>>=
+r <- cor(X, Y)
+r^2
+@
+
+\subsection{Coefficient of determination \texorpdfstring{\( R^2 \)}{R\textsuperscript{2}}}
+However, \gold{\textbf{having a high \( R^2 \) does not mean the linear model is correct}}. It just means the linear model is useful for prediction. On the other hand, a low \( R^2 \) means the linear model is not useful.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{r^2.png}
+\end{figure}
+
+\section{Model diagnostics}
+\subsection{What we assume}
+\begin{itemize}
+	\item Linearity in \( x \) of the conditional mean.
+	\item All error terms \( \epsilon_i \) have constant variance \( \sigma^2 \).
+	\item For normal SLR, error terms are normally distributed.
+	\item Error terms are uncorrelated. 
+\end{itemize}
+We cannot know whether these assumptions are correct, since the true error term \( \epsilon_i = y_i - \beta_0 - \beta_1 x_i \) are not observed. Rather, we can check whether these assumptions are reasonable by examining residuals
+\[
+	e_i = y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i
+\]
+where \( \mleft( \hat{\beta}_0,\hat{\beta}_1 \mright) \) are OLS estimates for \( \beta_0,\beta_1 \).
+
+Two common types of diagnostics
+\begin{itemize}
+	\item \green{Graphical} diagnostics: powerful, but subjective
+	\item \red{Statistical} tests: objective, but limited
+\end{itemize}
+This is \gold{very important}, not just for simple linear regression, but almost all statistical modeling.
+
+\subsection{Graphical diagnostics}\label{sec:1.6.2}
+The two most commonly-used residual plots are
+\begin{itemize}
+	\item Residual vs. fitted values plot to check constant variance.
+	\item QQ-plot to check normality assumption.
+\end{itemize}
+
+\subsection{Sleep data}
+<<sleep9, warning=FALSE, include=FALSE>>=
+# Residual plots
+qplot(yhat, e, xlab = "Residuals", ylab = "Fitted Values") +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "#992240") +
+  theme_bw() +
+  theme(text = element_text(family = "KpRoman"))
+qplot(sample = e) +
+  stat_qq_line(color = "#224099") + theme_bw() +
+  theme(text = element_text(family = "KpRoman"))
+@
+\newpage
+\begin{figure*}
+	\includegraphics[width=0.45\pagewidth]{Notes_sleep9-1.pdf}
+	\includegraphics[width=0.45\pagewidth]{Notes_sleep9-2.pdf}
+\end{figure*}
+
+\subsection{Other possible residual plots}
+In addition, if we have more information about the data, some other plots can be constructed:
+\begin{itemize}
+	\item Residuals vs order plot: If the data are collected over time,then we can examine the order of residuals to evaluate correlatedness.
+	\item Residuals vs new predictor: If we have one potential new predictor, we can plot the residuals vs this new predictor to evaluate whether it should be added to the model.
+\end{itemize}
+
+\subsection{Statistical tests for residual diagnostics}
+\begin{itemize}
+	\item \blue{Lack-of-fit test} for linearity assumption,
+	\item \blue{Durbin-Watson test} for serial correlation
+	\item \blue{Brown-Forsythe test} and \blue{Breusch-Pagan test} for constant variance.
+	\item \blue{Normality test}, 
+\end{itemize}
+We do not go into the detail of any above test in this course, but \gold{they are sometimes useful to complement the graphical tools for model diagnostics}.
+
+\chapter{Multiple Linear Regression}\label{sec:2}
+\section{Model Description}
+\begin{itemize}
+	\item Suppose we have an outcome \( Y \) that you want to predict from \( p-1 \) predictors (or covariates) \( X_1,\dotsc,X_{p-1} \). The population multiple linear regression model is
+	\begin{align*}
+		\expectCond{Y}{X_1 = x_1,\dotsc,X_{p-1} = x_{p-1}}& = \beta_0 x_1 + \dotsb + \beta_{p-1} x_{p-1} \\
+		\var(Y \mid X_1 = x_1,\dotsc,X_{p-1} = x_{p-1}) &= \sigma^2
+	\end{align*}
+	\item Predictors are flexible:
+	\begin{itemize}
+		\item Separate variables, eg: height \( (X_1) \), weight \( (X_2) \), age \( (X_3) \),\dots
+		\item Polynomial of previous predictor; \eg \( X_2 = X_1^2 \)
+		\item Transformed variable; \eg \( X_2 = \log (\lvert X_1 + 0.5 \rvert) \),
+		\item Interaction: \( X_3 = X_1 X_2 \).
+		\item Binary variables: \( X_1 = 
+		\begin{cases}
+			1, &\ \text{if female} \\
+			0, &\ \text{if male}
+		\end{cases} \) 
+	\end{itemize}
+	\item When we say linear model, we mean \blue{linear in parameters}, not in predictors.
+	\begin{itemize}
+		\item There is no such term like \( \beta_0^{\beta_1} \) or \( e^\beta_1 \) in the model.
+	\end{itemize}
+	\item The linear model above may cover many complicated relationships between \( Y \) and the predictors \( X_1,\dotsc, X_{p-1} \).
+	\item  The population \gold{multiple linear regression} (MLR) model can be alternatively written as
+	\[
+		Y = \beta_0 + \beta_1 X_1 + \dotsb + \beta_{p-1} X_{p-1} + \epsilon
+	\]
+	with \( \expect{\epsilon} = 0 \) and \( \var(\epsilon) = \sigma^2 \). If we assume \( \epsilon \sim \gaussian{0}{\sigma^{2}} \), then we have the \blue{normal} MLR model.
+\end{itemize}
+Assume we observe data following from the MLR model, meaning
+\[
+	y_i = \beta_0 + \beta_1 x_{i1} + \dotsb + \beta_{p-1} x_{i,p-1} + \epsilon_i, \ i=1,\dotsc,n
+\]
+with the following assumptions:
+\begin{enumerate}[label=(A\arabic*)]
+	\item \( \expect{\epsilon_i} = 0, \ i=1,\dotsc,n \) 
+	\item \( \var(\epsilon_i) = \sigma^2, \ i=1,\dotsc,n \) 
+	\item For any \( i \neq j \), the random noises \( \epsilon_i \) and \( \epsilon_j \) are independent or
+	at least uncorrelated.
+\end{enumerate}
+If we assume (A4) \( \epsilon_i \sim \gaussian{0}{\sigma^{2}} \) then we say we have data following from a \gold{normal} MLR model.
+
+\subsection{Matrix representation}
+We have \( p \) coefficients, so instead of working with each of them
+separately, we can work with all of them together through the \gold{matrix representation} of the MLR model.
+
+First, put all the response data to form the response vector
+\[
+	\symbf{y}_{n\times 1} =
+	\begin{bmatrix}
+		y_1 \\
+		\vdots \\
+		y_n
+	\end{bmatrix},
+\]
+and similarly, we form a coefficient vector and an error vector
+\[
+	\symbf{\beta}_{p\times 1} =
+	\begin{bmatrix}
+		\beta_0 \\
+		\beta_1 \\
+		\vdots \\
+		\beta_{p-1}
+	\end{bmatrix},
+	\symbf{\epsilon}_{n\times 1} =
+	\begin{bmatrix}
+		\epsilon_1 \\
+		\vdots \\
+		\epsilon_n
+	\end{bmatrix}.
+\]
+Finally, we put all the covariates data on the \gold{design} matrix
+\[
+	\symbf{X}_{n\times p} =
+	\begin{bmatrix}
+		1 & x_{11} & \cdots & x_{1,p-1} \\
+		1 & x_{21} & \cdots & x_{2,p-1} \\
+		\vdots & \vdots & \ddots & \vdots \\
+		1 & x_{n1} & \cdots & x_{n,p-1}
+	\end{bmatrix}.
+\]
+Hence, we can write the MLR model as the following concise matrix representation:
+\[
+	\symbf{y} = \symbf{X} \symbf{\beta} + \symbf{\epsilon}.
+\]
+From the above equation, we can also write
+\[
+	y_i = \symbf{x}_i^{\top}\symbf{\beta} + \epsilon_i, \ i=1,\dotsc,n.
+\]
+The assumptions in the matrix form are
+\begin{itemize}[(B1)]
+	\item \( \expect{\epsilon} = 0 \)
+	\item \( \var(\epsilon) = \sigma^2 \symbf{I}_n \) where \( \symbf{I}_n \) is the \( n \times n \) identity matrix (this assumption includes assumptions (A2) and (A3) above).
+\end{itemize}
+If we have normal MLR, then
+\begin{itemize}[resume]
+	\item \( \epsilon \) follows a \gold{multivariate normal distribution} \( \epsilon \sim N_n(\textbf{0},\sigma^2 \symbf{I}_n). \) 
+\end{itemize}
+Similar to what we do in the simple linear model, we assume \( \symbf{X} \) to be deterministic, and (\ie not random). As a result,
+\begin{gather*}
+	\expect{\symbf{y}} = \symbf{X\beta} \\
+	\var(\symbf{y}) = \sigma^2 \symbf{I}_n
+\end{gather*}
+If we assume (B3), then
+\[
+	\symbf{y} \sim \sigma^2 \symbf{I}_n(\symbf{X\beta}, \symbf{I}_n).
+\]
+\subsection{Fuel Consumption}
+Model \( Y \) = fuel consumption (mpg) of automobiles as a linear model of \( p-3 \) covariates, including \( X_1 \) = displacement (disp), \( X_2 \) = gross horsepower (hp) and \( X_3 \) = rear axle ratio (drat) from \( n = 32 \) observations
+<<fuel1,fig.dim=c(5,3),echo=FALSE>>=
+data(mtcars)
+ggpairs(mtcars |> dplyr::select(mpg, disp, hp, drat)) +
+  theme_classic() +
+  theme(text = element_text(family = "KpRoman"))
+@
+
+\section{Least-square estimator}
+\subsection{Least-square estimators}
+Similar to the simple linear model, we estimate the coefficients by \gold{minimizing the sum of squared residuals}:
+\begin{align*}
+	D(b_0,b_1,\dotsc,b_{p-1}) &= \sum_{i=1}^{n} (y_i - b_0 - b_1 x_{i1} - \dotsb - b_{p-1} x_{i,p-1})^2 \\
+	&= (\symbf{y} - \symbf{X} \symbf{b})^{\top}(\symbf{y} - \symbf{X}\symbf{b})\\ 
+	&= \symbf{y}^{\top}\symbf{y} - \symbf{b}^{\top}\symbf{X}^{\top}\symbf{y} - \symbf{y}^{\top} \symbf{X}^{\top} + \symbf{b}^{\top} \symbf{X}^{\top} \symbf{X} \symbf{b} \\
+	&= \symbf{y}^{\top}\symbf{y} - 2\symbf{b}^{\top}\symbf{X}^{\top}\symbf{y} + \symbf{b}^{\top} \symbf{X}^{\top} \symbf{X} \symbf{b}.
+\end{align*}
+with \( \symbf{b} - (b_0,\dotsc,b_{p-1})^{\top} \). The least square estimator is defined as
+\[
+	 \symbf{\hat{\beta}} = \argmin_{\symbf{b}} D(\symbf{b}).
+\]
+To solve for \( \hat{\beta} \), we take partial derivative with respect to each component \( b \) to obtain the \gold{normal equations} of MLR:
+\[
+	\frac{\partial D}{\partial \symbf{b}} = 2\symbf{X}^{\top}\symbf{y} - 2\symbf{X}^{\top}\symbf{X}\symbf{b} = 0
+\]
+and hence
+\begin{align*}
+	\symbf{X}^{\top}(\symbf{y}-\symbf{X}\symbf{b}) &= 0 \\
+	\symbf{X}^{\top}\symbf{X}\symbf{b} &= \symbf{X}^{\top}\symbf{y}
+\end{align*}
+
+Note that \( \symbf{X}^{\top}\symbf{X} \) is a \( p \times p \) matrix, so the equation above has a unique solution if and only if \blue{\( \rank(\symbf{X}^{\top}\symbf{X}) = p \)}. In this case,
+\[
+	\tcbhighmath{ \symbf{\hat{\beta}} = (\symbf{X}^{\top}\symbf{X})^{-1}\symbf{X}^{\top}\symbf{y}}
+\]
+When does the matrix \( \symbf{X}^{\top}\symbf{X} \) have a full rank?
+\begin{itemize}
+	\item Because \( \rank(\symbf{X}^{\top}\symbf{X}) = \rank(\symbf{X}) \), this condition is satisfied if and only if \( \rank(\symbf{X}) = p \).
+\end{itemize}
+However, since \( \rank(\symbf{X}) \leq \min(n,q) \), the OLS estimate is only defined if and only if two following conditions are satisfied:
+\begin{enumerate}
+	\item \( n > p \) (this is usually called a \gold{low-dimensional} setting).
+	\item No predictor is a linear combination of the other predictors (no perfect multicollinearity).
+	\item In R, if you are able to get the OLS estimates from the \inlinecode{R}|lm| function, that means both the conditions are satisfied.
+\end{enumerate}
+
+\subsection{Fuel consumption data}
+<<fuel2>>=
+### fitting models and verify the formula
+X <- model.matrix(~ disp + hp + drat, data = mtcars)
+y <- as.matrix(mtcars$mpg)
+betahat <- solve(t(X) %*% X, t(X) %*% y) 
+mtcarslm <- lm(mpg ~ disp + hp + drat, data = mtcars)
+betahat
+mtcarslm
+@
+
+\subsection{Properties of the least square estimator}\label{sec:2.2.3}
+From now on, we will assume the OLS estimate for MLR is defined. Then,
+\begin{itemize}
+	\item \(  \symbf{\hat{\beta}} \) is an \gold{unbiased} estimator for \( \beta \) 
+	\begin{align*}
+		\expect{ \symbf{\hat{\beta}}} &= \shortexpect\mleft\{ (\symbf{X}^{\top}\symbf{X})^{-1} \symbf{X}^{\top} \symbf{y} \mright\} = (\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \expect{\symbf{y}} \\
+		&= (\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \symbf{X\beta}  = \symbf{I}_p \symbf{\beta} = \symbf{\beta}.
+	\end{align*}
+	\item Next, we find the \blue{covariance-variance} matrix of \( \hat{\beta} \)
+	\begin{align*}
+		\var( \symbf{\hat{\beta}}) &= \var\mleft\{ (\symbf{X}^{\top}\symbf{X})^{-1} \symbf{X}^{\top} \symbf{y} \mright\} \\
+		&= (\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \var(\symbf{y}) \symbf{X}(\symbf{X}^{\top} \symbf{X})^{-1} \\
+		&= (\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \sigma^2 \symbf{I}_n \symbf{X}(\symbf{X}^{\top} \symbf{X})^{-1} \\
+		&= \sigma^2 (\symbf{X}^{\top} \symbf{X})^{-1}
+	\end{align*}
+	\item Finally, the OLS estimates \( \hat{\beta} \) is a linear combination of \( \symbf{y} \) data.
+	\[
+		 \symbf{\hat{\beta}} = (\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \symbf{y} = \symbf{Ry}.
+	\]
+	with \( \symbf{R} = (\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \).
+	\item Among all linear unbiased estimator, \( \hat{\beta} \) has the minimum variance (Gauss-Markov Theorem).
+	\item We say that the OLS estimates \( \hat{\beta} \) is the Best Linear Unbiased Estimator (BLUE).
+	\begin{itemize}
+		\item Note that this is only the ``best'' among the class of linear unbiased estimator
+		\item If we go outside of this class, we can possibly find a better estimator.
+	\end{itemize}
+\end{itemize}
+\subsection{Fitted values and residuals}
+The fitted value for the \( i \)th observation is
+\[
+	\hat{y}_i = \beta_0 + \hat{\beta}_1 x_{i1} + \dotsb + \hat{\beta}_{p} x_{i,p} = \symbf{x}^{\top}_i  \symbf{\hat{\beta}} = x^{\top}_i (\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \symbf{y}
+\]
+Putting all fitted values together, we have the vector of fitted value
+\[
+	 \symbf{\hat{y}} = \symbf{X}(\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X} \symbf{y} = \symbf{Hy}.
+\]
+where the \( n \times n \) matrix \( \symbf{H} = \symbf{X}(\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \) is usually called the \blue{hat matrix}. Such matrix play a very important role in the residual analysis for MLR.
+\begin{itemize}
+	\item The residuals for the \( i \)th observation is
+	\[
+		e_i = y_i - \hat{y}_i = y_i - \symbf{h}^{\top}_i \symbf{y}
+	\]
+	where \( \symbf{h}^{\top}_i \) denotes the \( i \)th row of \( \symbf{H} \). The vector of residual is therefore
+	\[
+		\symbf{e} = \symbf{y} - \symbf{X}  \symbf{\hat{\beta}} = \symbf{y} -  \symbf{\hat{t}} = \symbf{y} - \symbf{Hy} = (\symbf{I}_n - \symbf{H})\symbf{y}
+	\]
+	\item From the normal equations, we have \( \symbf{x}^{\top} \symbf{e} = \textbf{0} \) which implies
+	\[
+		\sum_{i=1}^{n} e_i = 0, \sum_{i=1}^{n} e_i x_{ij} = 0,\ j=1,\dotsc,p-1
+	\]
+\end{itemize}
+\subsection{Partitioning of variability}
+Similar to SLR, we have the following decomposition of the total variability for MLR:
+\begin{align*}
+	\sum_{i=1}^{n} (y_i - \overbar{y})^{2} &= \sum_{i=1}^{n} (y_i - \hat{y}_i + \hat{y}_i - \overbar{y})^{2} \\
+	&= \sum_{i=1}^{n} (y_i - \hat{y}_i)^{2} + \sum_{i=1}^{n} (\hat{y}_i - \overbar{y})^{2} + 2 \sum_{i=1}^{n} (y_i - \hat{y}_i)(\hat{y}_i - \overbar{y}).
+\end{align*}
+Note that \( y_i - \hat{y}_i = e_i \), so 
+\begin{align*}
+	\sum_{i=1}^{n} (y_i - \hat{y}_i)(\hat{y}_i - \overbar{y}) &= \sum_{i=1}^{n} e_i (\hat{y}_i - \overbar{y}) = \sum_{i=1}^{n} e_i \hat{y}_i - \overbar{y} \sum_{i=1}^{n} e_i \\
+	&= \symbf{e}^{\top} \hat{\symbf{y}} - \hat{y}e^{\top} \symbf{1} = \symbf{e}^{\top} \symbf{X\hat{\beta}} - \overbar{y} \symbf{e}^{\top} \textbf{1} = 0
+\end{align*}
+\[
+	\SST = \SSE + \SSR
+\]
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[l]X[l]},
+		width = 0.65\linewidth,
+		column{1} = {mode=dmath}
+		}
+		\SST = \sum_{i=1}^{n} (y_i - \overbar{y}_i)^{2} & Total Sum of Squares \\ 
+		\SSE = \sum_{i=1}^{n} (y_i - \hat{y}_i)^{2} & Sum of Squared Error \\ 
+		\SSR = \sum_{i=1}^{n} (\hat{y}_i - \overbar{y}_i)^{2} & Sum of Squared Regression \\ 
+	\end{tblr}
+\end{table}
+As a result, we have the following partition of variability for MLR:
+\begin{alignat*}{9}
+	&\SST &=\ &&  &\SSE  &+\ && &\SSR \\
+	&(n-1)\text{df}\quad&\quad&&\quad&(n-\red{p})\text{df}\quad&\quad&&\quad&(\red{p}-1)\text{df}
+\end{alignat*}
+
+\subsection{Extra (sequential) sum of squares}
+Because we have more than one covariate in MLR, we usually further decompose SSR into smaller parts to measure the contribution of each covariate.
+
+\gold{\textbf{Extra (sequential) sum of squares (ESS or Seq. SS)}} measures the increase of SSR when one or several new covariates are added to the model.
+
+Assume we consider \( p-1 \) potential covariates \( X_1 \dotsc, X_{p-1} \)
+\begin{itemize}
+	\item Regardless of how many covariates are in the model, SST has not changed
+	\item Hence, an increase in SSR always corresponds to the same decrease in SSE.
+\end{itemize} 
+Hence, by the above partitioning of total variability, we have
+\begin{align*}
+	\SST &= \SSR(X_1) + \SSE(X_1) \\
+		 &= \SSR(X_1,X_2) + \SSE(X_1, X_2),
+\end{align*}
+where inside the parentheses for each SSR and SSE is the list of covariates in the model. Therefore, the \blue{\textbf{extra sum of squares of \( X_2 \) given \( X_1 \) is already included in the model}}, denoted as \( \SSR(X_2 \mid X_1) \) is
+\begin{align*}
+	\SSR(X_2 \mid X_1) &= \SSR(X_1,X_2) - \SSR(X_1) \\
+					   &= \SSE(X_1) - \SSR(X_1,X_2).
+\end{align*}
+By a similar argument, we can define quantities such as
+\begin{align*}
+	\SSR(X_3 \mid X_1, X_2) &= \SSR(X_1,X_2,X_3) - \SSR(X_1,X_2),
+	\SSR(X_3, X_2 \mid X_1) &= \SSR(X_1,X_2,X_3) - \SSR(X_1),
+\end{align*}
+and so forth. As a result, for a model with \( (p-1) \) covariates \( X_1, \dotsc, X_{p-1} \) we can write
+\begin{align*}
+	\SSR(X_1,X_2,\dotsc,X_{p-1}) =& \SSR(X_1) \\
+								 +& \SSR(X_2 \mid X_1) \\
+								 +& \SSR(X_3 \mid X_2, X_1) \\
+								 \vdots& \\
+								 +& \SSR(X_{p-1} \mid X_{p-2}, \dotsc, X_1).
+\end{align*}
+\begin{itemize}
+	\item Each extra sum of squares has \blue{degree of freedom equal to the number of covariates being considered to be added into the model}
+	\begin{itemize}
+		\item \( \SSR(X_1), \SSR(X_2 \mid X_1), \dotsc, \SSR(X_{p-1} \mid X_1,\dotsc,X_{p-1}) \) has 1 df and \( \SSR(X_3,X_2 \mid X_1) \) has 2 df 
+	\end{itemize}
+	\item Finally, the \gold{\textbf{mean of squares}} is obtained by dividing the sum of squares with the corresponding df:
+	\begin{align*}
+		\MSR(X_1 \mid X_2) &= \frac{\SSR(X_1 \mid X_2)}{1},\\
+		\MSR(X_2,X_3 \mid X_1) &= \frac{\SSR(X_2,X_3 \mid X_1)}{2},\\
+		\MSE(X_1,X_2,\dotsc,X_{p-1}) &= \frac{\SSE (X_1,X_2,\dotsc,X_{p-1})}{n-p},\dotsc
+	\end{align*}
+\end{itemize}
+We have the following partitioning of total variability for a MLR with \( p-1 \) covariates:
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[l]X[-1,c]X[2,l]X[2,l]},
+		width = \linewidth,
+		column{1-4} = {mode=dmath}
+		} \toprule
+		Source & \text{df} & \text{SS} & \text{MS} \\ \midrule
+		X_1 & 1 & \SSR(X_1) & \MSR(X_1) \\
+		X_2 & 1 & \SSR(X_2 \mid X_1) & \MSR(X_2 \mid X_1) \\
+		X_2 & 1 & \SSR(X_3 \mid X_2, X_1) & \MSR(X_3 \mid X_2, X_1) \\
+		\vdots & \vdots & \vdots & \vdots \\
+		X_p & 1 & \SSR(X_{p-1} \mid X_{p-2}, \dotsc, X_1) & \MSR(X_{p-1} \mid X_{p-2}, \dotsc, X_1) \\ \midrule
+		\text{Regression} & p-1 & \SSR(X_1,\dotsc, X_p-1) & \MSR(X_1,\dotsc, X_p-1) \\
+		\text{Residuals} & n-p & \SSE(X_1,\dotsc, X_p-1) & \MSE(X_1,\dotsc, X_p-1) \\ \midrule
+		\text{Total} & n-1 & \SST \\ \bottomrule
+	\end{tblr}
+\end{table}
+All these SS and MS can be obtained from the \inlinecode{R}|anova()| for a \inlinecode{R}|lm| object in R.
+Note that \red{order of covariates} matter for the ANOVA table, but not for the summary table.
+
+\begin{wide}
+	\begin{minipage}{0.49\textwidth}
+		<<fuel3a>>=
+		### ANOVA of the models change with the order of the covariate, while the summary does not
+		m1 <- lm(mpg ~ disp + hp + drat, data = mtcars)
+		summary(m1)
+		anova(m1)
+		@
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.49\textwidth}
+		<<fuel3b>>=
+		### ANOVA of the models change with the order of the covariate, while the summary does not
+		m2 <- lm(mpg ~ hp + drat + disp, data = mtcars)
+		summary(m2)
+		anova(m2)
+		@
+		\end{minipage}		
+\end{wide}
+\subsection{Estimating \texorpdfstring{\( \sigma^2 \)}{sigma \textsuperscript{2}}}
+Finally, we estimate the error variance \( \sigma^2 \) by
+\[
+	\hat{\sigma}^{2} = \frac{1}{n-p} \symbf{e}^{\top}\symbf{e} = \MSE(X_1,\dotsc,X_{p-1})
+\]
+where again \( \symbf{e} \) denotes the vector of residual. Note that the denominator is now \( n-p \) since we have to estimate \( p \) coefficients before estimating \( \sigma^2 \). In other words, the \red{degree of freedom} of the sum of squared residual is \( n-p \).
+\subsection{Fuel consumption}
+<<fuel4>>=
+### Estimating \hat\sigma
+n <- nrow(mtcars); p <- 4
+sigmahat2 <- 1/(n-p) * sum(residuals(m1)^2)
+sigmahat2
+sigmahat <- sqrt(sigmahat2)
+sigmahat
+summary(m1)
+@
+\section{Model Inference}
+Similar to the case of simple linear regression, we will need to assume \gold{\textbf{normal}} MLR to do any inference on the coefficients. In this case, the estimate \(  \symbf{\hat{\beta}} \) is jointly normal with vector mean and variance-covariance matrix as derived in \zcref{sec:2.2.3}.
+\[
+	 \symbf{\hat{\beta}} \sim \multinormal{p}{\hat{\beta}}{\sigma^{2}\symbf{V}}
+\]
+where \( \symbf{V} = (\symbf{X}^{\top}\symbf{X})^{-1} \). As a result, each component of \(  \symbf{\hat{\beta}} \) is normally distributed
+\[
+	\hat{\beta}_j \sim \gaussian{\beta_j}{\sigma^2 v_{j+1,j+1}}.
+\]
+\subsection{Inference for a single coefficient}
+Now, we replace \( \sigma^{2} \) by the estimates \( \hat{\sigma}^{2} \), so we obtain the standard error for each \( \hat{\beta}_j \)
+
+\[
+	\se(\hat{\beta}_j) = \hat{\sigma} \sqrt{v_{j+1,j+1}}
+\]
+and hence the \gold{\textbf{t-statistics}}
+\[
+	T_j = \frac{\hat{\beta}_j - \beta_j}{\se(\hat{\beta}_j)} \sim t_{\blue{n-p}}
+\]
+with \( \blue{n-p} \) being the t-distribution with \( n-p \) degrees of freedom. Therefore, a \( 100(1-\alpha)\% \)  confidence interval for \( \beta_j \) is
+\[
+	\hat{\beta}_j \pm t_{1-\alpha/2,n-p} \se(\hat{\beta}_j).
+\]
+Next, hypothesis testing for a single coefficient is also done in the usual way. Let \( \alpha \) be a given constant.
+\[
+	H_0\colon \beta_j = a \ \text{vs}\ H_1\colon \beta_j \neq a \ \text{or}\ H_1\colon \beta_j > a \ \text{or}\ H_1\colon \beta_j < a
+\]
+Test statistics:
+\[
+	T = \frac{\hat{\beta}_j - a}{\sqrt{\hat{\sigma}^{2} v_{j+1,j+1}}} \sim t_{n-p} \ \text{under}\ H_0
+\]
+Compute p-value:
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[-1]XXX},
+		width = 0.65\linewidth,
+		column{2-4} = {mode={dmath}}
+		}
+		\toprule
+			 & H_1\colon \beta_j \neq a & H_1\colon \beta_j > a & H_1\colon \beta_j < a \\
+		\midrule
+			p-value & 2\probaOf{(t_{n-p} > T)} & \probaOf{t_{n-p} > T} & \probaOf{t_{n-p} < T}  \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+Reject \( H_0 \) if p-value \( < \alpha \) (significance level).
+
+An important detail about all the previous inference for a single coefficient is that \gold{\textbf{it is under the condition that the model has already contained all the other predictors}}.
+\begin{itemize}
+	\item The covariance-variance matrix of \(  \symbf{\hat{\beta}} \) is computed given we have \( p-1 \) predictors in the model.
+	\item As a result, if the number of covariates change, the inference of the same coefficient can change drastically.
+\end{itemize}
+For example, confidence interval for \( \beta_1 \) in the model \( y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \epsilon_i \) is \blue{\textbf{not}} the same as confidence interval for \( \beta_1 \) in the model \( y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_3 x_{i3} + \epsilon_i \).
+
+This detail can be seen clearer if we view the testing from model selection perspective. For example, given we have the MLR model
+\[
+	y_i = \beta_0 + \beta_1 x_{i1} + \dotsb + \beta_{p-1} x_{i,p-1} + \epsilon_i, \quad i = 1,\dotsc,n
+\]
+the test \( H_0\colon \beta_1 = \red{a} \) vs \( \beta_1 \neq \red{a} \) actually test the two following models
+\begin{align*}
+	H_0\colon y_i &= \beta_0 + \red{a}x_{i1} + \dotsb + \beta_{p-1} x_{i,p-1} + \epsilon_i \quad \text{vs} \\
+	H_1\colon y_i &= \beta_0 + \beta_1 x_{i1} + \dotsb + \beta_{p-1} x_{i,p-1} + \epsilon_i.
+\end{align*}
+Note that both model under \( H_0 \) and \( H_1 \) contain all the other predictors \( x_2,\dotsc,x_{p-1} \)!
+If \( a =0 \) then the test can be read directly from the summary of the \texttt{lm} output in R.
+<<fuel5>>=
+summary(m1)
+@
+\subsection{Further hypothesis testing for MLR}
+In MLR, since we have more than one covariate, we are usually interested in further testing that usually involve more than one coefficient. The next tests that we will consider include:
+\begin{itemize}
+	\item Whether \gold{\textbf{all}} slopes are zero. This is usually called the overall/ubiquitous test for significance of MLR.
+	\begin{align*}
+		H_0\colon& \beta_1 = \beta_2 = \dotsb = \beta_{p-1} = 0 \quad \text{vs.} \\
+		H_1\colon& \text{at least one of}\ \beta_1, \dotsc, \beta_{p-1} \ \text{is not}\ 0
+	\end{align*}
+	\item Whether \blue{\textbf{some}} slopes are zero.
+	\begin{align*}
+		H_0\colon& \beta_i = \beta_j = \dotsb = \beta_k = 0 \quad \text{vs.} \\
+		H_1\colon& \text{at least one of}\ \beta_i, \dotsc, \beta_k \ \text{is not}\ 0
+	\end{align*}
+\end{itemize}
+These testings can be conducted from model selection perspective.
+
+\subsection{Test whether all slopes are zero}
+\begin{align*}
+	H_0\colon& \beta_1 = \beta_2 = \dotsb = \beta_{p-1} = 0 \quad \text{vs.} \\
+	H_1\colon& \text{at least one of}\ \beta_1, \dotsc, \beta_{p-1} \ \text{is not}\ 0
+\end{align*}
+First, we translate it to the testing of the two models:
+\begin{align*}
+	H_0\colon& y_i = \beta_0 + \epsilon_i \quad \text{vs.} \\
+	H_1\colon& y_i = \beta_0 + \beta_1 x_{i,1} + \dotsb + \beta_{i,p-1} + \epsilon_i \quad i = 1,\dotsc,n
+\end{align*}
+The model under \( H_0 \) is called the \blue{\textbf{reduced model}}, while the model under \( H_1 \) is called the \gold{\textbf{full model}}.
+
+Second, we fit the model under both \( H_0 \) and \( H_1 \) and compute the sum of squared errors and its degree of freedom.
+\begin{itemize}
+	\item Under \( H_0 \), the OLS estimate for \( \beta_0 \) is \( \overbar{y} \), so
+	\[
+		\SSE(H_0) = \sum_{i=1}^{n} (y_i - \overbar{y})^{2} = \SST(H_1), \quad \df(H_0) = n-1
+	\]
+	\item Under \( H_1 \) the OLS estimate for all the coefficients \( \beta_0,\dotsc,\beta_{p-1} \) is found in the matrix form as above, and its sum of squared error is
+	\[
+		\SSE(H_1) = \sum_{i=1}^{n} (y_i - \hat{y}_i)^{2}, \quad \df(H_1) = n-p
+	\]
+\end{itemize}
+Again, since \( \SSE(H_0) > \SSE(H_1) \), then we can reject \( H_0 \) if the decrease in SSE is significant. Recall the general form of the F-statistic is given by
+\[
+	\tcbhighmath{F = \frac{\SSE(H_0) - \SSE(H_1)/(\df(H_0)-\df(H_1))}{\SSE(H_1)/\df(H_1)}}
+\]
+so in this case, it equals
+\[
+	F = \frac{\SSR(H_1)/p-1}{\SSE(H_1)/(n-p)} = \frac{\MSR(H_1)}{\MSE(H_1)} \sim F_{p-1,n-p}
+\]
+If this \( F \) statistic is large, the reduced sum of squared residual is significant, so we have evidence against \( H_0 \).
+This overall F-test can be read directly from the summary of the \texttt{lm} output in R.
+<<fuel6>>=
+summary(m1)
+@
+
+\subsection{ANOVA for MLR}
+Finally, we compute \( p \)-value = \( \probaOf{F_{p-1,n-p} > F}  \) and reject \( H_0 \) at significance level if \( \alpha \) if this \( p \)-value \( < \alpha \).
+The above analyses are summarized in the \red{overall ANOVA table}:
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[2]XXXX[1.5]X[1.5]},
+		width = 0.73\linewidth
+		}
+		\toprule
+			 & df & SS & MS & \( F \) value & \( \probaOf{>F}  \)  \\
+		\midrule
+		Regression & \( p-1 \) & SSR & MSR & MSR/MSE & p-value \\
+		Residuals & \( n-p \) & SSE & MSE\\
+		\midrule
+		Total & \( n-1 \) & SST \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+If we reject \( H_0 \), we say that the MLR model is significant.
+
+\subsection{Testing a subset of slopes is zero}
+\begin{align*}
+	H_0\colon& \beta_i = \beta_j = \dotsb = \beta_k = 0 \quad \text{vs.} \\
+	H_1\colon& \text{at least one of}\ \beta_i, \dotsc, \beta_k \ \text{is not}\ 0
+\end{align*}
+For example, for the fuel consumption data, we want to test at least one coefficient corresponding to disp and drat are not zero, \ie
+\begin{align*}
+	H_0\colon& \beta_1 = \beta_3 = 0. \\
+	H_1\colon& \text{at least one of}\ \beta_1, \beta_3 \ \text{is not}\ 0
+\end{align*}
+We will follow the same testing procedure from model selection perspective as before.
+
+First, under \( H_0 \), the \blue{\textbf{reduced}} model is
+\[
+	y_i = \beta_0 + \beta_2 x_{i2} + \epsilon_i, i = 1,\dotsc,n,
+\]
+which is a SLR model with only one predictor being \texttt{hp}. We can estimate coefficients \( \beta_0 \) and \( \beta_2 \) by OLS, then compute the sum of squared residuals of that model \( \SSE(H_0) \).
+\begin{itemize}
+	\item The degrees of freedom \( df(H_0) = n-2 \), since we have 2 coefficients to estimate.
+\end{itemize}
+Next, under \( H_1 \), we have the \gold{\textbf{full}} model
+\[
+	y_i = \beta_0 + \beta_1 x_{i1} \beta_2 x_{i2} + \beta_3 x_{i3} \epsilon_i, i = 1,\dotsc,n,
+\]
+so we can fit the model, obtain the sum of squared residual \( \SSE(H_1) \), and \( \df(H_1) = n-4 \)
+<<fuel7, echo=FALSE>>=
+### Estimating \hat\sigma
+n <- nrow(mtcars); p <- 4
+sigmahat2 <- 1/(n-p) * sum(residuals(m1)^2)
+sigmahat <- sqrt(sigmahat2)
+@
+<<fuel8>>=
+### Testing beta1=beta3=0
+modelH0 <- lm(mpg ~ hp, data = mtcars)
+SSE_H0 <- sum(residuals(modelH0)^2)
+modelH1 <- lm(mpg ~ disp + hp + drat, data = mtcars)
+SSE_H1 <- sum(residuals(modelH1)^2)
+@
+Hence, we compute the \( F \) statistic as
+\begin{align*}
+	F &= \frac{\SSE(H_0) - \SSE(H_1)/(n-2-(n-4))}{\SSE(H_1)/n-4} \\
+	&= \frac{\SSE(H_0) - \SSE(H_1)/2}{\SSE(H_1)/n-4} = 10.739
+\end{align*}
+
+<<fuel9>>=
+# Compute F-statistic and pvalue
+Fstat <- ((SSE_H0 - SSE_H1)/2)/(SSE_H1/(n-4))
+Fstat
+pf(Fstat, 2, n-4, lower.tail = FALSE)
+@
+This process can be verified by using \inlinecode{R}|anova(modelH0, modelH1)|
+<<fuel10>>=
+# Verify the results with anova
+anova(modelH0, modelH1)
+@
+\subsection{Using extra sum of squares}
+Note that \( \SSE(H_0) = \SSE(X_2) \), and \( \SSE(H_1) = \SSE(X_1,X_2,X_3) \). Therefore, the numerator of the F-statistic can be written as 
+\begin{align*}
+	\frac{\SSE(H_0) - \SSE(H_1)}{2} &= \frac{\SSE(X_2) - \SSE(X_1,X_2,X_3)}{2} \\
+	&= \frac{\SSR(X_1,X_2,X_3) - \SSR(X_2)}{2} \\
+	&= \frac{\SSR(X_1,X_3 \mid X_2)}{2} \\
+	&= \MSR(X_1, X_3 \mid X_2).
+\end{align*}
+Similarly, the denominator of the F-statistic is \( \MSE(X_1,X_2,X_3) \). Hence, another way to write the F-statistic is
+\[
+	F = \frac{\MSR(X_1,X_3 \mid X_2)}{\MSE(X_1,X_2,X_3)}
+\]
+With this form of the F-statistic, we can conduct the test by \blue{\textbf{fitting the full model only}}, but include the subset of variables being \gold{\textbf{last}}. Then just look at the sequential ANOVA table.
+<<fuel11>>=
+m2 <- lm(mpg ~ hp + drat + disp, data = mtcars)
+anova(m2)
+@
+From that ANOVA output, we can compute
+\begin{align*}
+	\SSR(X_1,X_3 \mid X_2) &= \SSR(X_3 \mid X_2) + \SSR(X_1 \mid X_3,X_2) \\
+	&= 38.11 + 156.22 = 194.33
+\end{align*}
+Hence the F-statistic is
+\[
+	F = \frac{\MSR(X_1, X_3 \mid X_2)}{\MSE(X_1, X_2, X_3)} = \frac{194.33/2}{9.05} = 10.739
+\]
+which is the same as before.
+
+\subsection{What are the F-statistics in the anova table?}
+<<fuel12>>=
+m2 <- lm(mpg ~ hp + drat + disp, data = mtcars)
+anova(m2)
+@
+The F-value column is obtained by dividing the corresponding MSR with the MSE; for example,
+\[
+	F_1 = 17.2647 = \frac{156.22}{9.05} = \frac{\MSR(X_3 \mid X_2)}{\blue{\MSE (X_1, X_2, X_3)}}
+\]
+This \( F \)-statistics test whether \( X_3 \) should be added after \( X_2 \) is already included in the model. In other other words, \( H_0\colon y \sim X_2 + X_3 \). If we follow the general full-reduced model approach before, then we use the test statistic
+\[
+	F = \frac{\MSR(X_3 \mid X_2)}{\gold{\MSE(X_3,X_2)}},
+\]
+so \( F \) and \( F_1 \) only differs in the denominator. However, both \( \MSE(X_1, X_2, X_3) \) and \( \MSE(X_1,X_2) \) are unbiased estimators of \( \sigma^{2} \), and R favors the use of a larger model to estimate it.
+
+More generally, the \( F \)-statistic has the form
+\[
+	F = \frac{MSR(X_3 \mid X_2)}{\hat{\sigma}^{2}}
+\]
+Under \( H_0 \), it has an \( F \)-distribution with 1 and \( n-k \) df, where \( n-k \) is the degree of freedom we use to estimate \( \sigma^{2} \).
+
+\red{Nonetheless, the \( F \)-statistic and p-value in the anova table test covariate being added sequentially.}
+\begin{itemize}
+	\item Given model has no covariate, testing whether \texttt{hp} should be added to the model leads to \( p \)-value \( \thickapprox 0 \).
+	\item Given model already has \texttt{hp} testing \texttt{drat} should be added to the model leads to \( p \)-value = 0.0002.
+	\item Given model already has \texttt{hp} and \texttt{drat} testing \texttt{disp} should be added to the model leads to \( p \)-value = 0.05.
+\end{itemize}
+
+\section{Prediction}
+\subsection{Prediction problem}
+Given a new predictor observation, say \( \symbf{x}^{\top}_0 = (x_{01}, \dotsc, x_{0p-1}) \), we want to \blue{\textbf{predict the value of the response and an associated interval estimate around this}}.
+
+Similar to SLR, we have two kinds of predictions for MLR:
+\begin{enumerate}
+	\item On-the-regression line: we want to predict the mean response
+	\[
+		y_0 = \expectCond{y}{\symbf{x}_0} = \beta_0 + \beta_1 x_{01} + \dotsc + \beta_{p-1} x_{0,p-1} = \symbf{\tilde{x}}^{\top}_0 \symbf{\beta}
+	\]
+	with \( \symbf{\tilde{x}}^{\top}_0 = (1,x_{01},\dotsc,x_{0,p-1}) \).
+	\item Off-the-regression-line: we want to predict an actual observation of the response:
+	\[
+		y^\ast_0 = \symbf{\tilde{x}}^{\top}_0 \symbf{\beta} + \epsilon_0, \ \epsilon_0 \sim \gaussian{0}{\sigma^{2}}
+	\]
+\end{enumerate}
+
+\subsection{On-the-regression line prediction}
+\begin{itemize}
+	\item Point estimate: Since \(  \symbf{\hat{\beta}} \) is an unbiased predictor for \( \beta \), then an unbiased predictor for \( y_0 \) will be
+	\[
+		\hat{y}_0 = \symbf{\tilde{x}}
+	\]
+	and the associated variance is
+	\[
+		\var(\hat{y}_0) = \var(\symbf{\tilde{x}}^{\top}_0  \symbf{\hat{\beta}}) = \symbf{\tilde{x}}^{\top}_0 \var(\symbf{\hat{\beta}}) \symbf{\tilde{x}}_0 = \sigma^{2}\symbf{\tilde{x}}^{\top}_0 \symbf{V} \symbf{\tilde{x}}_0
+	\]
+	so \( \hat{y}_0 \sim \gaussian{y_0}{\sigma^{2}} \symbf{\tilde{x}}^{\top}_0 \symbf{V} \symbf{\tilde{x}}^{\top}_0) \) and \( \symbf{V} = (\symbf{X}^{\top} \symbf{X})^{-1} \) 
+	\item Now if we replace \( \sigma^{2} \) by \( \hat{\sigma}^{2} \), then we have again the \gold{\textbf{t-statistic}}
+	\[
+		t = \frac{\hat{y}_0 - y_0}{\hat{\sigma}\sqrt{\symbf{\tilde{x}}^{\top}_0 \symbf{V} \symbf{\tilde{x}}_0}} \sim t_{n-p}
+	\]
+	\item Therefore, a \( 100\frac{1-\alpha}\% \) confidence interval for \( y_0 \) is
+	\[
+		\hat{y}_0 \pm t_{\frac{1-\alpha}{2},n-p} \hat{\sigma}\sqrt{\symbf{\tilde{x}}^{\top}_0 \symbf{V} \symbf{\tilde{x}}_0}
+	\]
+\end{itemize}
+
+\subsection{Off-the-regression line prediction}
+Similar to the case of simple linear regression, the only difference between on-the-regression line and off-the-regression line is that off-the-regression line prediction has one more source of variability from \( \epsilon_0 \).
+
+Therefore, we made exactly the same adjustment like in the case of simple linear regression. Specifically,
+\begin{itemize}
+	\item Point estimate for \( y^\ast_0 \):
+	\[
+		\hat{y}_0 = \symbf{\tilde{x}}^{\top}_0 \symbf{\hat{\beta}}.
+	\]
+	\item Prediction interval for \( y^\ast_0 \):
+	\[
+		\hat{y}_0 \pm t_{\frac{1-\alpha}{2},n-p} \hat{\sigma}\sqrt{\red{1} + \symbf{\tilde{x}}^{\top}_0 \symbf{V} \symbf{\tilde{x}}_0}
+	\]
+\end{itemize}
+
+\subsection{Fuel consumption}
+<<fuel13>>=
+## prediction
+newobs <- data.frame(
+	hp = 100, drat = 3.80, disp = 250
+)
+predict(m2, newdata = newobs, interval = "confidence")
+predict(m2, newdata = newobs, interval = "prediction")
+@
+
+\section{Quality of fitted models}
+\subsection{Coefficients of determination}
+Consider the linear model \( \symbf{y} = \symbf{X \beta} + \symbf{\epsilon} \) with \( \symbf{X} \) being a \( n \times n \) full rank design matrix, then the OLS estimator is
+\[
+	\symbf{\hat{\beta}} = (\symbf{x}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \symbf{y},
+\]
+and the fitted value vector \( \symbf{\hat{y}} = \symbf{X} \symbf{\hat{\beta}} \) and the residual vector \( \symbf{e} = \symbf{y} - \symbf{\hat{y}} \). Previously, we derived
+\begin{alignat*}{9}
+	&\SST &=\ &&  &\SSE  &+\ && &\SSR \\
+	&(n-1)\text{df}\quad&\quad&&\quad&(n-\red{p})\text{df}\quad&\quad&&\quad&(\red{p}-1)\text{df}\\
+\end{alignat*}
+
+\subsection{\texorpdfstring{\( R^2 \)}{R \textsuperscript{2}}}
+Hence, similar to the simple linear regression, we can define
+\[
+	R^{2} = \frac{\SSR}{\SST} = 1- \frac{\SSE}{\SST}
+\]
+as a measure of quality of fitted model. \( R^{2} \) tells us \blue{the proportion of variability in the outcome can be explained by the linear model}.
+\begin{itemize}
+	\item We have \( 0 \leq R^{2} \leq 1 \)
+	\item A bigger model always has a \( R^{2} \)  larger than or equal to that of a model contained in it.
+\end{itemize}
+
+\subsection{Adjusted \texorpdfstring{\( R^2 \)}{R \textsuperscript{2}}}
+Hence, to adjust for the number of covariates, we can use
+\[
+	\text{Adjusted-} R^{2} = 1-\frac{\SSE/(n-p)}{\SST/(n-1)}
+\]
+\begin{itemize}
+	\item Adjusted-\( R^{2} \leq 1 \) (though it can be negative)
+	\item Mostly used for comparing models with different number of covariates.
+	\item Reported in the summary table in R.
+\end{itemize}
+
+\subsection{Partial \texorpdfstring{\( R^2 \)}{R \textsuperscript{2}}}
+In MLR, we also often talk about \red{how much extra variability of the outcome can be explained by other covariates given another set of covariates that already included in the model}.
+
+For example, consider a model with 3 covariates \( X_1,X_2 \) and \( X_3 \). The \blue{partial \( R^{2} \)} is defined to be
+\begin{align*}
+	R^{2}_{X_3 \mid X_1,X_2} &= \frac{\SSE(X_1,X_2)-\SSE(X_1,X_2,X_3)}{\SSE(X_1,X_2)} = \frac{\SSR(X_3 \mid X_1,X_2)}{\SSE(X_1,X_2)}, \\
+	R^{2}_{X_1,X_3 \mid X_2} &= \frac{\SSE(X_2)-\SSE(X_1,X_2,X_3)}{\SSE(X_2)} = \frac{\SSR(X_1,X_3 \mid X_2)}{\SSE(X_2)},
+\end{align*}
+and so forth.
+\subsection{Example}
+<<fuel14>>=
+anova(m2)
+@
+\begin{align*}
+	R^{2} &= \frac{678.37+146.22+38.11}{678.37+146.22+38.11+253.35} = \frac{872.70}{1126.05} = 0.775 \\
+	\text{Adjusted-}R^{2} &= 1-\frac{9.05}{1126.05/(32-1)} = 0.7509 \\
+	R^{2}_{X_2 \mid X_1} &= \frac{156.22}{\SST-\SSR(X_1)} = \frac{156.2}{1126.05-678.37} = 0.349
+\end{align*}
+
+\section{Regression Diagnostics}
+\subsection{Background}
+Recall the MLR model
+\[
+	\symbf{y} = \symbf{X}\symbf{\beta} + \symbf{\epsilon}, \quad \expect{\symbf{y}} = \symbf{X}\symbf{\beta}, \quad \var(\symbf{y}) = \var(\symbf{\epsilon}) = \sigma^{2} \symbf{I}_n
+\]
+Assuming the design matrix \( \symbf{X} \) is full-ranked, so the OLS estimate is
+\[
+	\symbf{\hat{\beta}} = (\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \symbf{y}.
+\]
+The vector of fitted value and residual are
+\begin{align*}
+	\symbf{\hat{y}} &= \symbf{X} \symbf{\hat{\beta}} = \symbf{X}(\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}\symbf{y} = \symbf{H}\symbf{y}, \\
+	\symbf{e} = \symbf{y} - \symbf{\hat{y}} = \symbf{y} - \symbf{H}\symbf{y} = (\symbf{I}_n - \symbf{H})\symbf{y}
+\end{align*}
+where \( \symbf{H} = \symbf{X}(\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \) is the \( n \times n \) hat matrix.
+
+Similar to model diagnostics for SLR, diagnostic for MLR is based on the residuals, which depends critically on the hat matrix \( \symbf{H} \).
+\begin{itemize}
+	\item \( \symbf{H} \) is \blue{\textbf{symmetric}}, \ie \( \symbf{H}^{\top} = \symbf{H} \). As a result, the matrix \( \symbf{I}_n - \symbf{H} \) is also symmetric.
+	\item Next \( \symbf{H}\symbf{X} = \symbf{X} \). As a result, \( (\symbf{I}_n - \symbf{H})\symbf{X} = \symbf{X} - \symbf{X} = 0 \).
+	\item Third, \( \symbf{H}^{2} = \symbf{H} \), so we say \( \symbf{H} \) is \blue{\textbf{idempotent}}. As a result, the matrix \( \symbf{I}_n - \symbf{H} \) is also idempotent, since
+	\begin{align*}
+		(\symbf{I}_n - \symbf{H})(\symbf{I}_n - \symbf{H}) &= \symbf{I}_n \symbf{I}_n - \symbf{H}\symbf{I}_n - \symbf{I}_n \symbf{H} + \symbf{HH}\\
+		&= \symbf{I}_n - \symbf{H} - \symbf{H} + \symbf{H} = \symbf{I}_n - \symbf{H}.
+	\end{align*}
+	\item Finally, as proved in Tutorial 4, \( \trace(\symbf{H}) = \sum_{i=1}^{n} h_{ii} = \gold{\symbf{p}} \).
+\end{itemize}
+
+\subsection{Residual vector}
+\begin{itemize}
+	\item First, let's compute its expectation:
+	\[
+		\expect{\symbf{e}} = \shortexpect\{(\symbf{I}_n - \symbf{H})\symbf{y}\} = (\symbf{I}_n - \symbf{H})\expect{\symbf{y}} = (\symbf{I}_n - \symbf{H})\symbf{X}\symbf{\beta} = \textbf{0}.
+	\]
+	\item Second, let's compute the variance-covariance matrix.
+	\begin{align*}
+		\var(\symbf{e}) &= \var\{\symbf{I}_n - \symbf{H} \symbf{y}\}\\
+		&= (\symbf{I}_n - \symbf{H}) \var(\symbf{y})(\symbf{I}_n - \symbf{H})^{\top}\\
+		&= (\symbf{I}_n - \symbf{H})\sigma^{2} \symbf{I}_n (\symbf{I}_n - \symbf{H})\\
+		&= \sigma^{2}(\symbf{I}_n \symbf{H}) (\symbf{I}_n \symbf{H})\\
+		&= \sigma^{2}(\symbf{I}_n - \symbf{H}),\\
+		&\text{\ie} \var(e_i) = \sigma^{2}(1-h_{ii}),\ \cov(e_i,e_j) = -\sigma^{2}h_{ij}.
+	\end{align*}
+\end{itemize}
+These computation tell us that (1) each residual term \( e_i \) has a smaller variance than the true error \( \epsilon_i \), and (2) these residuals are \blue{\textbf{correlated}}.
+
+\subsection{Residuals plots}
+We can use similar residual plots similar to in the case of simple linear regression for model diagnostics. Specifically,
+\begin{itemize}
+	\item To check constant variance assumption: Use the plot of residual \( e_i \) vs fitted values \( \hat{y}_i \) or the plot of residual vs. each covariate. \gold{\textbf{no news is good news}}.
+	\item To check normality assumption: Use normal quantile-quantile plot, or normality test. See \zcref{sec:1.6.2} for the relevant plots
+\end{itemize}
+
+\section{Leverage, Outlier and Influential Observations}
+\begin{itemize}
+	\item An \gold{\textbf{outlier}} is an observation that appears to contradict the postulated model used to describe the data.
+	\item A \blue{\textbf{high leverage observation}} is one that is far from the center of the predictor space.
+	\item An \red{\textbf{influential observation}} is one that exerts substantial influence of the fitted model; \ie when removed, significant changes occur in the fitted model result.
+\end{itemize}
+Note that one does not necessarily imply another.
+
+\subsection{Leverage}
+\begin{itemize}
+	\item Each observation in the data always try to ``pull'' the fitted line toward itself, \ie try to make the fitted value as close to the observed outcome as possible.
+	\item Formally, leverage of the \( i \)th point represents the change in \( \hat{y}_i \) when \( y_i \) changes one unit. 
+\end{itemize}
+In MLR, we have
+\[
+	\hat{y}_i = \symbf{h}^{\top}_i \symbf{y} = \sum_{j=1}^{n} h_{ij} y_j,
+\]
+where \( h_{ii} \) denotes the \( (i,i) \) element of \( \symbf{H} = \symbf{X}(\symbf{X}^{\top}\symbf{X})^{-1} \symbf{X}^{\top} \). Hence, when \( y_i \) changes one unit, \( \hat{y}_i \) changes \( h_{ii} \) unit. Therefore \( h_{ii} \) is a measure of leverage of the \( i \)th observation in MLR.
+
+Note that we have
+\[
+	\trace(\symbf{H}) = \sum_{i=1}^{n} h_{ii} = p, \ \text{so}\ h = \frac{1}{n} \sum_{i=1}^{n} h_{ii} = \frac{p}{n};
+\]
+in other words, the average leverage is \( \frac{p}{n} \).
+\begin{itemize}
+	\item As a rule of thumb, the \( i \)th observation is said to have a \blue{\textbf{high leverage}} if their corresponding leverage \( h_{ii} > 2h \) or \( h_{ii} > 3h \).
+	\item \( h_{ii} = \symbf{x}^{\top}_i (\symbf{X}^{\top}\symbf{X})^{-1} \symbf{x}_i \); in SLR, \( h_{ii} = n^{-1} + (x_i - x)^{2}/S_{xx} \). The further a point is from the center of the predictor space, the higher leverage it has.
+\end{itemize}
+
+\subsection{Outlier}
+An outlier is an observation that is far from the postulated model. Hence, a natural idea to detect whether an observation is an outlier or not is to look at whether the magnitude of the corresponding residual \( e_i \) is big.
+\[
+	e_i \sim \gaussian{0}{\sigma^{2}(1-h_{ii}},
+\]
+so the variance of each residual \( e_i \) depends on the scale \( \sigma^{2} \).
+
+Therefore, to determine whether an observation is an outlier, we typically look at one of the following types of \blue{\textbf{standardized}} residuals.
+
+\subsection{Different types of residuals}
+\gold{\textbf{Standardized residuals}}: We replace \( \sigma^{2} \) by \( \hat{\sigma}^{2} \) and standardize
+\[
+	r_i = \frac{e_i}{\hat{\sigma}\sqrt{1-h_{ii}}}
+\]
+The main problems with this kind of residual is that since \( e_i \) and \( \hat{\sigma} \) are dependent, the distribution of \( r_i \) is difficult to calculate.
+
+To overcome this problem, we consider \blue{\textbf{the regression with the \( i \)th observation deleted (leave one-out cross validation)}}.
+\begin{itemize}
+	\item Take the \( i \)th observation \( (\symbf{x}^{\top}_i, y_i) \) out of the dataset.
+	\item Fit the model on \( (n-1) \) remaining observations and obtain the residual standard error \( \hat{\sigma}_{(i)} \).
+\end{itemize}
+Finally, we obtain the \gold{\textbf{externally studentized residuals}}
+\[
+	t_i = \frac{e_i}{\hat{\sigma}_{(i)} \sqrt{1-h_{ii}}} \sim t_{n-1-p}
+\]
+so the \( i \)th observation can be considered outlier if the \( \lvert t_i \rvert \) is large (for example, greater than \( t_{1-\alpha/2,n-1-p} \) with \( \alpha = 0.05 \)).
+
+The procedure seems to be computationally expensive, since it requires us to run \( n \) regressions, where each regression has one observation removed. It turns out that
+\[
+	t_i = e_i \mleft[ \frac{n-p-1}{\SSE(1-h_{ii}) - e^{2}_i} \mright]^\frac{1}{2}
+\]
+with \( \SSE = \sum_{i=1}^{n} e^{2}_i \), the sum of squared residuals on the regression with the full dataset.
+
+\subsection{Outlier detection}
+In practice, we typically obtain studentized residuals for all \( n \) observations in the dataset, and we want to check whether every observation is an outlier or not.
+
+Hence, to be more conservative, when deciding whether an observation is an outlier, we should use a more conservative threshold for \( \lvert t_i \rvert \).
+
+A simple way is to use something called \blue{\textbf{Bonferroni}} correction, when we claim the \( i \)th observation is an outlier if
+\[
+	\lvert t_i \rvert > t_{\gold{1-\alpha/2n},n-1-p}.
+\]
+
+\subsection{Influential Observations}
+The last kind of unusual observation is Influential observations, the points when being removed results in significant changes in the model fit.
+
+Given we want to inspect whether the \( i \)th observation is influential, the above definition motivates us to fit the models with and without the \( i \)th observation and examine the changes.
+
+Two most common measures of these changes are
+\begin{itemize}
+	\item DFBETA and DFBETAS: measure changes in regression estimated coefficients.
+	\item DFFITS and Cook's distance: measure changes in model fit.
+\end{itemize}
+
+\subsection{DFBETA and DFBETAS}
+Recall \( \symbf{\hat{\beta}} \) is the \( p \times 1 \) estimated coefficient vector with the full dataset, while \( \symbf{\hat{\beta}}_{(i)} \) is the same quantity with the \( i \)th observation being removed. Hence, we define
+\[
+	\text{DFBETA}_{(i)} = \symbf{\hat{\beta}} - \symbf{\hat{\beta}}_{(i)}
+\]
+so DFBETA is another \( p \times 1 \) vector, whose element is denoted as DFBETA\( _{(i)j}, j = 1,\dotsc,p \). Finally we form the standardized vector DEBETAS by standardizing each element separately
+\[
+	\text{DFBETAS}_{(i)j} = \frac{\text{DFBETA}_{(i)j}}{\hat{\sigma}_{(i)} \sqrt{v_{j+1,j+1}}}
+\]
+where \( v_{jj} \) is the \( j \)th diagonal element of the matrix \( \symbf{V} = (\symbf{X}^{\top}\symbf{X})^{-1} \)
+\begin{itemize}
+	\item The DFBETAS helps us determine which data points influence which coefficients.
+	\item You can use cutoffs of 1, 2, or 3 to determine whether DFBETA\( _{(i)j} \) is big enough
+	\item But the best approach is for each coefficient \( \beta_j \) , make a plot of all the DFBETA\( _{(i)j}, i = 1,\dotsc,n \) and inspect large values.
+\end{itemize}
+
+\subsection{DFFITS and Cook's Distance}
+The second approach is to measure changes in model fit. The influence of case \( i \) on the fitted value \( \hat{y}_i \) is
+\[
+	\text{DFFITS}_i = \red{\frac{\hat{y}_i - \hat{y}_{(i)i}}{s_{(i)} \sqrt{h_{ii}}}} = \frac{\symbf{x}^{\top}_i \hat{\beta} - \symbf{x}^{\top}_i}{s_{i}\sqrt{h_{ii}}} = t_i \sqrt{\frac{h_{ii}}{1 - h_{ii}}}
+\]
+The Cook's distance measures the influence of the \( i \)th cases on all \( n \) fitted values:
+\[
+	D_i = \red{\frac{\sum_{i=1}^{n}\mleft( \hat{y}_j - \hat{y}_{(i)j} \mright)^{2}}{p \MSE}} = \frac{r^{2}_i h_{ii}}{p(1-h_{ii})}
+\]
+where \( r_i \) is the corresponding studentized residual.
+
+In the red part of the above formulas, the denominator is just the standard error of the numerator.
+\begin{itemize}
+	\item Both DFFITS and Cook's distance simultaneously takes both leverage (\( h_{ii} \)) and outlier (\( t_i \) or \( r_i \)) measures into account.
+	\item Hence, influential is associated with \blue{\textbf{at least}} one of the two: either high leverage or outlier.
+	\item Similar to DFBETAS, a good approach for determining whether an observation is influential is to plot all the DFFITS\( _i \) or \( D_i \) then inspect these large values.
+\end{itemize}
+
+\section{Multicollinearity in MLR}
+\begin{itemize}
+	\item A distinct characteristic of MLR compared to SLR is that they have more than one predictor. As such, the \gold{\textbf{intercorrelation between predictors}} play important roles in the estimated coefficients as well as inference of the MLR.
+	\item Such intercorrelation is known as \blue{\textbf{multicollinearity}} (multi: many; collinear: linear dependence).
+	\item We will study three cases:
+	\begin{enumerate}
+		\item When all predictors are uncorrelated.
+		\item When all predictors are perfectly correlated.
+		\item When all predictors are correlated but not perfectly correlated.
+	\end{enumerate}
+	\item In this section, we denote \( r_{jk} \) as the sample correlation between two predictors \( X_j \) and \( X_k \).
+\end{itemize}
+
+\subsection{Uncorrelated predictors}
+Consider the models
+\begin{align}
+	y_i &= \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \epsilon_i \label{1}\\
+	y_i &= \beta_0 + \beta_1 x_{i1} + \epsilon_i \label{2} \\
+	y_i &= \beta_0 + \beta_2 x_{i2} + \epsilon_i \label{3} 
+\end{align}
+If \( r_{12} = 0 \) (\ie \( X_1 \) and \( X_2 \) are uncorrelated), then
+\begin{itemize}
+	\item The OLS estimate of \( \beta_1 \) of model (\ref{1}) and model (\ref{2}) are exactly the same. 
+	\item The OLS estimate of \( \beta_2 \) of model (\ref{1}) and model (\ref{3}) are exactly the same. 
+	\item \( \SSR(X_1,X_2) = \SSR(X_1) + \SSR(X_2) \)
+\end{itemize} 
+In general, if all \( p-1 \) predictors are mutually uncorrelated:
+\begin{itemize}
+	\item The effect of one predictor on the response does not depend on whether these other predictors are in the model.
+	\item Hence, we can get the effect of one predictor \( X_j \) on the response \( Y \) just by fitting SLR of \( X_j \) and \( Y \).
+	\item We do not prove this conclusion, but intuitively, when all the predictors are uncorrelated, they have ``separate'' effects on the response
+	\item You will see this case again in \zcref{sec:3, sec:4}
+\end{itemize}
+
+\subsection{Perfectly correlated predictors}
+The second (extreme) case is when one or some predictors are perfectly correlated with one another.
+\begin{itemize}
+	\item Essentially, that just means one predictor can be written as the linear combination of some other predictor variables. In this case, the design matrix \( \symbf{X} \) is not full-ranked, \ie \( \rank(\symbf{X}) < p \).
+	\item Recall the normal equation for OLS:
+	\[
+		\symbf{X}^{\top} \symbf{Xb} = \symbf{X}^{\top} \symbf{y}
+	\]
+	and \( \rank(\symbf{X}^{\top}\symbf{X}) = \rank(\symbf{X}) \). Hence, in this case, the matrix \( \symbf{X}^{\top}\symbf{X} \) is also not full-ranked, and we will have \gold{\textbf{infinite number of solutions for \( \symbf{b} \)}}
+	\item Though we have infinitely number of solutions for \( \symbf{b} \), all solutions give the \blue{\textbf{same  fitted values (and residuals)}}.
+	\item Therefore, while there is no interpretation for \( \symbf{b} \), the model can still provide a good fit for the data.
+\end{itemize}
+
+\subsection{Highly correlated predictors}
+Although these above cases are extreme, in reality, it is very common to ﬁnd many predictors are highly correlated. At the end, highly correlated variables are inherent characteristics of the population of interest.
+\begin{itemize}
+	\item Example: Regression of food expenditures on income, savings, age of head of household, educational level, etc., all the predictors are correlated with one another.
+	\item Mathematically, although the design matrix \( \symbf{X} \) and the matrix \( \symbf{X}^{\top}\symbf{X} \) still have the full rank, the inversion \( \symbf{V} = (\symbf{X}^{\top}\symbf{X})^{-1} \) become unstable.
+	\item Recall that \( \var(\symbf{\hat{\beta}}) = \sigma^{2}\symbf{V} \), so multicollinearity \purple{inflates the variance of the OLS estimator}.
+\end{itemize}
+
+\subsection{Effect on sum of squares}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[-1]X},
+		width = 0.5\linewidth,
+		column{1,2} = {mode=dmath}
+		}\toprule
+		\text{Model} & \SSE \\
+		\midrule
+		y \sim X_1 & 143.12 \\
+		y \sim X_2 & 113.42 \\
+		y \sim X_1 + X_2 & 109.95 \\
+		y \sim X_1 + X_2 + X_3 & 98.40 \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+Since \( X_1 \) and \( X_2 \) are highly correlated, the model including both \( X_1 \) and \( X_2 \) reduces SSE very little compared to the SSE of the model that has only \( X_2 \).
+
+\subsection{Effect on regression coefficients}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {XSSSSSS},
+		column{1-7} = {mode=dmath},
+		row{1} = {guard},
+		cell{6}{1} = {c=7}{c}}
+		\toprule
+		\text{Model} & \hat{\beta}_1 & \se(\hat{\beta}_1) & t_1 & \hat{\beta}_2 & \se(\hat{\beta}_2) & t_2   \\
+		\midrule
+		y \sim X_1             & 0.86 & 0.13         & \red{\textbf{6.66*}} \\
+		y \sim X_2	           &      &              &                         & 0.86  & 0.11          & \red{\textbf{7.78*}} \\
+		y \sim X_1 + X_2	   & 0.22 & \red{0.30}   & \blue{\textbf{0.73}}    & 0.66  & \purple{0.29} & \red{\textbf{2.26*}} \\
+		y \sim X_1 + X_2 + X_3 & 4.34 & \green{3.01} & \blue{\textbf{1.44}}    & -2.86 & \green{2.58}  & \blue{-\textbf{1.37}} \\
+		\bottomrule
+		*: \text{t-test of}\ \beta_1 = 0 \ \text{or}\ \beta_2 = 0 \ \text{are significant at}\ \alpha = 0.05 \\
+	\end{tblr}
+\end{table}
+\begin{itemize}
+	\item When predictors are highly correlated, regression parameters are difficult to interpret. When new variables are added, the OLS estimate can change dramatically.
+\end{itemize}
+
+\subsection{Effect on regression coefficients}
+Now consider the last model \(  y \sim X_1 + X_2 + X_3 \). We see from the last table that none of the \( t \)-test for \( \beta_1 = 0 \) nor \( \beta_2 = 0 \) is significant. However, if we conduct the \( F \)-test:
+\begin{align*}
+	H_0\colon &\beta_1 = \beta_2 = 0\\
+	H_1\colon &\text{at least one of the}\ \beta_1 \ \text{and}\ \beta_2 \ \text{is non-zero} 
+\end{align*}
+Under \( H_0 \), the model is \( y \sim X_3 \), so \( \SSE(H_0) = 485.34 \) and \( \df(H_0) = 18 \). Hence, the corresponding \( F \) statistic is
+\[
+	F = \frac{(485.34-98.40)/(18-16)}{98.40/16} = 31.46
+\]
+with \( p \)-value = 0.00. Hence we reject \( H_0 \) and conclude at least \red{\textbf{at least one of the \( \beta_1 \) and \( \beta_2 \) is non-zero}}.
+
+Q: Are the results of \( F \)-test and \( t \)-tests contradictory?
+
+A: No, because they test two different things.
+\begin{itemize}
+	\item The \( t \)-test for \( \beta_1 = 0 \) assume \( X_2 \) already included in the model, and similarly, the \( t \)-test for \( \beta_2 = 0 \) assume \( X_1 \) already included in the model.
+	\item On the other hand, the \( F \)-test essentially check whether at least one of \( X_1 \) and \( X_2 \) has to be in the model.
+	\item Such seemingly contradictory results between marginal \( t \) and \( F \)-tests are common when the predictors are highly correlated, so \gold{do not just look at the p-values of the \( t \)-tests in the summary table and decide which variables should be kept}.
+\end{itemize}
+
+\subsection{Implications}
+\begin{itemize}
+	\item Regression parameters are difficult to interpret.
+	\begin{itemize}
+		\item While it is mathematically true to say, `\textit{when all the other covariates hold fixed, a change of one unit in \( X_1 \) leads to a change of \( \hat{\beta}_1 \) unit in the outcome,}' you are unable to change \( X_1 \) and keep other covariate fixed in practice.
+		\item Possibly the only exception is when we conduct experiments and are able to completely control for the values of the covariates.
+	\end{itemize}
+	\item Multicollinearity is the issue mostly for \( \symbf{X} \), and it does not seriously affect the fitted value \( \symbf{\hat{y}} \) of the model.
+	\item One measure of multicollinearity is the VIF
+	\item When \( p \) is large, multicollinearity tend to become more serious, making variable and model selection more important.
+\end{itemize}
+
+\section{Polynomial regression}
+First, we consider the following models with the following forms:
+\[
+	y_i = \beta_0 + \beta_1 x_i + \beta_2 x^{2}_i + \dotsb + \beta_{p-1} x_i^{p-1} + \epsilon_i,\ i = 1,\dotsc,n
+\]
+There is only one outcome \( Y \) and one predictor \( X \); however, unlike the simple linear regression, the regression model is a \red{\textbf{polynomial}} of degree \( p-1 \) with respect to \( X \).
+
+Fitting that model is essentially the same as fitting a MLR model with \( p-1 \) predictors and design matrix
+\[
+	X_1 = X; X_2 = X^{2}; \dotsc; X_{p-1} = X^{p-1}
+\]
+The design matrix is
+\[
+	\symbf{X} = \begin{bmatrix}
+		1       & x_1    & x_1^2  & \cdots    & x_1^{p-1} \\
+		1       & x_2    & x_2^2  & \cdots    & x_2^{p-1} \\
+		1       & x_3    & x_3^2  & \cdots    & x_3^{p-1} \\
+		\vdots  & \vdots & \vdots & \ddots    & \vdots    \\
+		1       & x_n    & x_n^2  & \cdots    & x_n^{p-1} \\
+	\end{bmatrix}
+\]
+and the OLS estimate for \( \beta \) is the same as in regular MLR:
+\[
+	\symbf{\hat{\beta}} = (\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top} \symbf{y}
+\]
+and then all other inferences can be done as previously.
+
+The polynomial terms are highly correlated.
+\begin{itemize}
+	\item Example: Car data, \( Y = \) distance; \( X = \) speed.
+	\begin{table}[H]
+		\centering
+		\begin{tblr}{
+			colspec={XXXX},
+			width = 0.75\textwidth
+			}
+			\toprule
+				speed \((Y)\) & dist \( (X_1 = X) \) & \( X_2 = X^2 \) & \( X_3 = X^3 \) \\
+			\midrule
+				4 & 2 & 4 & 8 \\
+				4 & 10 & 100 & 1000 \\
+				\(\vdots\) & \(\vdots\) & \(\vdots\) & \(\vdots\) \\
+				25 & 85 & 7225 & 614125 \\
+			\bottomrule
+		\end{tblr}
+	\end{table}
+	\item Correlation matrix among polynomial terms:
+	\[
+		r_{XX} =
+		\begin{bmatrix}
+			1.00 & 0.96 &  0.87 \\
+			0.96 & 1.00 &  0.97 \\
+			0.87 & 0.97 &  1.00 \\
+		\end{bmatrix}
+	\]
+\end{itemize}
+	A common step to reduce multicollinearity in polynomial regression is to \blue{\textbf{centre}} the data before taking higher degree.
+	\begin{table}[H]
+		\centering
+		\begin{tblr}{
+			colspec={XX[1.2]XX},
+			width = 0.8\textwidth,
+			column{1-4} = {mode=dmath}
+			}
+			\toprule
+				\text{dist}(X_1 = X) & \text{dist} (X_1^\ast = X_1 - \overbar{x}) & X_2^\ast = \mleft( X_1^\ast \mright)^{2} &  X_3^\ast = \mleft( X_1^\ast \mright)^{3} \\
+			\midrule
+				2 & -41 & (-41)^{2} & (-41)^{3} \\
+				10 & -33 & (-33)^{2} & (-33)^{3} \\
+				\vdots & \vdots & \vdots & \vdots \\
+				85 & 42 & (42)^{2} & (42)^{3} \\
+			\bottomrule
+			\overbar{X} = 42.98\\
+		\end{tblr}
+	\end{table}
+	\[
+		r_{X^\ast_{} X^\ast_{}} =
+		\begin{bmatrix}
+			1.00 & 0.52 &  0.75 \\
+			0.52 & 1.00 &  0.83 \\
+			0.75 & 0.83 &  1.00 \\
+		\end{bmatrix} \quad
+		r_{XX} =
+		\begin{bmatrix}
+			1.00 & 0.96 &  0.87 \\
+			0.96 & 1.00 &  0.97 \\
+			0.87 & 0.97 &  1.00 \\
+		\end{bmatrix}
+	\]
+\begin{itemize}
+	\item Centering the data reduces multicollinearity, but not removes it completely.
+	\item A way to remove multicollinearity completely is to use of \blue{\textbf{orthogonal polynomials}}
+	\begin{itemize}
+		\item In R, the set of orthogonal polynomials for a vector \( x \) up to degree \( k \) can be created by the function \inlinecode{R}|poly(x, k)|.
+	\end{itemize}
+	\item However, using orthogonal polynomials makes the model not easy to interpret, since they transform the covariate for mathematical convenience without much meaning.
+	\begin{itemize}
+		\item The fitted values and hence ANOVA analysis do not depend on what kinds of polynomials are used.
+	\end{itemize}
+\end{itemize}
+Another important aspect of polynomial regression is \red{\textbf{hierarchy}}:
+\begin{itemize}
+	\item First, it is essential that a higher order term should only be added sequentially. For example, do NOT add the cubic term \( (X^{3}) \) unless the quadratic term \( (X)^{2} \) is already in the model.
+	
+	\eg\: Do NOT fit the models:
+	\begin{align*}
+		y_i &= \beta_0 + \beta_1 x_i + \beta_3 x_i^{3} + \epsilon_i \\
+		y_i &= \beta_0 + \beta_1 x_i^{2} + \beta_3 x_i^{3} + \epsilon_i \\
+	\end{align*}
+	The reason is the lower-order term provides more basic information about the regression function, while the higher-order term only provides a refinement of that.
+	\item On the other hand, if a polynomial term of a given degree is retained, then all related terms of lower degree are also retained in the model.
+	
+	\eg\: If you ﬁt the cubic model
+	\[
+		y_i = \beta_0 + \beta_1 x_i +\beta_2 x^{2}_i + \beta_3 x^{3}_i + \epsilon_i,
+	\]
+	and \( \beta_3 \) is significant, \blue{\textbf{never drop the linear \( (x_i) \) and the quadratic term \( (x^{2}_i) \) regardless of whether \( \beta_1 \) nor \( \beta_2 \) is significant or not}}.
+
+	Otherwise, continue to test whether \( \beta_2 \) is significant. If it is, never drop the linear term \( x_i \) regardless of whether \( \beta_1 \) is significant.
+\end{itemize}
+Finally, a good strategy of using polynomial regression in practice is to add polynomial terms sequentially until the model fit does not significantly improve.
+
+Eg. mtcar data. \( Y = \) miles per gallon (mpg), \( X = \) weight (wt)
+<<fuel15, echo=FALSE>>=
+data(mtcars)
+# Center the data
+df <- mtcars |> mutate(wt_c = scale(wt, scale = FALSE)) 
+ggplot(data = df, aes(x = wt, y = mpg)) + geom_point() + 
+  labs(title = "mtcars dataset") + theme_classic() +
+  theme(plot.title = element_text(size = 9),
+  axis.title.x = element_text(size = 7),
+  axis.title.y = element_text(size = 7)) +
+  theme(text = element_text(family = "KpRoman"))
+@
+First, we fit the linear model \( Y \sim X \) using OLS. The slope is significant \( \hat{\beta}_1 = -5.34 \) with \( p \)-value < 0.0001.
+<<fuel16, echo=FALSE>>=
+# First, fit the model with the linear term only
+m1 <- lm(mpg ~ wt, data = df)
+summary(m1)
+ggplot(data = df, aes(x = wt, y = mpg)) + geom_point() + 
+  labs(title = "mtcars dataset with linear term") + theme_classic() +
+  geom_smooth(method = "lm", se = FALSE, col = "#224099") +
+  theme(plot.title = element_text(size = 9),
+  axis.title.x = element_text(size = 7),
+  axis.title.y = element_text(size = 7),
+  text = element_text(family = "KpRoman"))
+@
+Before fitting the model with quadratic term, we first center the predictor \( wt \) to a new predictor \( wt_c \) to reduce multicolinearity: \( wt_c = wt - \hat{wt} = wt - 3.22 \). Then we fit the model with quadratic term \( \text{mpg} \sim \text{wt}_c + \text{wt}^{2}_c \) using OLS. The slope for the quadratic term is \( \hat{\beta}_2 = 1.17 \) and significant.
+<<fuel17, echo=FALSE>>=
+m2 <- lm(mpg ~ wt_c + I(wt_c^2), data = df)
+summary(m2)
+ggplot(data = df, aes(x = wt_c, y = mpg)) + geom_point() + 
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, col = "#224099") +
+  geom_smooth(method = "lm", formula = y ~ x + I(x^2), se = FALSE, col = "#992240")+
+  theme_classic() + labs(title = "mtcars data with linear and quadratic terms") +
+  theme(plot.title = element_text(size = 9),
+  axis.title.x = element_text(size = 7),
+  axis.title.y = element_text(size = 7),
+  text = element_text(family = "KpRoman"))
+@
+We may doubt if we need the cubic term \( wt^{3}_c \). We go ahead and fit the model \( \text{mpg} \sim \text{wt}_c + \text{wt}^{2}_c + \text{wt}^{3}_c \) using OLS.
+<<fuel18, echo=FALSE>>=
+m3 <- lm(mpg ~ wt_c + I(wt_c^2) + I(wt_c^3), data = df)
+summary(m3)
+ggplot(data = df, aes(x = wt_c, y = mpg)) + geom_point() + 
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, col = "#224099") +
+  geom_smooth(method = "lm", formula = y ~ x + I(x^2), se = FALSE, col = "#992240")+
+  geom_smooth(method = "lm", formula = y ~ x + I(x^2) + I(x^3), se = FALSE, col = "#409922", linetype = 2)+
+  theme_classic() + labs(title = "mtcars data with linear, quadratic (red), \nand cubic (green) terms") +
+  theme(plot.title = element_text(size = 9),
+  axis.title.x = element_text(size = 7),
+  axis.title.y = element_text(size = 7),
+  text = element_text(family = "KpRoman"))
+@
+The slope for \( \text{wt}^{3}_c \) is non-significant, so we stop here. The best model for us is the model with quadratic term.
+\begin{align*}
+	\hat{\text{mpg}} &= 19 - 5.84 \text{wt}_c + 1.17 \text{wt}^{2}_c \\
+	&= 19 - 5.84 (\text{wt} - 3.22) + 1.17 (\text{wt} - 3.22)^{2}
+\end{align*}
+Due to this hierarchy, the sequential anova table is particularly useful. We can ﬁt a model with a very high degree, look at the anova table and stop at the last row where the \( F \)-test is still significant.
+<<fuel19>>=
+m6 <- lm(mpg ~ wt_c + I(wt_c^2) + I(wt_c^3) + I(wt_c^4) + 
+           I(wt_c^5) + I(wt_c^6), data = df)
+anova(m6)
+@
+
+\subsection{Using orthogonal polynomials}
+<<fuel20>>=
+### Using orthogonal polynomials
+polyX <- poly(df$wt, 6)
+df2 <- data.frame(mpg = df$mpg, polyX)
+cor(df2[, -1]) |> round(3)
+m6_op <- lm(mpg ~ ., data = df2)
+anova(m6_op)
+
+# Note that using raw or orthogonal polynomials always lead to the same fitted values
+m2 <- lm(mpg ~ wt_c + I(wt_c^2), data = df)
+m2_op <- lm(mpg ~ poly(wt, 2), data = df)
+cbind(raw=fitted.values(m2), op = fitted.values(m2_op))
+@
+
+\section{MLR with Qualitative Predictors}
+\subsection{Qualitative Predictors}
+\begin{itemize}
+	\item Binary: yes/no, male/female, before/after, control/treatment
+	\item Multiclass: type A/B/C, republican/democratic/neither
+\end{itemize}
+General principle: A qualitative variable with \( C \) classes can be represented by \( C-1 \) \red{\textbf{indicator variables}} (dummy variable), each taking the value 0 and 1.
+
+\subsection{An example of binary predictor}
+First consider mtcars dataset. Regression of \( Y = \) miles per gallon (mpg) \( X_1 = \) versus weight (wt) and \blue{\textbf{engine shape (V-shaped or straight)}}
+\begin{itemize}
+	\item Since engine shape is a qualitative predictor with \( C = 2 \) classes, we only need 1 indicator variable to represent it, say
+	\[
+		X_2 =
+		\begin{cases}
+			1, &\ \text{if}\ \text{straight} \\
+			0, &\ \text{if}\ \text{V-shaped}
+		\end{cases}
+	\]
+	\item Design matrix for regression is formed as usual:
+	\[
+		\symbf{X} =
+		\begin{bmatrix}
+			1 & x_{11} & 0  \\
+			1 & x_{12} & 1  \\
+			\vdots & \vdots & \vdots  \\
+			1 & x_{n1} & 0  \\
+		\end{bmatrix}
+	\]
+\end{itemize}
+What if we accidentally creates another indicator variable:
+\[
+	X_3 =
+	\begin{cases}
+		1, &\ \text{if}\ \text{V-shaped} \\
+		0, &\ \text{if}\ \text{straight}
+	\end{cases}
+\]
+and form the design matrix with \( X_1, X_2 \) and \( X_3 \)
+\[
+	\symbf{X} =
+	\begin{bmatrix}
+		1 & x_{11} & 0 & 1  \\
+		1 & x_{12} & 1 & 0  \\
+		\vdots & \vdots & \vdots & \vdots  \\
+		1 & x_{n1} & 0 & 1  \\
+	\end{bmatrix}
+\]
+Since we have \( X_3 = 1-X_4 \) so this design matrix has \red{\textbf{perfect multicollinearity}}, because column 1 (intercept) = column 3 + column 4. Hence, it is essential that we create only 1 indicator variable for each quantitative variable.
+
+Let's take a closer look at the regression function:
+\[
+	y_i = \beta_0 + \beta_1 X_{i1} + \beta_2 X_{i2} + \epsilon_i
+\]
+If \( X_2 = 0 \), then we have
+\[
+	\expectCond{Y}{X_1, X_2 = 0} = \beta_0 + \beta_1 X_1
+\]
+while if \( X_2 \) = 1, then we have
+\[
+	\expectCond{Y}{X_1,X_2 = 1} = (\beta_0 + \beta_2) + \beta_1 X_1
+\]
+so the two regression functions have the same slope \( \beta_1 \) but different intercepts. The coefficient \( \beta_2 \) represents \blue{\textbf{the difference in slopes}} at all level of \( x_1 \) (weight).
+<<fuel21, echo=FALSE>>=
+mtcars <- mtcars |> mutate(vs = factor(vs)) 
+m1 <- lm(mpg ~ wt + vs, data = mtcars)
+
+df = cbind(mtcars, pred = predict(m1))
+ggplot(df, aes(x = wt, y = mpg, col = vs)) + geom_point() + 
+  theme_classic() + 
+  geom_line(mapping = aes(y = pred)) + labs(title = "Regression with Binary Predictor", subtitle = "Same slope but different intercept ") +
+  theme(plot.title = element_text(size = 9),
+  plot.subtitle = element_text(size = 8),
+  axis.title.x = element_text(size = 7),
+  axis.title.y = element_text(size = 7),
+  text = element_text(family = "KpRoman"))
+@
+
+\subsection{Interaction with quantitative predictors}
+Furthermore, we can let the qualitative and quantitative variables \red{interact} with each other.
+\[
+	y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \red{\beta_3 x_{i1} x_{i2}} + \epsilon_i,
+\]
+so if \( X_2 = 0 \) then
+\[
+	\expectCond{Y}{X_1, X_2 = 0} = \beta_0 + \beta_1 X_1,
+\]
+while if \( X_2 = 1 \) then
+\[
+	\expectCond{Y}{x_1, X_2 = 0} = (\beta_0 + \beta_2) + (\beta_1 + \beta_3) X_1. 
+\]
+As a result, the two regression functions have different slopes and different intercepts.
+<<fuel22, echo=FALSE>>=
+m2 <- lm(mpg ~ wt * vs, data = mtcars)
+df = cbind(mtcars, pred = predict(m2))
+df$vs = factor(df$vs)
+ggplot(df, aes(x = wt, y = mpg, col = vs)) + geom_point() + 
+  theme_classic() + 
+  geom_line(mapping = aes(y = pred)) + labs(title = "Regression with Binary Predictor", subtitle = "Different slope and different intercept ") +
+  theme(plot.title = element_text(size = 9),
+  plot.subtitle = element_text(size = 8),
+  axis.title.x = element_text(size = 7),
+  axis.title.y = element_text(size = 7),
+  text = element_text(family = "KpRoman"))
+@
+Fitting and inferences for interaction models (not only between quantitative and qualitative predictors) also follow \red{hierarchy}.
+\begin{itemize}
+	\item Do not include an interaction term unless all the main effect terms are included.
+	\begin{itemize}
+		\item Do not fit the model \( Y \sim X_1 + X_1 X_2 \), since it lacks the main effect term \( X_2 \),
+		\item Do not fit \( Y \sim X_1 + X_2 + X^{2}_1 X_2 \), since it lacks the main effect term \( X^{2}_1 \). 
+	\end{itemize}
+	\item If the interaction term is significant, then do not drop the main effect terms regardless of whether they are significant or not.
+	\begin{itemize}
+		\item \eg\: If \( \beta_3 \) in the model \( Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \beta_3 X_1 X_2 + \epsilon \) is significant, then do not drop the main effect term \( \beta_1 X_1 \) and \( \beta_2 X_2 \) even when \( \beta_1 \) and \( \beta_2 \) are not significant. 
+	\end{itemize}
+\end{itemize}
+
+\subsection{Syntax in R}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[-1]X},
+		column{1} = {mode=dmath}
+		}
+		\toprule
+			\text{Syntax in R} & Meaning  \\
+		\midrule
+			X_1 + X_2 & main effects of both \( X_1 \) and \( X_2 \)  \\
+			X_1 : X_2 & second-order interaction effect of \( X_1 \) and \( X_2 \) \\
+			X_1 * X_2 & all main and interaction effects of \( X_1 \) and \( X_2 \) \\
+			X_1 : X_2 : X_3 & third-order interaction effect of \( X_1, X_2 \) and \( X_3 \) \\
+			X_1 * X_2 * X_3 & all main, second-order, and third order interaction effects among \( X_1,X_2,X_3 \)  \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+For example, \texttt{lm}\( (y \sim X_1 * X_2 * X_3) \) is the same as
+\[
+	\texttt{lm}(y \sim X_1 + X_2 + X_3 + X_1:X_2 + X_2:X_3 + X_1:X_3 + X_1:X_2:X_3)
+\]
+\subsection{Fitting model with qualitative predictors in R}
+\begin{itemize}
+	\item \red{If you want to treat a predictor to be qualitative, you have to convert it to factor}. \inlinecode{R}|mtcars = mtcars |> mutate (vs = factor(vs))|
+	\item After that, you can put the variable into the \texttt{lm} command. For example, here I fit a model where two types of engine shaped have the same slope but different intercept:
+	\[
+		y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \epsilon_i
+	\]
+	and the coefficient \( \beta_2 \) represents the difference in the intercept of the two engine types.
+\end{itemize}
+<<fuel23>>=
+summary(m1)
+@
+From this output, the regression equation for each type of engine is
+\begin{align*}
+	\hat{Y} &= 33 - 4.44 X_1, \ \text{for V-shaped}\ (X_2 = 0) \\
+	\hat{Y} &= (33 + 3.15) - 4.44 X_1 \\
+	&= 36.15 - 4.44 X_1 \ \text{for straight}\ (X_2 = 1)
+\end{align*}
+
+I can fit a model with interaction between weight and engine-type \( y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_3 x_{i1} + \beta_2 x_{i2} + \beta_3 x_{i1}x_{i2} + \epsilon_i \)
+<<fuel24>>=
+summary(m2)
+@
+\begin{align*}
+	\hat{Y} &= 29.53 - 3.50 X_1, \ \text{for V-shaped}\ (X_2 = 0) \\
+	\hat{Y} &= (29.53 + 11.17) - (-3.50 -  2.90) X_1 \\
+	&= 41.30 - 6.40 X_1 \ \text{for straight}\ (X_2 = 1)
+\end{align*}
+
+\subsection{Multi-classes qualitative predictor}
+Consider a regression of tool wear \( (Y) \) on speed \( (X_1) \) and tool types, where model is a qualitative variable with \( C = 4 \) types (M1, M2, M3, M4). We need \( C - 1 = 3 \) indicator variables.
+\[
+	X_2 = \begin{cases}
+		1, &\ \text{if M1} \\
+		0, &\ \text{otherwise}.
+	\end{cases} \quad
+	X_3 = \begin{cases}
+		1, &\ \text{if M2} \\
+		0, &\ \text{otherwise}.
+	\end{cases} \quad
+	X_4 = \begin{cases}
+		1, &\ \text{if M3} \\
+		0, &\ \text{otherwise}.
+	\end{cases}
+\]
+and the regression function is
+\[
+	y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_3 x_{i3} + \beta_4 x_{i4} + \epsilon_i
+\]
+The class of the qualitative predictor corresponding to all indicator being 0 is called as the \blue{\textbf{base}} or \blue{\textbf{reference}} level. For example, it is \( M_4 \) in that example, so \( \beta_2,\beta_3,\beta_4 \) corresponds to the differences in the intercept of the other types with the base level.
+\begin{figure*}[H]
+	\centering
+	\includegraphics{multi-class qualitative predictor.png}
+\end{figure*}
+
+\subsection{Notes on qualitative predictor}
+\begin{itemize}
+	\item One can have models with more than one qualitative predictor as well as interaction between them (but quickly leads to a huge number of predictors).
+	\item One question you might ask in this analysis is \purple{``How much the results change if we change the base level''?}
+	\begin{itemize}
+		\item The estimated coefficients will change, but  \blue{the difference (either the intercept or the slope) among any two categories will remain constant.}
+		\item \zcref{sec:3} we will study the idea of ``estimable linear combination'' to make this precise.
+		\item For this analysis, \gold{make sure to be explicit about the base level}.
+	\end{itemize}
+\end{itemize}
+
+\subsection{Seattle housing data example}
+\begin{itemize}
+	\item Model the log housing price \( (Y) \) with two potential predictors: log square feet \( (X_1) \) and condition of the house. Condition is a qualitative predictor with \( 5 \) levels from 1 to 5.
+	\item Choose condition \( 1 \) as a base level and ﬁt the model including interaction of log square feet and condition.
+	\[
+		y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \dotsb + \beta_5 x_{i5} + \beta_6 x_{i1}x_{i2} + \dotsb + \beta_9 x_{i1} x_{i5} + \epsilon_i
+	\]
+	where \( x_{ij} = 1 \) if condition of observation \( i \) is \( j \), and 0 otherwise for \( j = 2,\dotsc,5 \).
+\end{itemize}
+<<Seattle1>>=
+### Seattle Housing data
+housing.data <- fread("data/Seattle_house_data.csv") |> dplyr::select(price, sqft_living, condition)
+### IMPORTANT: Convert condition to factor
+housing.data <- housing.data |> mutate(condition = factor(condition))
+housing.fit <- lm(log(price) ~ log(sqft_living)*condition, data = housing.data)
+summary(housing.fit)
+@
+We can write out the estimated regression function for each condition to be
+\[
+	\hat{Y} = \begin{cases}
+		7.67 + 0.69 X_1, &\ \text{condition 1}  \\
+		(7.67 + 0.11) + (0.69 - 0.02) X_1, &\ \text{condition 2} \\
+		(7.67 - 0.84) + (0.69 + 0.13) X_1, &\ \text{condition 3} \\
+		(7.67 - 0.91) + (0.69 + 0.14) X_1, &\ \text{condition 4} \\
+		(7.67 - 2.03) + (0.69 + 0.30) X_1, &\ \text{condition 5} \\
+	\end{cases}
+\]
+We can visualize the relationships between log housing price and log square feet corresponding to each condition.
+<<Seattle2, echo=FALSE>>=
+ggplot(housing.data, aes(x = log(sqft_living), y = log(price), group = condition, 
+                         color = condition)) + # geom_point() +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) + theme_classic() +
+  theme(axis.title.x = element_text(size = 7),
+  axis.title.y = element_text(size = 7),
+  text = element_text(family = "KpRoman"))
+@
+
+\subsection{Hypotheses testing with qualitative variables}
+A qualitative variable has significant (additive or interaction) effect when \red{at least} one coefficient of the corresponding indicator variables is significant.
+
+In the previous example, condition has an interaction effect with area if at least one of \( \beta_6,\dotsc,\beta_9 \) is not equal to zero.
+\[
+	H_0\colon \beta_6 = \dotsb = \beta_9 = 0 \ \text{vs}\ H_1\colon \ \text{at least one of}\ \beta_6,\dotsc,\beta_9 \neq 0.
+\]
+As such, the sequential ANOVA table in R always give the extra sum of squares together, \( \SSR(X_6,\dotsc,X_9 \mid X_1,\dotsc, X_5) \) not for a separate indicator variable.
+<<Seattle3>>=
+anova(housing.fit)
+@
+Likewise, the Sum Sq for condition is \( \SSR(X_2,\dotsc,X_5 \mid X_1) \) with 4 degrees of freedom.
+
+\chapter{ANOVA Models for Experimental Data}\label{sec:3}
+\section{Design with one factor}
+One factor design:
+\begin{itemize}
+	\item Aim to comparing the effect of one factor with \( t \) known levels on a response \( Y \). The list of levels is fixed.
+	\item For the \( i \)th level, \( n_i \geq 2 \) replicates are conducted, so there is a total of \( n = \sum_{i=1}^{t} \) experimental units
+	\item Assignment of levels to experimental units are \purple{Randomised}. 
+\end{itemize}
+\red{Randomisation} is key to protecting against bias due to \blue{confounding} factor, which can be unknown to the experimenter.
+
+\subsection{Caffeine data}
+Does caffeine stimulation affect the rate at which individuals can tap their fingers?
+\begin{itemize}
+	\item \( n=30 \) male students randomly allocated to \( t=3 \) groups of 10 students each:
+	\begin{itemize}
+		\item Group 1: zero caffeine dose
+		\item Group 2: low caffeine dose
+		\item Group 3: high caffeine dose
+	\end{itemize}
+	\item Two hours after treatment, each subject tapped fingers as quickly as possible for a minute. Number of taps is recorded.
+\end{itemize}
+<<caffeine1, echo=FALSE>>=
+caffeine <- read.table("data/caffeine.txt",header=TRUE)
+# Boxplot of data
+ggplot(caffeine, aes(Dose, Taps)) + 
+  geom_boxplot() + 
+  theme_bw()  +
+  theme(text = element_text(family = "KpRoman"))
+@
+
+\subsection{The factor-effect model}
+\begin{align*}
+	y_{ij} &= \mu + \alpha_i + \epsilon_{ij}, \\
+	\epsilon_{ij} &\sim \gaussian{0}{\sigma^{2}}, \ i=1,\dotsc,t, \ j=1,\dotsc,n_i
+\end{align*}
+\begin{itemize}
+	\item \( y_{ij}, i = 1,\dotsc,t, j= 1,\dotsc, n_i \) denotes the \( j \)th replicates for \( i \)th level. \ie there are \( n_i \) observations for the \( i \)th level
+	\item \( \mu \) represents the \gold{overall mean}.
+	\item \( \alpha_i \) represents the \blue{difference} between the mean of \( i \)th level and the overall mean. Together \( \mu_i = \mu + \alpha_i \) represents the mean of \( i \)th level
+	\item \( \epsilon_{ij} \) is the independent error term.
+\end{itemize}
+
+\subsection{Notations}
+\begin{itemize}
+	\item \( y_{i\bullet} = \sum\limits_{j=1}^{n_i} y_ij, \overbar{y}_{i\bullet} = n_{i}^{-1} y_{i\bullet} \): sum and average of response for the \( i \)th level 
+	\item \( y_{\bullet\bullet} = \sum\limits_{i=1}^{t} y_{i\bullet} = \sum\limits_{i=1}^{t}\sum\limits_{j=1}^{n_i} y_{ij}, \overbar{y}_{\bullet\bullet} = n^{-1} y_{\bullet\bullet} \): sum and average of all responses.
+\end{itemize}
+
+\subsection{Factor effect model}
+The factor-effect model is a linear model with
+\begin{gather*}
+	\symbf{\beta}_{(t+1)\times 1} =
+	\begin{pmatrix}
+		\mu & \alpha_1 & \cdots & \alpha_t \\
+	\end{pmatrix}^{\top}
+	\\
+	\symbf{y}_{n \times 1} =
+	\begin{pmatrix}
+		y_{11} & \cdots & y_{1n} & y_{2n} & \cdots & y_{tn_t} \\
+	\end{pmatrix}^{\top}
+	\\
+	\symbf{X}_{n \times (t+1)} =
+	\begin{bmatrix}
+		1 & 1 & 0 & \cdots &  0 \\
+		1 & 1 & 0 & \cdots &  0 \\
+		\vdots & \vdots & \vdots & \ddots & \vdots  \\
+		1 & 1 & 0 & \cdots &  0 \\
+		1 & 0 & 1 & \cdots &  0 \\
+		\vdots & \vdots & \vdots & \ddots & \vdots \\
+		1 & 0 & 0 & \cdots & 1  \\
+	\end{bmatrix}
+\end{gather*}
+Note that \( \rank(\symbf{X}) = t < (t+1) \) since the first column is equal to the sum of all remaining columns.
+
+\subsection{Least square estimators}
+Normal equations: \( \symbf{X}^{\top} \symbf{X}  \symbf{\hat{\beta}} = \symbf{X}^{\top} \symbf{y} \), \ie
+\begin{gather*}
+	\begin{pmatrix}
+		n & n_1 & \cdots & & n_t \\
+		n_1 & n_1 & 0 & \cdots & 0 \\
+		\vdots & \vdots & \ddots & & \vdots \\
+		& & & & \\
+		n_1 & 0 & \cdots & 0 & n_t \\
+	\end{pmatrix}
+	\begin{pmatrix}
+		\hat{\mu} \\
+		\hat{\alpha}_1 \\
+		\vdots \\
+		\\
+		\hat{\alpha}_t \\
+	\end{pmatrix}
+	=
+	\begin{pmatrix}
+		y_{\bullet\bullet} \\
+		y_{1\bullet} \\
+		\vdots \\
+		\\
+		y_{t\bullet} \\
+	\end{pmatrix},\\
+	n \hat{\mu} + \sum_{i=1}^{t} n_i \hat{\alpha}_i = y_{\bullet\bullet}, n_i\hat{\mu} + n_i\hat{\alpha}_i = y_{i\bullet},\ i = 1,\dotsc,n
+\end{gather*}
+Without any further constraint, the system has an \blue{infinite number of solution}. The two most common constraints are:
+\begin{itemize}
+	\item Sum constraint: \( \sum_{i=1}^{t} n_i \hat{\alpha}_i = 0 \), or
+	\item First treatment constraint: \( \hat{\alpha}_1 = 0 \) (which level is considered the first treatment is arbitrary).
+\end{itemize}
+
+\subsection{Different constraints lead to different estimates}
+\begin{itemize}
+	\item Under sum constraint, we have \( n\hat{\mu} = y_{\bullet\bullet} \), so \( \hat{\mu} = \overbar{y}_{\bullet\bullet} \), then \( \hat{\alpha}_i = \overbar{y}_{i\bullet} - \overbar{y}_{\bullet\bullet} \), \( i = 1,\dotsc,n \)
+	\item Under first treatment constraint, we have \( \hat{\mu} = \overbar{y}_{1\bullet} \), and \( \hat{\alpha}_i = \overbar{y}_{i\bullet} - \overbar{y}_{1\bullet} \) for \( i \geq 2 \).
+	\item R uses the first treatment constraint, with the first treatment being the first level of the categorical variable.
+\end{itemize}
+
+\subsection{Caffeine data}
+<<caffeine2a>>=
+overallMean <- mean(caffeine$Taps)
+groupsMeans = tapply(caffeine$Taps,caffeine$Dose,mean); 
+c(groupsMeans, overallMean = overallMean)
+# Fit ANOVA model with first treatment constraint 
+m1 <- lm(Taps ~ Dose, data = caffeine)
+summary(m1) |> broom::tidy()
+@
+If we change the level that is considered the first treatment and rerunning the model, we will get different estimates.
+<<caffeine2b>>=
+caffeine$Dose <- factor(caffeine$Dose, levels = c("Zero", "Low", "High"))
+m1 <- lm(Taps ~ Dose, data = caffeine)
+summary(m1) |> broom::tidy()
+@
+
+\subsection{Estimable linear combination}
+\begin{itemize}
+	\item Although different constraints lead to different estimates of \( \symbf{\beta} \), there exists a class of linear combinations of \( \symbf{\beta} \) that are uniquely determined, which we call them to be \green{\textbf{estimable}}
+	\item We will use the following result without proving it.
+\end{itemize}
+\begin{mybox}
+Let \( \Theta = \symbf{a}^{\top} \symbf{\beta} \) denote a linear combination of coefficients in a linear model \( \symbf{y} = \symbf{X \beta} + \symbf{\epsilon} \), where the design matrix \( \symbf{X} \) has dimension \( n \times p \) and where \( \symbf{a} \) is a \( p \times 1 \) row vector. Hence, \( \Theta \) is estimable if and only if there exist another vector \( \symbf{c} \) of dimension \( n \times 1 \) such as \( \symbf{a}^{\top} = \symbf{c}^{\top} \symbf{X} \); in other words, \( \symbf{a} \) is a linear combination of \purple{row vectors} of \( \symbf{X} \)
+\end{mybox}
+Fortunately, most useful linear combinations are estimable.
+
+Noting that \( \symbf{\beta} = (\mu, \alpha_1,\dotsc,\alpha_t)^{\top} \), so the estimable linear combination has the form
+\[
+	\Theta = \symbf{a}^{\top} \symbf{\beta} = \mleft( \sum_{i=1}^{t} c_i \mright) \mu + \sum_{i=1}^{t} c_i \alpha_i
+\]
+Below are the most important estimable linear combinations:
+\begin{itemize}
+	\item Group mean \( \mu_i = \mu + \alpha_i \) (\( c_i = 1 \) and \( c_j = 0 \forall i \neq j \)).
+	\item Differences between groups \( \alpha_i - \alpha_j (c_i = 1, c_j = 1, c_k = 0 \forall k \neq i,j) \) 
+	\item In general, any \blue{contrast} \( \sum_{i=1}^{t} c_i \alpha_i \), with \( \sum_{i=1}^{t} c_i = 0 \).
+	\item When a linear combination is estimable, then we can use \purple{any} \( \symbf{\alpha}^{\top} \hat{\symbf{\beta}} \) to estimate it, with \( \hat{\symbf{\beta}} \) \purple{any} solution of the normal equation (regardless of the constraints) 
+	\item Example: for the group mean
+	\begin{align*}
+		\hat{\mu}_i = \hat{\mu} + \hat{\alpha}_i &= \overbar{y}_{\bullet\bullet} + (y\var_{i\bullet} -  \overbar{y}_{\bullet\bullet})\ \text{(under sum constraint)} \\
+		&= \overbar{y}_{1\bullet} + (\overbar{y}_{i\bullet} - \overbar{y}_{1\bullet}) \ \text{(under 1st treatment constraint)} \\
+		&= \overbar{y}_{i\bullet}.
+	\end{align*}
+	\item Verify that in both sum and first treatment constraint, the mean difference between group \( i \) and group \( j \) estimated by \( \hat{\alpha}_i - \hat{\alpha}_j = \overbar{y}_{i\bullet} - \overbar{y}_{j\bullet} \). 
+\end{itemize}
+
+\subsection{Partitioning of variability}
+Similar to the multiple linear regression model case, we also have the following partitioning of variability
+\[
+	\tcbhighmath{\sum_{i=1}^{t}\sum_{j=1}^{n_i} (y_{ij} - \overbar{y}_{\bullet\bullet})^{2} = \sum_{i=1}^{t}\sum_{j=1}^{n_i} (y_{ij - \overbar{y}_{i\bullet}})^{2} + \sum_{i=1}^{t} n_i (\overbar{y}_{i\bullet} - \overbar{y}_{\bullet\bullet})^{2}}
+\]
+\begin{itemize}
+	\item \( \SST = \sum_{i=1}^{t}\sum_{j=1}^{n_i} (y_{ij} - \overbar{y}_{\bullet\bullet})^{2} \): total sum of squares
+	\item \( \SSE = \text{SSW} = \sum_{i=1}^{t}\sum_{j=1}^{n_i} (y_{ij} - \overbar{y}_{i\bullet})^{2} \): \red{within}-treatment sum of squares, playing the same role as SSE in the linear model.
+	\item \( \text{SSTr} = \text{SSB} = \sum_{i=1}^{t} n_i(\overbar{y}_{i\bullet} - \overbar{y}_{\bullet\bullet})q^{2} \): \green{between}-treatment sum of squares, playing the same role as SSR in the linear model.
+\end{itemize}
+
+\subsection{Degrees of freedom}
+\begin{itemize}
+	\item SSTotal has \( \red{n-1} \) df.
+	\item SSW has \( \blue{n-t} = n - \rank(\symbf{X}) \) df. As a result,
+	\[
+		MSW = \frac{\SSE}{n-t} \ \text{is an unbiased estimator for}\ \sigma^{2}
+	\]
+	\item For SSB: it can be proved that
+	\[
+		\expect{\text{SSB}} = (t-1)\sigma^{2} + \sum_{i=1}^{t} n_i(\mu_i - \overbar{\mu})^{2}
+	\]
+	with \( \overbar{\mu} = n^{-1} \sum_{i=1}^{t} n_i \mu_i \), so it has \( t-1 \) df. 
+\end{itemize}
+
+\subsection{Omnibus F-test}
+\[
+	H_0\colon \mu_1 = \mu_2 = \dotsb = \mu_t \ \text{vs}\ H_a\colon \mu_i \neq \mu_j \ \text{for some} i \neq j
+\]
+We apply the same general F-test as developed before.
+\begin{itemize}
+	\item Under \( H_1\colon \) we have \( \SSE(H_1) = \text{SSW} \), with \( n-t \) df.
+	\item Under \( H_0\colon \) we have \( \SSE(H_0) = \text{SSTotal} \), with \( n-1 \) df.
+\end{itemize}
+\[
+	\tcbhighmath{F = \frac{(\text{SSTotal} - \text{SSW})/(n-1-(n-t))}{\text{SSW}/(n-t)}} = \frac{\text{MSB}}{\text{MSW}}
+\]
+Under \( H_0 \), since \( \mu_i = \overbar{\mu} \), then \( \expect{\text{MSB}} = (t-1)\sigma^{2} \) so \( F \sim F_{t-1,n-t} \)
+
+\subsection{Analysis of variance table}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{X[2]XXXX[1.2]X}
+		\toprule
+		Source of variation & df & SS & MS & F & \( \probaOf{> F}  \)   \\
+		\midrule
+			Treatment & \( t-1 \)  & SSB & MSB & MSB/MSW & p-value  \\
+			Residuals & \( n-t \)  & SSW & MSW &  &   \\
+		\midrule
+			Total & \( n-1 \)  &  &  &  &   \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+We reject \( H_0 \) if \( p \)-value = \( \probaOf{F_{t-1,n-t} > F} < \alpha \)
+<<caffeine4>>=
+anova(lm(Taps ~ Dose, data = caffeine)) |> broom::tidy()
+@
+
+\subsection{Estimating contrasts}
+Recall, any contrast has the form \( c = \sum_{i} c_i \alpha_i \) with \( \sum_{i} c_i = 0 \); this implies \( \sum_{i} c_i \mu_i = \sum_{i} c_i \alpha_i + \mu \mleft( \sum_{i} c_i \mright) = \sum_{i} c_i \mu_i \).
+
+Since contrasts are estimable, an \blue{\textbf{unbiased}} estimator for it is \( \hat{c} = \sum_{i} c_i \hat{\alpha}_i \) regardless of the constraints we impose to obtain \( \hat{\alpha}_i \).
+\begin{itemize}
+	\item Under sum constraint: \( \sum_{i=1}^{t} n_i \hat{\alpha}_i = 0 \)
+	\[
+		\sum_{i=1}^{t} c_i \hat{\alpha}_i = \sum_{i=1}^{t} c_i (\overbar{y}_{i\bullet} - \overbar{y}_{\bullet\bullet}) = \sum_{i=1}^{t} c_i \overbar{y}_{i\bullet} - \overbar{y}_{\bullet\bullet} \sum_{i=1}^{t} c_i = \red{\sum_{i=1}^{t} c_i \overbar{y}_{i\bullet}}.
+	\]
+	\item Under treatment constraint \( \hat{\alpha}_1 = 0 \) and note \( \sum_{i=2}^{t} c_i = -c_1 \):
+	\[
+		\sum_{i=1}^{t} c_i \hat{\alpha}_i = \sum_{i=2}^{t} c_i (\overbar{y}_{i\bullet} - \overbar{y}_{1\bullet}) = \sum_{i=2}^{t} c_i \overbar{y}_{i\bullet} - \overbar{y}_{1\bullet} \sum_{i=2}^{t} c_i = \red{\sum_{i=1}^{t} c_i \overbar{y}_{i\bullet}}.
+	\]
+\end{itemize}
+Noting \( \expect{\overbar{y}_{i\bullet}} = \mu + \alpha_i \) and \( \var(\overbar{y}_{i\bullet}) = \sigma^{2}/n_i \), then
+\begin{gather*}
+	\expect{\hat{c}} = \expect{\sum_{i=1}^{t} c_i \overbar{y}_{i\bullet}} = \sum_{i=1}^{t} c_i (\mu+\alpha_i) = \sum_{i=1}^{t} c_i \alpha_i = c, \\
+	\var(\hat{c}) = \var\mleft( \sum_{i} c_i \overbar{y}_{i\bullet} \mright) = \sum_{i=1}^{t} c^{2}_i \mleft( \frac{\sigma^{2}}{n_i} \mright) = \sigma^{2} \sum_{i=1}^{t} \frac{c^{2}_i}{n_i}.
+\end{gather*}
+Replacing \( \sigma^{2} \) by \( \hat{\sigma}^{2} \), so the \( 100(1-\alpha)\% \) CI for \( \sum_{i=1} c_i \alpha_i \) is
+\[
+	\tcbhighmath{c \pm t_{n-1,\alpha/2} \se(\hat{c}), \se(\overbar{c}) = \hat{\sigma} \sqrt{\sum_{i=1}^{t} \frac{c^{2}_i}{n_i}}}
+\]  
+Recall that R uses the first treatment constraint to provide the estimates in the summary table. However, it is more precise to say, what is reported in the summary table are the point estimates and standard errors for \( t \) estimable linear combinations, including one group mean and \( (t-1) \) \red{treatment contrast}.
+<<caffeine3>>=
+m1 <- lm(Taps ~ Dose, data = caffeine)
+summary(m1) |> broom::tidy()
+@
+\subsection{Caffeine example}
+
+\subsection{Hypothesis testing for contrast}
+\[
+	H_0\colon c = c_0 \ \text{vs}\ H_1\colon c(>,<,\neq) c_0
+\]
+Test statistic:
+\[
+	T = \frac{\hat{c} - c_0}{\se(\hat{c})} \sim t_{n-1} \ \text{under}\ H_0
+\]
+\begin{table}[H]
+	\begin{tblr}{
+		colspec = {X[-1]XXX},
+		width = {0.65\linewidth},
+		column{2-4} = {mode={dmath}}
+		}
+		\toprule
+			\( H_a \) & H_1\colon c \neq c_0 & H_1\colon c > c_0 & H_1\colon c < c_0 \\
+		\midrule
+			p-value & 2\probaOf{t_{n-t} > \lvert T \rvert } & \probaOf{t_{n-t} > T} & \probaOf{t_{n-t} < T}  \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+Reject \( H_0 \) if \( p \)-value \( < \alpha \)
+
+\subsection{Examples}
+Testing at significance level 5\%
+\begin{itemize}
+	\item Whether the mean of the Low and the Zero group are significantly different.
+	\item Whether the mean of the High group is greater than the average of the Low and Zero group.
+\end{itemize}
+<<caffeine5>>=
+# Model difference between Low and Zero 
+c1 <- rbind("L-Z" = c(0, -1, 1))
+testc1_m1 <- glht(m1, c1)
+summary(testc1_m1) |> broom::tidy()
+
+# Now test a difference between High and average of Low and Zero
+c2 <- rbind("HighVsAvgLowZero" = c(1, -1/2, -1/2))
+summary(glht(m1, c2), test = adjusted("none"))
+# We can get the F-test as well
+summary(glht(m1, c2), test = Ftest())
+
+# If we want to use m1, then the first element of c2 has to be 0
+c2_for_m1 <- rbind("HighVsAvgLowZero" = c(0, -1/2, -1/2))
+summary(glht(m1, c2_for_m1), test = adjusted("none"))
+@
+
+\subsection{Post-ANOVA multiple comparison}
+\begin{itemize}
+	\item When the \( F \)-test for ANOVA is significant, we often construct confidence intervals (CI) for \textit{all} the pairwise differences \( \mu_j - \mu_k \) among the groups, adjusted for multiple comparisons.
+	\item All CIs have the form: \( \hat{\mu}_j - \hat{\mu}_k + t^\ast \se(\hat{\mu}_j - \hat{\mu}_k) \), where \( t^\ast \) are appropriate multipliers based on Bonferroni, Tukey, or Scheff\'e method.
+	\item In R, that can be done using the \texttt{emmeans} package.
+\end{itemize}
+<<caffeine6, fig.dim = c(5,1)>>=
+confint(pairs(emmeans(m1, "Dose"), adjust="bonferroni"))
+confint(pairs(emmeans(m1, "Dose"), adjust="tukey"))
+
+confint(pairs(emmeans(m1, "Dose"), adjust="bonferroni")) |> plot () + 
+geom_vline (xintercept = 0, color = "#992240") +
+theme_classic() +
+  theme(text = element_text(family = "KpRoman"))
+
+confint(pairs(emmeans(m1, "Dose"), adjust="tukey")) |> plot () + 
+geom_vline (xintercept = 0, color = "#992240") +
+theme_classic() +
+  theme(text = element_text(family = "KpRoman"))
+@
+
+\section{Block designs}
+\begin{itemize}
+	\item In an experiment, a \textbf{block} is a group of experimental units (EU) such that EUs in the same block are more homogeneous with each other than EUs in different blocks.
+	\item Hence, it is desirable to eliminate possible ``block effects'' that can be confounded with treatment effects.
+\end{itemize}
+An example:
+\begin{itemize}
+	\item To investigate the effects of four different types of fungicides (labelled A,B,C,D) on the yield of potatoes in field plots, with an untreated treatment (labelled 0) included as a baseline.
+	\item In the field, heterogeneity is present at large scales, so the experimenter identifies \purple{four blocks, each of five plots} for the experiment.
+\end{itemize}
+\subsection{Randomised complete block design (RCBD)}
+\begin{itemize}
+	\item Randomisation is carried out \red{\textbf{within}} each block.
+	\item The design is complete if all the factor levels are assigned to the experimental units within each block.
+\end{itemize}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[1.2,c]X[c]X[c]X[c]X[1.2,c,mygreen!30]},
+		row{6} = {myblue!30},
+		width = 0.65\linewidth,
+		column{1-5} = {mode=dmath},
+		cell{1}{1,5} = {r=2}{},
+		cell{1}{2} =  {c=3}{},
+		cell{6}{5} = {mygold!30}
+		}
+		\toprule
+			\text{Block} & \text{Trt} &  &  & \text{Mean}  \\
+		\cmidrule{2-4}
+			 & 0 & \cdots & D &   \\
+		\midrule
+			1 & y_{01} & \cdots & y_{D1} & \overbar{y}_{\bullet1}  \\
+			\vdots & \vdots & \ddots & \vdots & \vdots  \\
+			4 & y_{04} & \cdots & y_{D4} & \overbar{y}_{\bullet4}  \\
+			\text{Mean} & \overbar{y}_{D1} & \cdots & \overbar{y}_{D\bullet} & \overbar{y}_{\bullet\bullet}  \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+
+\subsection{Analyse the data obtained from RCBD}
+\begin{itemize}
+	\item Assume factor \( A \) (factor of interest) has \( a \) levels and B (block) has \( b \) levels.
+	\item \purple{Main effect} model:
+	\[
+		y_{ij} = \mu + \alpha_i +\beta_j + \epsilon_{ij}, \ \epsilon_{ij} \sim \gaussian{0}{\sigma^{2}}
+	\]
+	\begin{itemize}
+		\item \( i = 1,\dotsc,a \) and \( j = 1,\dotsc,b \).
+		\item \( y_{ij} \) is the response for the unit at level \( i \) of factor \( A \) and level \( j \) of factor \( B \).
+		\item \( \alpha_1,\dotsc,\alpha_a \) and \( \beta_1,\dotsc,\beta_b \) are parameters describing the effects of A and B, respectively.
+		\item Let \( n = ab \) be the total number of observations.
+	\end{itemize}
+\end{itemize}
+
+\subsection{Matrix form}
+Assume \( a = 2, b = 3 \) then the matrix form of the model is
+\[
+	\begin{bmatrix}
+		 y_{11} \\
+		 y_{12} \\
+		 y_{13} \\
+		 \vdots \\
+		 		\\
+		 y_{23} \\
+		\CodeAfter
+		\UnderBrace{1-1}{6-1}{\symbf{y}}
+	\end{bmatrix}
+	=
+	\begin{bNiceArray}{c|cc|ccc}
+		1 & 1 & 0 & 1 & 0 &  0 \\
+		1 & 1 & 0 & 0 & 1 &  0 \\
+		1 & 1 & 0 & 0 & 0 &  1 \\
+		\vdots & \vdots & \vdots & \vdots & \vdots & \vdots  \\
+		 &  &  &  &  &   \\
+		1 & 0 & 1 & 0 & 0 &  1 \\
+		\CodeAfter
+		\UnderBrace{1-1}{6-6}{\symbf{X}}
+	\end{bNiceArray}
+	\begin{bmatrix}
+		 \mu \\
+		 \alpha_1 \\
+		 \alpha_2 \\
+		 \beta_1 \\
+		 \beta_2 \\
+		 \beta_3 \\
+		\CodeAfter
+		\UnderBrace{1-1}{6-1}{\symbf{\beta}}
+	\end{bmatrix}
+	+
+	\begin{bmatrix}
+		 \epsilon_{11} \\
+		 \epsilon_{12} \\
+		 \epsilon_{13} \\
+		 \vdots \\
+		 \\
+		 \epsilon_{23} \\
+		\CodeAfter
+		\UnderBrace{1-1}{6-1}{\symbf{\epsilon}}
+	\end{bmatrix}
+	%\\[10pt]
+\]
+We have \( \rank(\symbf{X}) = \rank(\symbf{X}^{\top}\symbf{X}) = 4 = a+b-1 < 6 \), so we need two constraints to obtain an estimate for \( \symbf{\beta} \). Furthermore, each column of \( \symbf{X}_A \) is uncorrelated with each column of \( \symbf{X}_B \).
+
+\subsection{Estimating parameters}
+Similar to one-way ANOVA model, the most two common constraints are 
+\begin{itemize}
+	\item Sum constraints: \( \sum_{i=1}^{a} \hat{a}_i = \sum_{j=1}^{b} \hat{\beta}_j = 0 \).
+	\item First treatment constraints: \( \hat{\alpha}_1 = \hat{\beta}_1 = 0 \) (default in R).
+\end{itemize}
+With these constraints, we can get unique estimates for parameters \( \symbf{\beta} \). For example, with \( \hat{\alpha}_1 = \hat{\beta}_1 = 0 \), we get
+\[
+	\hat{\mu} = \overbar{y}_{1\bullet} + \overbar{y}_{\bullet1} - \overbar{y}_{\bullet\bullet}, \hat{\alpha}_i = \overbar{y}_{i\bullet} - \overbar{y}_{1\bullet}, \hat{\beta}_j = y_{\bullet j} - \overbar{y}_{\bullet1}
+\]
+for \( i, \geq 2 \).
+
+\subsection{Estimable linear combination}
+Regardless of the constraints, \green{\textbf{estimable linear combination}} of \( \symbf{\beta} \) are linear combination of the row vectors of \( \symbf{X} \).
+\begin{mybox}
+	In the main effect model, a linear combination is estimable if it has the form \(  c \mu + \sum_{i=1}^{a} c_i \alpha_i +\sum_{j=1}^{b} d_j \beta_j \) with \( c = \sum_{i=1}^{a} = \sum_{j=1}^{b} \)
+\end{mybox}
+\begin{minipage}[t]{0.48\linewidth}
+	Estimable
+	\begin{itemize}
+		\item Group mean \( \mu + \alpha_i + \beta_j \)
+		\item \( \alpha_i - \alpha_{i^\prime}, \beta_j - \beta_{j^\prime} \)
+		\item \( \sum_{i=1}^{a} c_i \alpha_i + \sum_{j=1}^{b} d_j \beta_j \), with \( c = \sum_{i=1}^{a} = \sum_{j=1}^{b} \)
+	\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+	Non-estimable
+	\begin{itemize}
+		\item Each element of \( \symbf{\beta} \)
+		\item \( \mu + \alpha_i \)  
+	\end{itemize}
+\end{minipage}
+
+\subsection{Partitioning total variability}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[2]X[2]XXX[2]},
+		width = 0.7\linewidth
+		}
+		\toprule
+			Source & df & SS & MS & F \\
+		\midrule
+			Factor \( A \)  & \( a-1 \) & SS\textsubscript{A} & MS\textsubscript{A} & MS\textsubscript{A}/MSE \\
+			Factor \( B \) & \( b-1 \) & SS\textsubscript{B} & MS\textsubscript{B} & MS\textsubscript{B}/MSE \\
+			Residuals & \( ab-a-b-1 \) & SSE & MSE\\
+		\midrule
+			Total & \( ab-1 \) & SSTo \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+\( \SSF_A = b \sum_{i=1}^{a} (\overbar{y}_{i\bullet} - \overbar{y}_{\bullet\bullet})^{2}, \SSF_B = a \sum_{j=1}^{b}(\overbar{y}_{\bullet j} - \overbar{y}_{\bullet\bullet})^{2} \)
+
+\( \SSE = \SST - \SSF_A - \SSF_B = \sum_{i=1}^{a} \sum_{j=1}^{b} (y_{ij} - y_{\bullet\bullet})^{2} - \SSF_A - \SSF_B \) 
+
+Due to the \purple{balance design}, these sum of squares are \blue{\textbf{NOT}} dependent upon the order of A and B in the model.
+
+\subsection{Estimable parameters}
+For estimable parameters, the standard error of the corresponding estimator is obtained in a similar way as in the one-way ANOVA model using the law of variance and covariance.
+
+For example,
+\[
+	\var(\hat{\alpha}_{i} - \hat{\alpha}_{i^\prime}) = \var(\overbar{y}_{i\bullet} - \overbar{y}_{i^\prime \bullet}) = \frac{2\sigma^{2}}{b}
+\]
+so the standard error is \( \sqrt{2}\hat{\sigma} / \sqrt{b} \) where \( \hat{\sigma} = \sqrt{\MSE} \) 
+
+\subsection{Assumption on block design}
+\begin{itemize}
+	\item An implicit assumption of the block design is that A and B do \blue{not interact}, \ie the effect of the level of A on the outcome does not change with the level of B.
+	\item Such assumption allows the effect of A and B can be estimated even \red{without replication}.
+	\begin{itemize}
+		\item There is only one observation for each factor-level combination of A and B in the previous model.
+	\end{itemize}
+	\item In the most general way, this assumption can only be tested if we have \( n_{ij} \geq 2 \) replicate for all factor-level combinations of A and B. Usually in this case, both A and B are the factors of interest.
+\end{itemize}
+
+
+\section{Factorial designs}
+\subsection{Randomised complete factorial designs}
+\begin{itemize}
+	\item A complete factorial experiment include \green{\textbf{all possible factor-level combinations}} in the design.
+	\item All the factor-level combinations are \blue{randomly assigned} to experiment units.
+	\begin{itemize}
+		\item Pros: useful for evaluating joint factor effects (interactions),
+		\item Cons: very expensive.
+	\end{itemize}
+	\item Terminologies:
+	\begin{itemize}
+		\item A design is called \purple{complete} if all combinations of treatments are observed \ie \( n_{ij} \neq 0 \)
+		\item A design is called \red{balanced} if we have equal numbers of observations for each combination, \ie \( mn_{ij} = r > 0 \). 
+	\end{itemize}
+	\item A student experiment was run to test the performance of 4 brands of batteries under 2 different environments (room temperature and cold).
+	\item For each of the 8 treatment combinations, 2 batteries of a particular brand were put into a flashlight.
+	\item The flashlight was then turned on and allowed to run until the light went out. The number of minutes the flashlight stayed on was recorded. Each treatment condition was run twice.
+\end{itemize}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[c]X[1.2,c]X[1.2,c]X[c,mygreen!30]},
+		row{7} = {myblue!30},
+		width = 0.65\linewidth,
+		column{2-4} = {mode=dmath},
+		cell{1}{1,4} = {r=2}{},
+		cell{1}{2} =  {c=2}{},
+		cell{7}{4} = {mygold!30}
+		}
+		\toprule
+			Batteries & \text{Temp} &  & \text{Mean}  \\
+		\cmidrule{2-3}
+			 & \text{Cold} & \text{Room} &   \\
+		\midrule
+			A & \underbrace{y_{111},\dotsc,y_{11r}}_{\overbar{y}_{11\bullet}} & \underbrace{y_{211},\dotsc,y_{21r}}_{\overbar{y}_{21\bullet}} & \overbar{y}_{\bullet1\bullet}  \\
+			B & \underbrace{y_{121},\dotsc,y_{12r}}_{\overbar{y}_{12\bullet}} & \underbrace{y_{221},\dotsc,y_{24r}}_{\overbar{y}_{22\bullet}} & \overbar{y}_{\bullet2\bullet}  \\
+			C & \underbrace{y_{131},\dotsc,y_{13r}}_{\overbar{y}_{13\bullet}} & \underbrace{y_{231},\dotsc,y_{23r}}_{\overbar{y}_{23\bullet}} & \overbar{y}_{\bullet3\bullet}  \\
+			D & \underbrace{y_{141},\dotsc,y_{14r}}_{\overbar{y}_{14\bullet}} & \underbrace{y_{241},\dotsc,y_{24r}}_{\overbar{y}_{24\bullet}} & \overbar{y}_{\bullet4\bullet}  \\
+			\text{Mean} & \overbar{y}_{1\bullet\bullet} & \overbar{y}_{2\bullet\bullet} & \overbar{y}_{\bullet\bullet\bullet}  \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+
+\subsection{Factor-effect model with interaction}
+The model to analyse this design is
+\[
+	y_{ijk} = \mu + \alpha_i +\beta_j + \green{\gamma_{ij}} + \epsilon_{ijk}, \ \epsilon_{ijk} \sim \gaussian{0}{\sigma^{2}}
+\]
+\( i = 1,\dotsc,a, j = 1,\dotsc,b, k = 1,\dotsc,r \)
+\begin{itemize}
+	\item \( y_{ijk} \) is the observation corresponding to the \( k \)th replicated for the \( i \) level of \( A \) and \( j \) level of \( B \).
+	\item \( \alpha_i, \beta_j \) represents the \blue{effects} of \( i \) level of \( A \) and \( j \) level of \( B \) respectively.
+	\item \( \gamma_{ij} \)'s represents the interaction between the \( i \) level of \( A \) and the \( j \)th level \( B \).
+	\item \( e_{ijk} \) is the random noise.
+\end{itemize}
+
+\subsection{Matrix form}
+Let's assume \( a = 3,b = 2 \) and \( k = 2 \). Then the matrix form is
+\[
+	\begin{bmatrix}
+		 y_{111} \\
+		 y_{112} \\
+		 \vdots \\
+		 y_{211} \\
+		 y_{212} \\
+		 \vdots \\
+		 y_{321} \\
+		 y_{322} \\
+		\CodeAfter
+		\UnderBrace{1-1}{8-1}{\symbf{y}}
+	\end{bmatrix}
+	=
+	\begin{bNiceArray}{c|ccc|cc|cccc}
+		1 & 1 & 0 & 0 & 1 & 0 & 1 & 0 & \cdots & 0 \\
+		1 & 1 & 0 & 0 & 1 & 0 & 1 & 0 & \cdots & 0 \\
+		\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \ddots & \vdots  \\
+		1 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & \cdots & 0 \\
+		1 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & \cdots & 0 \\
+		\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \ddots & \vdots  \\
+		1 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & \cdots & 1 \\
+		1 & 0 & 0 & 1 & 0 & 1 & 0 & 0 & \cdots & 1 \\
+		\CodeAfter
+		\UnderBrace{1-1}{8-10}{\symbf{x}}
+	\end{bNiceArray}
+	\begin{bmatrix}
+		 \mu \\
+		 \alpha_1 \\
+		 \alpha_2 \\
+		 \alpha_3 \\
+		 \beta_1 \\
+		 \beta_2 \\
+		 \gamma_{11} \\
+		 \vdots \\
+		 \gamma_{32} \\
+		\CodeAfter
+		\UnderBrace{1-1}{9-1}{\symbf{\beta}}
+	\end{bmatrix}
+	+
+	\begin{bmatrix}
+		\epsilon_{111} \\
+		\epsilon_{112} \\
+		\vdots \\
+		\epsilon_{211} \\
+		\epsilon_{212} \\
+		\vdots \\
+		\epsilon_{321} \\
+		\epsilon_{322} \\
+	   \CodeAfter
+	   \UnderBrace{1-1}{8-1}{\symbf{y}}
+   \end{bmatrix}
+	%\\[10pt]
+\]
+\begin{itemize}
+	\item \textbf{X} can be partitioned into 4 parts,
+	\[
+		\symbf{X} = \begin{bmatrix}
+			\textbf{1} & \symbf{X}_A & \symbf{X}_B & \symbf{X}_{AB} \\
+		\end{bmatrix},
+	\]
+	each column of the first three parts can be written as a linear combination of the columns in the last part.
+	\item In general, \( \rank(\symbf{X}) = ab < (a+1)(b+1) \), where the second is the number of columns of \( \symbf{X} \). Hence to solve the normal equation \( \symbf{X}^{\top} \symbf{X} \symbf{b} = \symbf{X}^{\top} \symbf{y} \), we need \( (a+1)(b+1) - ab = a + b + 1 \) constraints.
+\end{itemize}
+
+\subsection{Solving normal equations}
+\begin{itemize}
+	\item Sum constraints:
+	\[
+		\sum_{i=1}^{a} \hat{\alpha}_i = \sum_{j=1}^{b} \hat{\beta}_j = 0, \sum_{i=1}^{a} \hat{\gamma}_{ij} = 0 \ \red{\text{for all}\ j}, \sum_{j=1}^{b} \hat{\gamma}_{ij} = 0 \ \red{\text{for all}\ i}
+	\]
+	The last two expressions only impose \( a+b-1 \) constraints among \( \hat{\gamma}_{ij} \) instead of \( a+b \) constraints.
+	\item Treatment constraints:
+	\[
+		\hat{\alpha}_1 = \hat{\beta}_1 = 0, \hat{\gamma}_{1j} = 0 \ \red{\text{for all}\ j}, \hat{\gamma}_{i1} = 0 \ \red{\text{for all}\ i}.
+	\]
+	Similarly, the last two expressions impose \( a + b - 1 \) constraints, since \( \hat{\gamma}_{11} \) appear in both.
+\end{itemize}
+
+\subsection{Estimable linear combinations}
+Recall a linear combination of \( \symbf{\beta} \) is estimable if and only if \purple{it equals a linear combination of row vectors of \( \symbf{X} \)}.
+\begin{itemize}
+	\item There is \blue{\textbf{NO}} estimable combination that only involves \( \alpha \)'s or \( \beta \)'s alone.
+	\begin{itemize}
+		\item No main effect, \eg \( \alpha_1 - \alpha_2 \) is estimable.
+	\end{itemize}
+	\item Important estimable linear combinations:
+	\begin{itemize}
+		\item Group mean \( \mu_{ij} = \mu + \alpha_i + \beta_j + \gamma_{ij} \).
+		\item Interaction effect: \( \gamma_{ij} - \gamma_{ij^\prime} - (\gamma_{i^\prime j} - \gamma_{i^\prime j^\prime}) \).
+	\end{itemize}
+\end{itemize}
+Under the sum constraint, we have an estimate
+\[
+	\hat{\mu} = \overbar{y}_{\bullet\bullet\bullet},\ \hat{\alpha}_i = \overbar{y}_{i\bullet\bullet} - \overbar{y}_{\bullet\bullet\bullet},\ \hat{\beta}_j = \overbar{y}_{\bullet j \bullet} - \overbar{y}_{\bullet\bullet\bullet},\ \hat{\gamma}_{ij} = \overbar{y}_{ij\bullet} - \overbar{y}_{i\bullet\bullet} - \overbar{y}_{\bullet j\bullet} + \overbar{y}_{\bullet\bullet\bullet}
+\]
+so the estimate for group mean is
+\[
+	\hat{\mu}_{ij} = \overbar{y}_{ij\bullet},
+\]
+and the estimate for the interaction effect is
+\[
+	\overbar{y}_{ij\bullet} - \overbar{y}_{ij^\prime \bullet} - \mleft( \overbar{y}_{i^\prime j \bullet} - \overbar{y}_{i^\prime j^\prime \bullet} \mright)
+\]
+
+\subsection{Partitioning total variability}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[2.5]X[2]XXX[2]},
+		width = 0.75\linewidth
+		}
+		\toprule
+			Source & df & SS & MS & F \\
+		\midrule
+			Factor \( A \)  & \( a-1 \) & SS\textsubscript{A} & MS\textsubscript{A} & MS\textsubscript{A}/MSE \\
+			Factor \( B \) & \( b-1 \) & SS\textsubscript{B} & MS\textsubscript{B} & MS\textsubscript{B}/MSE \\
+			Interactions & \( (a-1)(b-1) \) & SS\textsubscript{AB} & MS\textsubscript{AB} & MS\textsubscript{AB}/MSE \\
+			Residuals & \( ab(r-1) \) & SSE & MSE\\
+		\midrule
+		Total & \( abr-1 \) & SSTo \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+
+Due to the \purple{balance design}, these sum of squares are \blue{\textbf{NOT}} dependent upon the order of A and B.
+
+\subsection{Testing interaction}
+We first want to test whether all the interactions are significant:
+\begin{align*}
+	H_0 &\colon \gamma_{ij} - \gamma_{ij^\prime} - \mleft( \gamma_{ij} - \gamma_{i^\prime j^\prime} \mright) = 0, \ i \neq i^\prime,\ j \neq j^\prime \\
+	H_a &\colon \text{not}\ H_0
+\end{align*}
+The \( F \)-statistic is
+\[
+	F = \frac{\MSF_{AB}}{\MSE} \sim F_{(a-1)(b-1), abr(r-1)} \ \text{under}\ H_0,
+\]
+so we reject \( H_0 \) at significance level \( \alpha \) if \( p \)-value =
+\[
+	\probaOf{F_{(a-1)(b-1), abr(r-1)} > F} < \alpha 
+\]
+\red{Noting that if the interaction is significant, we will never test for the main effect, because no main effect is estimable.}
+
+\subsection{Interaction plot}
+<<batteries1, echo=FALSE, results='hide'>>=
+dat <- read.table("data/batteries.txt", header = T, sep = "\t") |>
+  rename(Temp = Condition) |>
+  mutate(Temp = factor(gsub(" Temp", "", Temp)))
+
+Y <- dat$TimetoFail
+t <- dat$Temp
+b <- dat$Brand
+g <- dat$Group
+m <- mean(Y)
+mt <- tapply(Y, t, mean)
+mb <- tapply(Y, b, mean)
+c(All = m, mt, mb) # overall mean & group means
+M1 <- lm(TimetoFail ~ Temp + Brand, data = dat) #<<
+
+print(broom::tidy(M1), digits = 4)
+
+newdata <- expand.grid(
+  Temp = c("Room", "Cold"),
+  Brand = c("A", "B", "C", "D")
+)
+pred <- predict(M1, as.data.frame(newdata))
+cbind(newdata, pred)
+
+# Interaction plot
+M2 <- lm(TimetoFail ~ Temp * Brand, data = dat)
+
+# Getting mean of each group
+
+datMean <- dat |>
+  group_by(Temp, Brand) |>
+  summarize(MeanTime = mean(TimetoFail))
+@
+<<batteries2, echo=FALSE>>=
+anova(M2) |> broom::tidy()
+# Interaction plot
+ggplot(datMean, aes(x = Brand, y = MeanTime, color = Temp)) +
+  geom_point(size = 3) +
+  geom_line(aes(group = Temp)) +
+  theme_classic() +
+  theme(text = element_text(family = "KpRoman"))
+@
+
+\subsection{Pairwise comparison}
+Since the interaction is significant, the pairwise differences should be computed among the mean of all factor-level combinations.
+<<batteries3, echo=FALSE, fig.dim = c(6,5)>>=
+confint(pairs(emmeans(M2 , ~ Temp*Brand), adjust="bonferroni")) |> plot () +
+geom_vline (xintercept = 0, color = "#992240") +
+theme_classic() +
+theme(text = element_text(family = "KpRoman"))
+@
+
+\subsection{Dressing example}
+\begin{itemize}
+	\item Dressing percentages (less 70\%) is the percentage of the live animal that ends up as carcass
+	\item \( n=24 \) swine.
+	\item Swine are classified by sex (2 levels), \ie \( a=2 \) and breed (4 levels), \ie \( b=4 \) 
+\end{itemize}
+<<dressing1, echo=FALSE>>=
+dat <- read.table("data/dressing.txt", header = TRUE) |>
+  mutate(sex = factor(sex), breed = factor(breed))
+
+# Anova for two-way additive
+anova(lm(dress ~ sex * breed, data = dat)) |> broom::tidy()
+ggplot(dat, aes(breed, dress, color = sex)) +
+  geom_boxplot() +
+  stat_summary(
+    fun = mean, geom = "point",
+    aes(group = sex), size = 3
+  ) +
+  stat_summary(
+    fun = mean, geom = "line",
+    aes(group = sex)
+  ) +
+  theme_classic() +
+  theme(
+	text = element_text(family = "KpRoman")
+  )
+@
+The line for each \texttt{sex} factor does not have the same trend due in particular to \text{breed} 4, but the variability of the response for \texttt{breed} 4 male is large and \purple{makes the interaction insignificant}.
+<<dressing2>>=
+anova(lm(dress ~ sex + breed, data = dat)) |> broom::tidy()
+@
+The model now has the additive effect only,
+\[
+	y_{ijk} = \mu + \alpha_i + \beta_j + \epsilon_{ijk}.
+\]
+This model is essentially just a slight generalization of the main effect model, so you can verify yourself that in this model the main effect, \eg \( H_0 \colon \alpha_i - \alpha^\prime_i = 0 \) for \( i \neq i^\prime \) is estimable.
+<<dressing3>>=
+mean(dat$dress)
+tapply(dat$dress, dat$sex, mean)
+tapply(dat$dress, dat$breed, mean)
+tapply(dat$dress, list(dat$sex,dat$breed), mean)
+@
+
+\section{Nested design}
+\subsection{Nested factors}
+\begin{itemize}
+	\item In the previous block designs and factorial designs, every level of A appears in every level of B. This is an example of what we called \blue{\textbf{crossed factors}}
+	\item Another common design is the \gold{\textbf{nested design}}, where every level of one factor (B) is combined with (``nested inside'') \textit{only one level} of another factor (A) in the design.
+	\begin{itemize}
+		\item {\small The levels of B have a different meaning in one level of A than in another}
+	\end{itemize}
+	\item This is an example of an \green{incomplete} design.
+\end{itemize}
+
+\subsection{An example}
+\begin{itemize}
+	\item A school survey students on the use of technology in three different \gold{units}, including English, Chemistry, and Geology.
+	\item In each subject, students were assigned into classes with 3 different \blue{teachers}, so there are 9 instructors in total.
+	\item For each class, there are 4 students’ responses.
+\end{itemize}
+
+\subsection{Nested designs}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[c]X[1.2,c]X[1.2,c]X[1.2,c]X[c,mygreen!30]},
+		width = 0.7\linewidth,
+		column{2-5} = {mode=dmath},
+		row{12} = {myblue!30},
+		cell{1}{1,5} = {r=2}{},
+		cell{1}{2} =  {c=3}{},
+		cell{12}{5} = {mygold!30},
+		cell{3-5}{3,4} = {gray!30},
+		cell{6-8}{2,4} = {gray!30},
+		cell{9-11}{2,3} = {gray!30}
+		}
+		\toprule
+			Teacher & \text{Unit} &  &  & \text{Mean}  \\
+		\cmidrule{2-4}
+			 & \text{English} & \text{Chemistry} & \text{Geology} &  \\
+		\midrule
+			E1 & \overbar{y}_{1(1)\bullet} & & & \\
+			E2 & \overbar{y}_{2(1)\bullet} & & & \\
+			E3 & \overbar{y}_{3(1)\bullet} & & & \\
+			C1 & & \overbar{y}_{1(2)\bullet} & & \\
+			C2 & & \overbar{y}_{2(2)\bullet} & & \\
+			C3 & & \overbar{y}_{3(2)\bullet} & & \\
+			G1 & & & \overbar{y}_{1(3)\bullet} & \\
+			G2 & & & \overbar{y}_{2(3)\bullet} & \\
+			G3 & & & \overbar{y}_{3(3)\bullet} & \\
+			Mean & \overbar{y}_{1\bullet\bullet} & \overbar{y}_{2\bullet\bullet} & \overbar{y}_{3\bullet\bullet} & \overbar{y}_{\bullet\bullet\bullet} \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+
+\subsection{Analyse data from the nested design}
+Model
+\[
+	y_{ijk} = \mu + \alpha_i + \blue{\beta_{j(i)}}   + \epsilon_{ijk}, \ \epsilon_{ijk} \sim \gaussian{0}{\sigma^{2}}
+\]
+\( i = 1,\dotsc,a, j = 1,\dotsc,b, k = 1,\dotsc,r \)
+\begin{itemize}
+	\item \( y_{ijk} \) is the response of the \( k \)th observation in the \( i \)th level of \( A \) and the \( j \)th level of \( B \) nested in the \( i \)th level of A.
+	\item \( \mu, \alpha_i, \epsilon_{ijk} \) are the overall mean, the effect of the \( i \)th level of A, and the random noise, respectively.
+	\item \( \beta_{j(i)} \) is the effect of the \( j \)th level of B \blue{nested in the \( i \)th level of A}.
+\end{itemize}
+
+\subsection{Matrix form}
+Assume \( a=b=r=2 \), the matrix form \( \symbf{y} = \symbf{X \beta} + \symbf{\epsilon} \) is 
+\[
+	\begin{bmatrix}
+		 y_{111} \\
+		 y_{112} \\
+		 y_{121} \\
+		 y_{122} \\
+		 y_{211} \\
+		 y_{212} \\
+		 y_{221} \\
+		 y_{222} \\
+		\CodeAfter
+		\UnderBrace{1-1}{8-1}{\symbf{y}}
+	\end{bmatrix}
+	=
+	\begin{bNiceArray}{c|cc|cccc}
+		1 & 1 & 0 & 1 & 0 & 0 & 0 \\
+		1 & 1 & 0 & 1 & 0 & 0 & 0 \\
+		1 & 1 & 0 & 0 & 1 & 0 & 0 \\
+		1 & 1 & 0 & 0 & 1 & 0 & 0 \\
+		1 & 0 & 1 & 0 & 0 & 1 & 0 \\
+		1 & 0 & 1 & 0 & 0 & 1 & 0 \\
+		1 & 0 & 1 & 0 & 0 & 0 & 1 \\
+		1 & 0 & 1 & 0 & 0 & 0 & 1 \\
+		\CodeAfter
+		\UnderBrace{1-1}{8-7}{\symbf{X} = [\symbf{1}\ \symbf{X}_A\ \symbf{X}_{B(A)}]}
+	\end{bNiceArray}
+	\begin{bmatrix}
+		 \mu \\
+		 \alpha_1 \\
+		 \alpha_2 \\
+		 \beta_{1(1)} \\
+		 \beta_{2(1)} \\
+		 \beta_{1(2)} \\
+		 \beta_{2(2)} \\
+		\CodeAfter
+		\UnderBrace{1-1}{7-1}{\symbf{\beta}}
+	\end{bmatrix}
+	+
+	\begin{bmatrix}
+		 \epsilon_{111} \\
+		 \epsilon_{112} \\
+		 \epsilon_{121} \\
+		 \epsilon_{122} \\
+		 \epsilon_{211} \\
+		 \epsilon_{212} \\
+		 \epsilon_{221} \\
+		 \epsilon_{222} \\
+		\CodeAfter
+		\UnderBrace{1-1}{8-1}{\symbf{y}}
+	\end{bmatrix}
+	%\\[10pt]
+\]
+\begin{itemize}
+	\item \( \symbf{X} \) has a total of \( 1 + a + ab \) columns.
+	\item The sum of all columns in \( \symbf{X}_A \) is equal to the first column, and the \( i \)th column in \( \symbf{X}_A \) is equal to \( b_i \) columns in \( \symbf{X}_{A(B)} \), so the rank of \( \symbf{X} \) is \( 1 + a + ab - (1+a) = ab \).
+	\item Hence we need \( a + 1 \) constraints to solve normal equations, and the most common constraints are \( \hat{\alpha}_1 = 0, \hat{\beta}_{1(i)} = 0 \) for all \( i = 1,\dots,a \). With these constraints we have
+	\[
+		\hat{\alpha}_i = \overbar{y}_{1(i)\bullet} - \overbar{y}_{1(1)\bullet}, \hat{\beta}_{j(i)} = \overbar{y}_{j(i)\bullet} - \overbar{y}_{1(i)\bullet}
+	\]
+\end{itemize}
+
+\subsection{Estimability}
+This \( \symbf{X} \) matrix also yields that, any linear combination of \( \symbf{\beta} \) is estimable if and only if it has the form
+\begin{tcolorbox}[colback=white, colframe=mygold, sharp corners, halign=flush center,fontupper=\sffamily, ams nodisplayskip]
+	\begin{gather*}
+		c \mu + \sum_{i=1}^{a} d_i \alpha_i + \sum_{i=1}^{a} \sum_{j=1}^{b} w_{ij} \beta_{j(i)}
+	\end{gather*}
+	with \( c = \sum_{i=1}^{a} d_i \) and \( d_i = \sum_{j=1}^{b_i} w_{ij} \) for \( i = 1,\dotsc,a \). 
+\end{tcolorbox}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec= {XX},
+		width = 0.65\linewidth,
+		column{1-2} = {mode=dmath}
+		}
+		\toprule
+			\text{Linear Combination} & \text{Estimator}  \\
+		\midrule
+			\mu + \alpha_i + \beta_{j(i)} & \hat{\mu} + \hat{\alpha}_i + \hat{\beta}_{j(i)} = \overbar{y}_{j(i)}  \\
+			\beta_{j(i)} - \beta_{j^\prime (i)} & \overbar{y}_{j(i)} - \overbar{y}_{j^\prime(i)}  \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+Note that the main effects \( \alpha_i - \alpha_{i^\prime} \) is not estimable.
+
+\subsection{Partitioning total variability}
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[2]X[2]XXX[2]},
+		width = 0.65\linewidth
+		}
+		\toprule
+			Source & df & SS & MS & F \\
+		\midrule
+		Factor \( A \)  & \( a-1 \) & SS\textsubscript{A} & MS\textsubscript{A} & MS\textsubscript{A}/MSE \\
+		Factor \( B \)  & \( a(b-1) \) & SS\textsubscript{B(A)} & MS\textsubscript{B(A)} & MS\textsubscript{B(A)}/MSE \\
+		Residuals & \( ab(r-1) \) & SSE & MSE\\
+		\midrule
+		Total & \( abr-1 \) & SSTo \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+\( \SSF_{A} = br \sum_{i=1}^{a} (\overbar{y}_{i\bullet\bullet} - \overbar{y}_{\bullet\bullet\bullet})^{2} \), \( \SSF_{B(A)} = \SSF(B \mid A) = r \sum_{i=1}^{a} \sum_{j=1}^{b} (\overbar{y}_{ij\bullet} - \overbar{y}_{\bullet\bullet\bullet})^{2} \), \( \SSE = \sum_{i=1}^{a} \sum_{j=1}^{b} \sum_{k=1}^{r} (y_{ijk} - \overbar{y}_{ij\bullet})^{2}, \hat{\sigma}^{2} = \MSE \)
+
+\red{The order of B and A can't be changed.} Particularly, the \( \SSF(B \mid A) \) is the extra sum of square.
+\begin{itemize}
+	\item The test \( F = \MSF_A / \MSE \sim F_{a-1,ab(r-1)} \) tests the contribution of \( A \) when the model only has the intercept \( (\mu) \)
+	\item The test statistic, \( F = \MSF_(B(A)) / \MSE \sim F_{a(b-1),abr(r-1)} \) tests the contribution of \( B \) after \( A \) is already included in the model.
+	
+	Furthermore, it is also the same test statistic for \( H_0\colon \beta_{1(i)} = \dotso = \beta_{b(i)} \) for all \( i = 1,\dotsc,a \)
+	\item R syntax to fit nested model: \( \gold{y \sim A / B} \) or \( \gold{y \sim A = A=/B} \) 
+\end{itemize}
+
+\chapter{Linear Mixed Effect Models}\label{sec:4}
+\section{Motivation}
+\subsection{Fixed effect and random effect}
+\begin{itemize}
+	\item In the previous topic, a factor involved in a design has levels \cyan{specifically selected}  by the experimenter, hence the list of levels are known and fixed.
+	\begin{itemize}
+		\item Such factor is often called to have a \red{fixed effect} on the response.
+		\item The above linear model mostly focuses on analysing possible difference of \purple{mean} responses among those specific levels.
+	\end{itemize}
+	\item In contrast, a factor is called to have a \blue{random effect} if the levels are meant to be \green{\textbf{representative}} of a general population of possible levels.
+\end{itemize}
+
+\subsection{Example 1}
+\begin{itemize}
+	\item Response is the rating of job applicants.
+	\item Five personnel officers were selected at random to be interviewers, and four prospective employee candidates were assigned at random to each selected officer.
+	\item We are not interested in the differences between the five interviewers that happened to be picked; rather, we want to quantify and account for the effect of interviewers in general, so interviewer is a \blue{random effect factor}.
+	\begin{itemize}
+		\item These selected interviewers are representatives of a general ``population'' of interviewers.
+	\end{itemize}
+\end{itemize}
+<<interview1, echo=FALSE, fig.dim=c(4,3)>>=
+### One factor random effect model
+interview_dat <- read_table("data/interview.txt", 
+                            col_names = c("Score", "Officer", "Candidate"))
+interview_dat$Officer <- factor(interview_dat$Officer)
+
+# boxplot for each officer
+ggplot(interview_dat, aes(Officer, Score, group = Officer, fill=Officer)) +
+  geom_boxplot() + 
+  theme_classic() +
+  guides(fill = "none") + 
+  geom_hline(yintercept = mean(interview_dat$Score), linetype = "dashed") +
+  theme(text = element_text(family = "KpRoman"))
+@
+\subsection{Example 2}
+\begin{itemize}
+	\item A common industrial application is to use a designed experiment to study the components of variability in a measurement system, which aims to evaluate gauge repeatability and reproducibility studies
+	\begin{itemize}
+		\scriptsize{\item Gage repeatability is the ability of a single operator to obtain the same measurement value multiple times using the same measuring instrument (or gage) on the same feature of a single manufactured component (or part).}
+		\scriptsize{\item Gage reproducibility is the ability of different operators to obtain the same measured value multiple times using the same gage on the same part.}
+	\end{itemize}
+	\item First, a sample of 10 parts was selected. Next, a random or representative sample of three inspectors is selected. Finally, each inspector measures each part twice in a random order.
+\end{itemize}
+
+\subsection{Example 3}
+\begin{itemize}
+	\item A service center for electronic equipment wants to study the effects of make of disk drive (factor A) and technicians (B) on the service time.
+	\item Three makes of disk drives are considered, while the three technicians are selected at random from a large number of technicians who work at the company.
+	\item Each technician performs the service on five disks of each make
+\end{itemize}
+\subsection{Example 4: regression on clustered data}
+\begin{itemize}
+	\item Study the relationship between sleep deprivation versus the average reaction time.
+	\item \( m=18 \) participants participated in the study; at start (Day 0), they recorded their normal time of sleep.
+	\item After the first two days of trainings, they are restricted to only sleep 3 hours per day for \( T = 10 \) days, and the outcome is recorded for each day.
+	\item This is an example of \cyan{clustered} data setting, where each participant is considered as a cluster (\ie a group factor)
+	\begin{itemize}
+		\item Each participant can be considered a level of this factor
+		\item These levels are random samples from a population and the number of levels can be increasing.
+	\end{itemize}
+	\item The outcomes \blue{between} different clusters are considered independent, but the outcomes \red{within} the same cluster are \gold{not independent}.
+	\item Furthermore, while there seems to be an overall increasing trend between the reaction time versus Days, the trend is \textbf{\green{not homogenous}} among clusters.
+\end{itemize}
+\newpage
+<<sleepstudy1, echo=FALSE, fig.dim=c(5,4)>>=
+data(sleepstudy)
+ggplot(data = sleepstudy, aes(x = Days, y = Reaction)) + 
+  geom_point() + 
+  facet_wrap(vars(Subject), nrow = 3) +
+  theme(text = element_text(family = "KpRoman"))
+@
+
+\subsection{Fixed and random effects}
+\begin{itemize}
+	\item In some situations it is clear from the experiment whether an effect is fixed or random. However there are also situations in which calling an effect fixed or random depends on your point of view, and on your interpretation and understanding.
+	\item With fixed effects we are primarily interested in the \gold{means} of the factor levels (and differences between them). With random effects, we are primarily interested in their \blue{variances}.
+\end{itemize}
+
+\section{Model formulation}
+\subsection{Linear mixed effect (LMM) models}
+\begin{itemize}
+	\item A common characteristics of all the three examples above are that we have replicates for at least one level of a factor.
+	\item A linear mixed effect model typically specifies (1) a linear model for each factor-level combination, and (2) an assumption on the distribution of the coefficients corresponding to levels of the random factor.
+\end{itemize}
+
+\subsection{Model description}
+The general form of a LMM is
+\[
+	\symbf{y} = \symbf{X}\symbf{\beta} + \symbf{Zu} + \symbf{\epsilon},
+	\begin{bmatrix}
+		 \symbf{u} \\
+		 \symbf{\epsilon} \\
+	\end{bmatrix}
+	\sim \gaussian{
+		\begin{bmatrix}
+		 \symbf{0} \\
+		 \symbf{0} \\
+	\end{bmatrix}}
+	{
+		\begin{bmatrix}
+			\symbf{G} & \symbf{0}  \\
+			\symbf{0} & \symbf{R}  \\
+		\end{bmatrix}
+	}
+\]
+where for the \( i \)th factor-level combination/cluster,
+\begin{itemize}
+	\item \( \symbf{y} \) is a \( n \times 1 \) vector of all responses
+	\item \( \symbf{X} \) is a \( n \times p \) design matrix of fixed effects, and \( \symbf{\beta} \) is a \( p \times 1 \) vector of \blue{fixed} parameters (shared among all levels).
+	\item \( \symbf{Z} \) is a \( n \times q \) design matrix of random effects, and \( \symbf{u} \) is a \( q \times 1 \) \gold{random} vector of all the level-specific coefficients.
+	\item \( \symbf{\epsilon} \) is a \( n \times 1 \) vector of random noises
+	\item The distribution assumption implies \( \symbf{u} \overset{\text{iid}}{\sim} \multinormal{q}{\textbf{0}}{\symbf{G}} \), \( \epsilon \sim \multinormal{q}{\textbf{0}}{\symbf{R}} \), with \( \symbf{G} \) and \( \symbf{R} \) being \( q \times q \) and \( n \times n \) covariance matrices, and \( \symbf{u} \) and \( \symbf{\epsilon} \) are independent.
+	\item As a result,
+	\[
+		\expect{\symbf{y}} = \symbf{X \beta},\ \var(\symbf{y}) = \var(\symbf{Zu} + \symbf{\epsilon}) = \symbf{ZG} \symbf{Z}^{\top} + \symbf{R} \coloneqq \symbf{V}
+	\]
+	\item By the property of the multivariate normal distribution, this model is equivalent to a \gold{hierarchical linear model}
+	\begin{align*}
+		\symbf{y} \mid \symbf{u} &\sim \gaussian{\symbf{X \beta} + \symbf{Zu}}{\symbf{R}} \\
+		\symbf{u} &\sim \gaussian{\textbf{0}}{\symbf{G}}.
+	\end{align*}
+\end{itemize}
+
+\subsection{Example 1: One-way random effect model}
+Let \( y_{ij} \) be the \( j \)th response of the \( i \)th interview officer.
+\begin{itemize}
+	\item If officer were a fixed factor, the model would be
+	\[
+		y_{ij} = \mu + \alpha_i + \epsilon_{ij}, \epsilon_{ij} \sim \gaussian{0}{\sigma^{2}}
+	\]
+	\item Now to treat officer as a random model, we use one-way random effect model:
+	\[
+		y_{ij} = \mu + \gold{a_i} + \epsilon_{ij}, \gold{\epsilon_{ij} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_{a}}}, \epsilon_{ij} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}}
+	\]
+	\( a_i \) independent from \( \epsilon_{ij} \), \( i = 1,\dotsc,5,\ j = 1,\dotsc,4 \).
+	\item For fixed effect model, we have only one random variable to eplain \( y_{ij} \), but for random effect model, we have two random variables.
+\end{itemize}
+In the matrix formulation, we have \( n=20, p=1, q=5 \)
+\begin{gather*}
+	\symbf{y} = \mleft( y_{11},\dotsc,y_{14},y_{21},\dotsc,y_{54} \mright)^{\top}, \symbf{\epsilon} = \mleft( \epsilon_{11},\dotsc,\epsilon_{54} \mright)^{\top}, \symbf{\beta} = \mu,\\
+	\symbf{X} = \begin{bmatrix}
+		 1 \\
+		 1 \\
+		 \vdots \\
+		 1 \\
+	\end{bmatrix},
+	\symbf{u}= \begin{bmatrix}
+		 a_1 \\
+		 a_2 \\
+		 \vdots \\
+		 a_5 \\
+	\end{bmatrix},
+	\symbf{Z} = \begin{bmatrix}
+		1 & 0 & 0 & 0 &  0 \\
+		\vdots & \vdots & \vdots & \vdots &  \vdots \\
+		1 & 0 & 0 & 0 &  0 \\
+		0 & 1 & 0 & 0 &  0 \\
+		\vdots & \vdots & \vdots & \vdots &  \vdots \\
+		0 & 0 & 0 & 0 &  1 \\
+	\end{bmatrix},\\
+	\symbf{G} = \sigma^{2}_a \symbf{I}_5, \symbf{R} = \sigma^{2} \symbf{I}_{20}
+\end{gather*}
+Note there are only three parameters in this model \( \mu,\sigma^{2}_a \) and \( \sigma^{2} \)
+
+The covariance \( \var(y) \) has a \texttt{block diagonal} with a symmetric compound block.
+\[
+	\symbf{V} = \begin{bmatrix}
+		\symbf{\Sigma} & \textbf{0} & \cdots & \textbf{0}  \\
+		\textbf{0} & \symbf{\Sigma} & \cdots & \textbf{0}  \\
+		\vdots & \vdots & \ddots & \vdots  \\
+		\textbf{0} & \textbf{0} & \cdots & \symbf{\Sigma}  \\
+	\end{bmatrix}
+	= \sigma^{2}_{a} \symbf{Z}\symbf{Z}^{\top} + \sigma^{2} \symbf{I}_{20},
+	\symbf{\Sigma} = \begin{bmatrix}
+		\sigma^{2} + \sigma^{2}_{a} & \sigma^{2}_a & \sigma^{2}_a & \sigma^{2}_a  \\
+		\sigma^{2}_a & \sigma^{2} + \sigma^{2}_{a} & \sigma^{2}_a & \sigma^{2}_a  \\
+		\sigma^{2}_a & \sigma^{2}_a & \sigma^{2} + \sigma^{2}_{a} & \sigma^{2}_a  \\
+		\sigma^{2}_a & \sigma^{2}_a & \sigma^{2}_a & \sigma^{2} + \sigma^{2}_{a}  \\
+	\end{bmatrix}
+\]
+
+\subsection{Intraclass coefficient}
+From this model, for any \( i,i^\prime,j,k \):
+
+The \green{intraclass coefficient} is defined to be
+\[
+	\rho = \cor(y_{ij}, y_{ik}) = \frac{\cov(y_{ij},y_{ik})}{\sqrt{\var(y_{ij})\var(y_{ik})}} = \frac{\sigma^{2}_a}{\sigma^{2}_{a} + \sigma^{2}}
+\]
+
+\subsection{Example 2: Two-way random effects model with interaction}
+In the second example, we have two random factors (parts and operators). The statistical model is then
+\[
+	y_{ijk} = \mu + a_i + b_j + c_{ij} + \epsilon_{ijk},
+\]
+where \( a_i \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_a}, b_i \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_b}, c_{ij} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_{ab}}, \epsilon_{ijk} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}} \)
+
+where \( y_{ijk} \) is the \( k \)th measurement \( (k=1,2) \) made by the \( j \)th inspector \( j=1,\dotsc,n_b \) on the \( i = 1,\dotsc,n_a \), \( a_i \) represents the part effect, \( b_j \) represents the operator effect and \( c_{ij} \) represents the interaction. Here \( n_a = 10 \) and \( n_b = 3 \).
+
+In the matrix form \( \symbf{y} = \symbf{X}\symbf{\beta} + \symbf{Z}\symbf{u} + \symbf{\epsilon} \):
+\begin{gather*}
+	\symbf{y} = (y_{111}, y_{112},\dotsc,y_{n_a,11},\dotsc,y_{n_a,n_b,2})^{\top}, \symbf{\beta} = \mu, \symbf{u} = (a_1,\dotsc,a_{n_a},b_1,b_{n_b},c_{11},c_{12},c_{1n_b},\dotsc,c_{n_a n_b})^{\top}\\
+	\symbf{X} = \begin{bmatrix}
+		 1 \\
+		 1 \\
+		 \vdots \\
+		 1 \\
+		 1 \\
+	\end{bmatrix},
+	\symbf{Z} = \begin{bmatrix}
+		1 & 0 & \cdots & 0 & 1 & 0 & \cdots & 0 & 1 & \cdots & 0 \\
+		1 & 0 & \cdots & 0 & 1 & 0 & \cdots & 0 & 1 & \cdots & 0 \\
+		\vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \ddots & \vdots \\
+		0 & 0 & \cdots & 1 & 0 & 0 & \cdots & 0 & 0 & \cdots & 1 \\
+	\end{bmatrix}.
+\end{gather*}
+
+\subsection{Example 3: One fixed effect and one random effect}
+Let \( y_{ijk} \) be the \( k \)th service time for \( j \)th technician on the \( i \)th maker of disk drive.
+\[
+	y_{ijk} = \mu + \alpha_i + b_j + c_{ij} + \epsilon_{ijk},
+\]
+where \( b_j \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_b},c_{ij} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_{ab}}, \epsilon_{ijk} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}} \).
+
+Note that interaction between one fixed effect and one random effect is a random effect.
+
+In the matrix form \( \symbf{y} = \symbf{X}\symbf{\beta} + \symbf{Z}\symbf{u} + \symbf{\epsilon} \):
+\begin{gather*}
+	\symbf{y} = (y_{111},y_{112},\dotsc,y_{115},\dotsc,y_{121},\dotsc,y_{335})^{\top}, \symbf{\epsilon} = (\epsilon_{111},\epsilon_{112},\dotsc,\epsilon_{115},\dotsc,\epsilon_{121},\epsilon_{335})^{\top},\\
+	\symbf{\beta} = (\mu,\alpha_1,\alpha_2,\alpha_3)^{\top}, \symbf{u} = (b_1,b_2,b_3,c_{11},c_{12},c_{13},c_{21},c_{33})^{\top}\\
+	\symbf{X} = \begin{bmatrix}
+		1 & 1 & 0 &  0 \\
+		1 & 1 & 0 &  0 \\
+		\vdots & \vdots & \vdots &  \vdots \\
+		1 & 0 & 0 &  1 \\
+		1 & 0 & 0 &  1 \\
+	\end{bmatrix},
+	\symbf{Z} = \begin{bmatrix}
+		1 & 0 & 0 & 1 & 0 & \cdots &  0 \\
+		1 & 0 & 0 & 1 & 0 & \cdots &  0 \\
+		\vdots & \vdots & \vdots & \vdots & \vdots & \ddots &  \vdots \\
+		0 & 0 & 1 & 0 & 0 & \cdots &  1 \\
+	\end{bmatrix}.
+\end{gather*}
+We assume \( b_j \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_b} \) and \( c_{ij} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_{ab}} \) and \green{\( b_j \) and \( c_{ij} \) are independent with each other}. As a result, the covariance matrix \( \symbf{G} \) of random-effect \( \symbf{u} \) has a \red{block diagonal} structure.
+\[
+	\symbf{G} = \begin{bmatrix}
+		\sigma^{2}_b \symbf{I}_3 & \textbf{0}_{2\times4}  \\
+		\textbf{0}_{4\times2} & \sigma^{2}_{ab} \symbf{I}_6  \\
+	\end{bmatrix}
+\]
+We also assume \( \epsilon_{ijk} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}} \), \ie \( \symbf{R} = \var(\epsilon) = \sigma^{2}\symbf{I}_8 \).
+
+\subsection{Example 4: Hierarchical linear model}
+Recall the sleep study where we track the average reaction time based on the day of sleep derivation for 18 participants. We will build a hierarchical model and convert it to the LMM form.
+
+Let \( y_{it} \) be the outcome of the \( i \)th subject on day \( t \),
+\begin{align*}
+	\text{1st stage:}\ &y_{it} = \beta_0 + b_{\red{i1}}t + \epsilon_{it}, \epsilon_{it} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}} \\
+	\text{2nd stage:}\ &b_{\red{i1}} = \beta_1 + u_i, u_i \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_b} \\
+\end{align*}
+\begin{itemize}
+	\item \( b_{i1} \): subject-specific slope, \red{a random variable}
+	\item \( \beta_1 \): \green{fixed effect slope}, representing overall effects
+	\item \( \sigma^{2}_b \): \blue{variance parameters} representing heterogeneity of trends among subjects.
+	\item \( u_i \) and \( \epsilon_{it} \) are assumed to be independent
+\end{itemize}
+
+\subsection{Example 4: Random slope model}
+\begin{itemize}
+	\item Outcomes within the same cluster are correlated:
+	\[
+		\cov(y_{it},y_{it^\prime}) = \cov(b_{i1}t,b_{i1}t^\prime) = t\var(b_{i1})t^\prime = \sigma^{2}_b tt^\prime > 0
+	\]
+	generally when \( tt^\prime \neq 0 \)
+	\item The hierarchical model is equivalent to the LMM model
+	\[
+		y_{it} = \beta_0 + \beta_1 t + u_i t + \epsilon_{it} =
+	\]
+	with \( x_{it} = z_{it} = t \) and the same assumptions on \( v_i \) and \( \epsilon_{it} \) as above.
+\end{itemize}
+In matrix form \( \symbf{y} = \symbf{X}\symbf{\beta} + \symbf{Z}\symbf{u} + \symbf{\epsilon} \)
+\begin{gather*}
+	\symbf{y} = (y_{10},y_{11},\dotsc,y_{mT})^{\top}, \symbf{\epsilon} = (\epsilon_{10},\epsilon_{11},\dotsc,\epsilon_{mT})^{\top},\\
+	\symbf{X} = \begin{bmatrix}
+		1 & x_{10} \\
+		1 & x_{11}  \\
+		\vdots & \vdots  \\
+		1 & x_{1T}  \\
+		1 & x_{20}  \\
+		\vdots & \vdots  \\
+		1 & x_{mT}  \\
+	\end{bmatrix},
+	\symbf{\beta} = \begin{bmatrix}
+		 \beta_0 \\
+		 \beta_1 \\
+	\end{bmatrix},
+	\symbf{Z} = \begin{bmatrix}
+		z_{10} & 0 & \cdots & 0  \\
+		z_{11} & 0 & \cdots & 0  \\
+		\vdots & \vdots & \ddots & \vdots  \\
+		z_{1T} & 0 & \cdots & 0  \\
+		0 & z_{20} & \cdots & 0  \\
+		\vdots & \vdots & \ddots & \vdots  \\
+		0 & 0 & \cdots & z_{mT}  \\
+	\end{bmatrix},
+	\symbf{u} = \begin{bmatrix}
+		 u_1 \\
+		 u_2 \\
+		 \vdots \\
+		 u_m \\
+	\end{bmatrix}\\
+	\symbf{G} = \sigma^{2}_{b} \symbf{I}_m, \symbf{R} = \sigma^{2} \symbf{I}_{mT}
+\end{gather*}
+
+\subsection{What happens if we also want to include random intercepts?}
+The model become \( y_{it} = \beta_0 + \beta_1 t + u_{i1} + u_{i2}t + e_{it} \)
+
+\section{Likelihood estimation}
+\subsection{General strategy}
+\begin{itemize}
+	\item Generally, there are two sets of parameters in a LMM, including the fixed effect vector \( \symbf{\beta} \), and the two covariance matrices \( \symbf{G} \) and \( \symbf{R} \).
+	\item Note that the random effect \( \symbf{u} \) is a random vector, so we do not estimate it; instead we will predict a realisation of it by the (posterior) conditional expectation \( \expectCond{\symbf{u}}{\symbf{y}} \)
+	\item Hence, we need to form the likelihood based on the \blue{marginal distribution} of \( \symbf{y} \) , i.e the one that is marginalling the random effect \( \symbf{u} \).
+\end{itemize}
+
+\subsection{Estimating \texorpdfstring{\( \symbf{\beta} \)}{beta} when \texorpdfstring{\( \symbf{V} \)}{\textbf{V}} is known}
+Based on the previous model, we have \( \symbf{y} \sim \gaussian{\symbf{X}\symbf{\beta}}{\symbf{V}} \), so the marginal log-likelihood is
+\[
+	\ell(\symbf{\beta},\symbf{G},\symbf{R}) = -\frac{1}{2} \mleft\{ \log\abs{\symbf{V}} + (\symbf{y} - \symbf{X}\symbf{\beta})^{\top} \symbf{V}^{-1} (\symbf{y}-\symbf{X}\symbf{\beta}) \mright\} + c
+\]
+where \( \symbf{V} = \symbf{ZGZ}^{\top} + \symbf{R} \). Now , to maximize this function, we will conduct two steps:
+\begin{itemize}
+	\item \gold{Profiling}: Express the best \( \hat{\symbf{\beta}} \) in terms of \( \symbf{V} \) to obtain the profile likelihood.
+	\item Substituting this best \( \hat{\symbf{\beta}} \) into \( \ell \) 
+\end{itemize}
+
+\subsection{Step 1: Profile likelihood}
+The profiling step is equivalent to assuming \( \symbf{V} \) is known, so \( \symbf{y} \sim \gaussian{\symbf{X\beta}}{\symbf{V}} \). For previous models in sections \ref{sec:2} and \ref{sec:3}, we assume \( \symbf{y} \sim \gaussian{\symbf{X\beta}}{\sigma^{2}\symbf{I}_n} \) and use OLS to estimate \( \beta \). The current model only has a different covariance for \( \symbf{y} \), but if we let \( \tilde{\symbf{y}} = \symbf{V}^{-1/2} \symbf{y} \) and \( \tilde{\symbf{X}} = \symbf{V}^{-1/2} \), then \( \tilde{\symbf{y}} \sim \gaussian{\tilde{\symbf{X}}\symbf{\beta}}{\symbf{I}_n} \).
+
+Hence, we can use OLS on \( \mleft( \tilde{{\symbf{X}}},\tilde{\symbf{y}} \mright) \) to obtain the \red{generalised least square (GLS) estimator} of \( \symbf{\beta} \). If \( \symbf{X} \) is full-ranked, then
+\begin{tcolorbox}[colback=white, colframe=mygold, sharp corners, halign=flush center,fontupper=\sffamily, ams align*]
+	\hat{\symbf{\beta}} = \mleft( \tilde{\symbf{X}}^{\top}\tilde{\symbf{X}} \mright)^{-1} \tilde{\symbf{X}}^{\top} \tilde{\symbf{y}} &= \mleft( \symbf{X}^{\top}\symbf{V}^{-1}\symbf{X} \mright)^{-1} \symbf{X}^{\top}\symbf{V}^{-1} \symbf{y} \\
+	\cov\mleft( \hat{\symbf{\beta}} \mright) = \mleft( \tilde{\symbf{X}}^{\top} \tilde{\symbf{X}} \mright) &= \mleft( \symbf{X}^{\top}\symbf{V}^{-1}\symbf{X} \mright)^{-1}.
+\end{tcolorbox}
+If \( \symbf{X} \) does not have full rank, additional constraints, such as those in \zcref{sec:3} need to be imposed, but we can use any \( \hat{\symbf{\beta}} \) satisfying
+\[
+	\tilde{\symbf{X}}^{\top} \tilde{\symbf{X}} \hat{\symbf{\beta}} = \tilde{\symbf{X}}^{\top} \tilde{\symbf{y}}
+\]
+i.e \( \symbf{X}^{\top} \symbf{V}^{-1} \symbf{X} \hat{\symbf{\beta}} = \symbf{X}^{\top} \symbf{V}^{-1} \symbf{y} \), for computation.
+
+\subsection{Step 2: Estimating variance components - ML}
+\begin{itemize}
+	\item \( \symbf{V} = \symbf{ZGZ}^{\top} + \symbf{R} \) is rarely known in practice, since \( \symbf{G} \) and \( \symbf{R} \) are unknown and they are usually the main object of interest in the LMM.
+	\item Nevertheless, since we can express \( \hat{\symbf{\beta}} \) in terms of \( \symbf{V} \), then we maximise the profile likelihood
+	\[
+		\ell_p (\symbf{V}) = -\frac{1}{2} \mleft\{ \log \abs{\symbf{V}} + (\symbf{y} - \symbf{X} \hat{\symbf{\beta}})^{\top} \symbf{V}^{-1} (\symbf{y} - \symbf{X} \hat{\symbf{\beta}}) \mright\} + c,
+	\]
+	Since \( \symbf{V} \) depends on \( \symbf{G} \) and \( \symbf{R} \), we can write \( \ell_p (\symbf{V}) = \ell_p(\symbf{G},\symbf{R}) \) and the MLE estimator for \( \symbf{G} \) and \( \symbf{R} \) is found by maximising this function (and no closed form solution is available).
+\end{itemize}
+
+\subsection{Step 2: Estimating variance components - Restricted ML}
+\begin{itemize}
+	\item For the ML estimation, estimating variance components depends upon \( \symbf{\beta} \), which is arguably somewhat undesirable.
+	\item \red{Restricted maximum likelihood estimation (REML)}: Instead of maximising the log likelihood for \( \symbf{y} \) data , we maximize the log likelihood of \( \symbf{Ky} \), where \( \symbf{K} \) is a full-rank matrix such that \( \blue{\symbf{KX} = 0} \).
+	\begin{itemize}
+		\item Hence \( \expect{\symbf{Ky}} = \expect{\symbf{Ky\beta}} = 0 \) and \( \var(\symbf{Ky}) = \symbf{KVK}^{\top} \).
+		\item \( \symbf{Ky} \sim \gaussian{\textbf{0}}{\symbf{KVK}^{\top}} \) and the log-likelihood function based on \( \symbf{Ky} \) would not depend on \( \symbf{\beta} \).
+	\end{itemize}
+\end{itemize}
+\[
+	\ell_r (\symbf{V}) = -\frac{1}{2} \mleft\{ \log \abs{\symbf{KVK}^{\top}} + (\symbf{Ky})^{\top} \mleft( \symbf{KVK}^{\top} \mright)^{-1} \mleft( \symbf{Ky} \mright) \mright\} + c,
+\]
+\begin{itemize}
+	\item There are an indefinite number of choice for \( \symbf{K} \). Assuming \( \symbf{X} \) is full-ranked, a common choice of \( \symbf{K} \) is
+	\[
+		\symbf{K} = \symbf{I} - \symbf{H}, \symbf{H} = \symbf{X} \mleft( \symbf{X}^{\top}\symbf{X} \mright)^- \symbf{X}^{\top},
+	\]
+	where \( \symbf{H} \) is the projection matrix
+	\item It can be proven that with such choice of \( \symbf{K} \), we can write
+	\[
+		\ell_r (\symbf{V}) = \ell_p (\symbf{V}) - \frac{1}{2} \log \abs{\symbf{X}^{\top} \symbf{V}^{-1} \symbf{X}}.
+	\]
+	\item Again \( \ell_r (\symbf{V}) = \ell_r (\symbf{G},\symbf{R}) \) and the REML estimator for \( \symbf{G} \)  and \( \symbf{R} \) is found by maximizing this function (and no closed form solution is available either).
+\end{itemize}
+
+\subsection{Step 2: Estimating variance components}
+In the most general form, \( \ell_p \) and \( \ell_r \) are functions of matrices \( \symbf{G} \) and \( \symbf{R} \), but in specific problems, they can usually be reduced to functions of scalars.
+\begin{itemize}
+	\item Typically, \( \symbf{R} = \sigma^{2} \symbf{I}_n \).
+	\item In the example of model with one mixed and one random factor without interaction, \( \symbf{G} = \sigma^{2}_b \symbf{I}_q \) these likelihood functions are only the functions of \( \sigma^{2} \) and \( \sigma^{2}_{b} \).
+	\item As a result, the optimization problem for both ML and REML are usually not so expensive.
+\end{itemize}
+Finally, REML is typically the default method for estimating variance components for LMM in statistical software.
+
+\subsection{Example 1: One-way random effect model}
+\begin{itemize}
+	\item Formula: \( y \sim 1 + (1|\text{Random Factor}) \)
+	\item Default REML = TRUE to use REML, but you can change to REML = FALSE to use ML.
+\end{itemize}
+<<interview2, echo=FALSE, include=FALSE>>=
+# Estimating the mean 
+mean(interview_dat$Score)
+71.45 - qt(1-0.025, 4)*sqrt(394.92/20)
+71.45 + qt(1-0.025, 4)*sqrt(394.92/20)
+@
+<<interview3>>=
+### fitting random effect model
+fit.lme4.REML <- lmer(Score ~ (1|Officer), data=interview_dat)
+summary(fit.lme4.REML)
+fit.lme4.ML <- lmer(Score ~ (1|Officer), data=interview_dat, REML = FALSE)
+summary(fit.lme4.ML)
+@
+
+\subsection{Example 2: Two-way random effects model}
+<<gagerr1, echo=FALSE>>=
+library(daewr)
+data("gagerr")
+@
+<<gagerr2>>=
+fit.REML <- lmer(y ~ 1 + (1 | part) + (1 | oper ) + (1|part:oper), data = gagerr, REML = TRUE)
+summary(fit.REML)
+fit.ML <- lmer(y ~ 1 + (1 | part) + (1 | oper ) + (1|part:oper), data = gagerr, REML = FALSE)
+summary(fit.ML)
+@
+\subsection{Example 3: Mixed effects model}
+<<diskservice1, echo=FALSE>>=
+load("data/DiskDriveService.rda")
+DiskDriveService$A <- factor(DiskDriveService$A)
+DiskDriveService$B <- factor(DiskDriveService$B)
+names(DiskDriveService) <- c("time", "tech", "make")
+@
+<<diskservice2>>=
+fit.REML <- lmer(time ~ make + (1 | tech) + (1|make:tech), data = DiskDriveService, REML=TRUE)
+summary(fit.REML)
+@
+
+\subsection{Example 4: Random slope only}
+<<sleepstudy2>>=
+
+fit_sleep_randomslope <- lmer(Reaction ~ Days + (-1 + Days | Subject), data = sleepstudy, REML = F)
+summary(fit_sleep_randomslope)
+@
+
+\subsection{Example 4: Both random intercept and random slope}
+<<sleepstudy3>>=
+
+fit_sleep_bothrandom <- lmer(Reaction ~ Days + (1 + Days | Subject), data = sleepstudy, REML = F)
+summary(fit_sleep_bothrandom)
+@
+
+\section{Inference}
+\subsection{Inference for one single fixed effects}
+After obtaining estimates \( \hat{\symbf{\beta}}, \hat{\symbf{G}} \) and \( \hat{\symbf{R}} \), we can also conduct hypothesis testing on the fixed effects:
+\begin{itemize}
+	\item For the full-rank \( \symbf{X} \) case, recall that \( \cov\mleft( \hat{\symbf{\beta}} \mright) = \mleft( \symbf{X}^{\top} \symbf{V}^{-1} \symbf{X} \mright)^{-1} \), so the standard error for \( \hat{\symbf{\beta}} \) can be obtained from the diagonal elements of \( \mleft( \symbf{X}^{\top} \hat{\symbf{V}}^{-1} \symbf{X} \mright)^{-1} \), where \( \hat{\symbf{V}} = \symbf{Z} \hat{\symbf{G}} \symbf{Z}^{\top} + \hat{\symbf{R}} \).
+	\item If \( \symbf{X} \) is non-full-rank, we can only talk about inference for estimable function of \( \symbf{\beta} \)
+	\item The standard error (se) for each fixed effect are reported in the summary table from the \texttt{lmer} function, and have the same interpretation as before. The \( t \)-statistic is still equal to Estimates/se.
+	\item If you do not load the \texttt{lmerTest} package when running the \texttt{lmer} function, the summary table will not report the \( p \)-value, since the degree of freedom can't be determined exactly.
+	\item If you load the \texttt{lmerTest} package, they use some methods to \red{approximate} degree of freedom and report the corresponding \( p \)-value.
+	\begin{itemize}
+		\item The only exception is Example 1, where there is only one fixed effect \( \mu \) and one random effect in the model. In this case, the degree of freedom is \blue{exact}.
+		\item The \texttt{lmerTest} package  implements two approximation methods, Satterthwaite and Kenward-Roger, where the latter is only available for REML. Note two methods can lead to very different results.
+	\end{itemize}
+\end{itemize}
+\subsection{Example 1: One-way random effect}
+For the model \( y_{ij} = \mu + \alpha_i \epsilon_{ij} \), with \( \expect{a_i} = \expect{a_{ij}} = 0 \), \( \var\mleft( a_i \mright) = \sigma^{2}_a \)  and \( \var\mleft( e_{ij} \mright) = \sigma^{2} \), the only fixed effect is \( \symbf{\beta} = \mu \).
+\begin{itemize}
+	\item The ML/REML estimates for \( \mu \) uces to \( \hat{\mu} = \overbar{y}_{\bullet\bullet} \)
+	\item The variance of this estimator is
+	\begin{align*}
+		\var \mleft( \hat{\mu} \mright) &= \var \mleft( \frac{1}{n} \sum_{i=1}^{t} \sum_{j=1}^{r} \mright) = \frac{t}{n^{2}} \var \mleft( \sum_{j=1}^{r} \mright) \\
+		&= \frac{t}{n^{2}} \mleft( \sum_{j=1}^{r} \var \mleft( y_{ij} \mright) + 2 \sum_{j=1}^{r} \sum_{k > j} \cov\mleft( y_{ij}, y_{ik} \mright) \mright) \\
+		&= \frac{t}{n^{2}} \mleft( r(\sigma^{2}_{a} + \sigma^{2}) + r(r-1) \sigma^{2}_a = \frac{1}{n} \mright) = \frac{1}{n}(\sigma^{2} + r \sigma^{2}_a)
+	\end{align*}
+	so the standard error is \( \se(\hat{\mu}) = \sqrt{n^{-1} (\hat{\sigma}^{2} + r \sigma^{2}_a)} \).
+
+	Furthermore, the degrees of freedom is exactly \( t-1 = 4 \), because it can be proved that
+	\[
+		\expect{r \sum_{i=1}^{a} (\overbar{y}_{i\bullet} - \overbar{y}_{\bullet\bullet})^{2}} = (t-1)\sigma^{2} + r(t-1) \sigma^{2}_a,
+	\]
+	where the expression in the parentheses of the left hand side is exactly the sum of squares due to Officer.
+\end{itemize}
+
+\subsection{Example 3: One fixed and one random factor}
+\underline{Satterthwaite approximation:}
+<<diskservice3a>>=
+summary(fit.REML, ddf = "Satterthwaite")
+@
+\underline{Ken-Roger approximation:}
+<<diskservice3b>>=
+summary(fit.REML, ddf = "Kenward-Roger")
+@
+
+\subsection{Likelihood ratio test}
+\begin{itemize}
+	\item This strategy is mostly restricted to tests related to one fixed effect coefficient/estimable linear combination.
+	\item A more general strategy is to convert hypothesis testing into model selection, and use a \blue{likelihood ratio test}.
+	\item Generally, for a linear mixed effects model, we evaluate the marginal log likelihood at the estimates:
+	\[
+		\ell\mleft( \hat{\symbf{\beta}}, \hat{\symbf{G}}, \hat{\symbf{R}} \mright) = -\frac{1}{2} \mleft\{ \log\abs{\hat{\symbf{V}}} + (\symbf{y} - \symbf{X} \hat{\symbf{\beta}})^{\top} \hat{\symbf{V}}^{-1} (\symbf{y}-\symbf{X}\hat{\symbf{\beta}}) \mright\}
+	\]
+	with \( \hat{\symbf{V}} = \symbf{Z} \hat{\symbf{G}} \symbf{Z}^{\top} + \hat{\symbf{R}} \). Note that these estimates need to be computed from \red{maximum likelihood}, not REML.
+	\item We also need to count the number of model parameters. This involves both the parameters in the fixed effects and the covariance matrices.
+	\item Hence, to compare a model M1 (with \( d_1 \) parameters) with a smaller model M2 (with \( d_2 < d_1 \) parameters) contained in it, we have
+	\[
+		X = 2 \{\ell(M1) = \ell(M2)\} \sim \chi^{2}_{d_1 - d_2}
+	\]
+	so the \( p \)-value \( = \probaOf{\chi^{2}_{d_1 - d_2} > X} \leq \alpha \) and we reject model M2 if \( p \)-value \( \leq \alpha \).
+\end{itemize}
+
+\subsection{Information criterion}
+We can also use information criterion to compare different models, including AIC and BIC. For a linear mixed model M with \( d \) parameters, then
+\[
+	\text{AIC} = -2\ell (M) + 2d, \quad \text{BIC} = -2\ell (M) + \log(n)d
+\]
+where \( n \) is the number of observations in the data. Note that a smaller AIC/BIC implies a better model fit.
+
+\subsection{Example 2: Testing interaction}
+Recall Example 2 when we have three random effects \( \sigma^{2}_a,\sigma^{2}_b \), and \( \sigma^{2}_{ab} \). We want to test:
+\( H_0\colon \sigma_{ab} = 0 \) vs \( H_1\colon \sigma_{ab} \neq 0 \).
+\begin{itemize}
+	\item Under \( H_0 \), the model is \( y_{ijk} = \mu + a_i + b_j + \epsilon_{ijk} \) with \( d_1 = 4 \) parameters \( \mleft( \mu, \sigma^{2}_a, \sigma^{2}_b, \sigma^{2} \mright) \).
+	\item  Under \( H_1 \), the model is \( y_{ijk} = \mu + a_i + b_j + c_{ij} \epsilon_{ijk} \) with \( d_1 = 5 \) parameters \( \mleft( \mu, \sigma^{2}_a, \sigma^{2}_b, \sigma^{2}_{ab} \sigma^{2} \mright) \).
+\end{itemize}
+<<gagerr3a, output = FALSE>>=
+fit.ML.nointeraction <- lmer(y ~ 1 + (1 | part) + (1 | oper), data = gagerr, REML = FALSE)
+fit.ML.interaction <- lmer(y ~ 1 + (1 | part) + (1 | oper ) + (1|part:oper), data = gagerr, REML = FALSE)
+@
+<<gagerr3b>>=
+c(logLik(fit.ML.nointeraction), logLik(fit.ML.interaction))
+@
+
+\subsection{Example 3: Testing fixed effects}
+The general model is \( y_{ijk} = \mu + \alpha_i + b_j + c_{ij} + \epsilon_{ijk} \), so we want to test \( H_0\colon \alpha_i = \alpha_{i^\prime} \) for all \( i \neq i^\prime \).
+<<diskservice4a, output = FALSE>>=
+fit.ML <- lmer(time ~ make + (1 | tech) + (1|make:tech), data = DiskDriveService, REML = FALSE)
+
+fit.noFixed.ML <- lmer(time ~ 1 + (1 | tech) + (1|make:tech), data = DiskDriveService, REML = FALSE)
+@
+<<diskservice4b>>=
+c(logLik(fit.noFixed.ML), logLik(fit.ML))
+@
+
+\subsection{Example 4: Random intercept or random slope or both?}
+Recall in Example 4, we want to model the Reaction time for individuals as a function of Days of sleep deprivation.
+
+Consider three possible models:
+\begin{itemize}
+	\item (M1) Random intercept only: \( y_{it} = \beta_0 + \beta_1 t + u_i + \epsilon_{it} \)
+	\item (M2) Random slope only: \( y_{it} = \beta_0 + \beta_1 t + u_i t + \epsilon_{it} \)
+	\item (M3) Random intercept and slope: \( y_{it} + \beta_1 t + u_{i1} + u_{i2} t + \epsilon_{it} \) 
+\end{itemize}
+<<sleepstudy4a, output = FALSE>>=
+fit_sleep_randomintercept <- lmer(Reaction ~ Days + (1 | Subject), data = sleepstudy, REML = F)
+
+fit_sleep_randomslope <- lmer(Reaction ~ Days + (-1 + Days | Subject),  data = sleepstudy, REML = F)
+
+fit_sleep_bothrandom <- lmer(Reaction ~ Days + (1 + Days | Subject), data = sleepstudy, REML = F)
+@
+<<sleepstudy4b>>=
+c(logLik(fit_sleep_randomintercept), logLik(fit_sleep_randomslope), logLik(fit_sleep_bothrandom))
+@
+
+\section{Prediction}
+\subsection{Best linear unbiased prediction (BLUP)}
+Recall the hierarchical form of the LMM,
+\begin{align*}
+	\symbf{y} \mid \symbf{u} &\sim \gaussian{\symbf{X \beta} + \symbf{Zu}}{\symbf{R}} \\
+	\symbf{u} &\sim \gaussian{\textbf{0}}{\symbf{G}}.
+\end{align*}
+It can be proved that the conditional distribution
+\[
+	\symbf{u} \mid \symbf{y} \sim \gaussian{\symbf{G} \symbf{Z}^{\top} \symbf{V}^{-1}(\symbf{y} - \symbf{X} \symbf{\beta})}{\symbf{\Delta}}.
+\]
+The conditional expectation \( \expectCond{\symbf{u}}{\symbf{y}}  \sim \gaussian{\symbf{G} \symbf{Z}^{\top} \symbf{V}^{-1}(\symbf{y} - \symbf{X} \symbf{\beta})}{\symbf{\Delta}} \), is called the \blue{best linear unbiased prediction (BLUP)} of \( \symbf{u} \). With the estimates for parameters from ML/REML, in practice we obtain the empirical BLUP (EBLUP) as \( \hat{\symbf{u}} = \hat{\symbf{G}} \symbf{Z}^{\top} \hat{\symbf{V}}^{-1} (\symbf{y} - \symbf{X} \hat{\symbf{\beta}}) \), and the fitted values \( \hat{\symbf{y}} = \symbf{X} \hat{\symbf{\beta}} + \symbf{Z} \hat{\symbf{u}} \).
+
+\subsection{Example 1: Interview}
+Random effect model: \( y_{ij} = \mu + a_i + \epsilon_{ij}, i = 1,\dotsc,5 \) 
+<<interview4>>=
+fit.lme4 <- lmer(Score ~ (1|Officer), data=interview_dat)
+summary(fit.lme4)
+ranef(fit.lme4)
+@
+Comparing fitted values for each officer when it is treated as fixed and random effects:
+<<interview5>>=
+fixed_effect_fitted <- tapply(interview_dat$Score, 
+                              interview_dat$Officer, mean)
+random_effect_fitted <- fitted.values(fit.lme4) |> unique()
+cbind(officer=1:5, fixed_effect_fitted, random_effect_fitted)
+@
+The grand mean of score is \( \overbar{y}_{\bullet\bullet} = 71.45 \), so the BLUP estimate tends to \red{shrink} the fitted values of each officer toward the grand mean.
+
+\subsection{Example 2: Two-way random effects model}
+<<gagerr4>>=
+fit.REML <- lmer(y ~ 1 + (1 | part) + (1 | oper ) + (1|part:oper), data = gagerr, REML = TRUE)
+summary(fit.REML)
+ranef(fit.REML)
+@
+<<gagerr5, echo=FALSE>>=
+### Fitted values
+fixedeffect_fitted <- tapply(gagerr$y, list(gagerr$part, gagerr$oper), mean)
+df <- data.frame(part = factor(1:10), operator=fixedeffect_fitted)
+fixedeffect_table <- pivot_longer(df, cols = -part, names_to = "operator", values_to = "yhat")
+
+randomeffect_fitted <- cbind(gagerr, yhat=fitted.values(fit.ML.interaction)) |>
+  dplyr::select(part, oper, yhat) |> unique()
+# Visualization
+randomeffect_fitted |>
+  ggplot(aes(oper,part,
+             fill=yhat)) +
+  geom_tile(color="white") +
+  geom_text(aes(label = round(yhat, 3))) +
+  scale_fill_distiller(palette=1,
+                       direction=1) +
+  labs(title = "Random effect fitted values") +
+  theme_minimal() + 
+  theme(text = element_text(family = "KpRoman"))
+
+fixedeffect_table |>
+  ggplot(aes(operator,part,
+             fill=yhat, 
+             label=(yhat))) +
+  geom_tile(color="black") +
+  geom_text(aes(label = round(yhat, 3))) +
+  scale_fill_distiller(palette=1,
+                       direction=1) +
+  labs(title = "Fixed effect fitted values") +
+  theme_minimal() + 
+  theme(text = element_text(family = "KpRoman"))
+@
+\newpage
+\subsection{Example 3: Mixed effects model}
+<<diskservice5, echo=FALSE>>=
+### Fitted values
+m1 <- lm(time ~ make*tech, data=DiskDriveService)
+fixedeffect_fitted <- tapply(DiskDriveService$time, list(DiskDriveService$make, DiskDriveService$tech), mean)
+df <- data.frame(make = factor(1:3), tech=fixedeffect_fitted)
+
+fixedeffect_fitted <- pivot_longer(df, cols = -make, 
+                                   names_to = "tech", values_to="yhat")
+fixedeffect_fitted$tech <- factor(fixedeffect_fitted$tech, 
+                                  labels = c(1, 2, 3))
+
+randomeffect_fitted <- cbind(DiskDriveService, yhat=fitted.values(fit.noFixed.ML)) |>
+  dplyr::select(make, tech, yhat) |> unique()
+
+# Visualization
+randomeffect_fitted |>
+  ggplot(aes(make,tech, fill=yhat)) +
+  geom_tile(color="black") +
+  geom_text(aes(label = round(yhat, 3))) +
+  scale_fill_distiller(palette=4,
+                       direction=1) +
+  labs(title = "Random effect fitted values") +
+  theme_minimal() + 
+  theme(text = element_text(family = "KpRoman"))
+
+fixedeffect_fitted |>
+  ggplot(aes(make, tech, fill=yhat)) +
+  geom_tile(color="black") +
+  geom_text(aes(label = round(yhat, 3))) +
+  scale_fill_distiller(palette=4,
+                       direction=1) +
+  labs(title = "Fixed effect fitted values") +
+  theme_minimal() + 
+  theme(text = element_text(family = "KpRoman"))
+@
+\newpage
+\subsection{Example 4: Random slope and intercept model}
+<<sleepstudy5a, include=FALSE>>=
+# cluster-specific slope
+u <- ranef(fit_sleep_bothrandom)$Subject
+coef_lmm <- coef(fit_sleep_bothrandom)$Subject[, 2]
+# compare that with the model on each cluster separately
+getSlope <- function(df){
+  coef(lm(Reaction ~ Days, data = df))[2]
+}
+coef_sepfit <- tapply(sleepstudy, sleepstudy$Subject, getSlope)
+df <- data.frame(u_i = u, LMM = coef_lmm, sep = coef_sepfit)
+round(df, 2)
+pred_fit_sleep <- predict(fit_sleep_bothrandom)
+@
+<<sleepstudy5b, echo=FALSE, fig.dim=c(5,4)>>=
+# Visualization of model fit
+sleepstudy |> mutate(pred_lmm = pred_fit_sleep) |>
+  ggplot(aes(x = Days, y = Reaction)) + 
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE, aes(colour = "sep")) +
+  geom_line(aes(x = Days, y = pred_lmm, colour = "LMM")) +
+  scale_color_manual(name = "", values = c("sep" = "#224099", "LMM" = "#992240")) +
+  facet_wrap(vars(Subject), nrow = 3) +
+  theme_bw() +
+  theme(legend.position = "bottom", text = element_text(family = "KpRoman"))
+@
+
+Here we compare the model fit from a fixed effect model \zcref{sec:2}
+<<fixed_effect, eval=FALSE>>=
+  fit_fixed_effects <- lm(Reaction ~ Days*Subject, data = sleepstudy)
+@
+versus the mixed effects model with both fixed and random effects:
+<<mixed_effect, eval=FALSE>>=
+  fit_sleep_bothrandom <- lmer(Reaction ~ Days + (1 + Days | Subject), data = sleepstudy)
+@
+\newpage
+<<sleepstudy6, echo=FALSE, fig.dim=c(5,4)>>=
+# Comparing it with fixed effects model in topic 3
+fit_fixed_effects <- lm(Reaction ~ Days*Subject, data = sleepstudy)
+sleepstudy |> 
+  mutate(pred_fixed = predict(fit_fixed_effects),
+         pred_lmm = pred_fit_sleep) |>
+  ggplot(aes(x = Days, y = Reaction)) + 
+  geom_point() +
+  geom_line(aes(x = Days, y = pred_fixed, colour = "fixed")) +
+  geom_line(aes(x = Days, y = pred_lmm, colour = "random")) +
+  scale_color_manual(name = "", values = c("fixed" = "#409922", "random" = "#992240")) +
+  facet_wrap(vars(Subject), nrow = 3) +
+  theme_bw() +
+  theme(legend.position = "bottom", text = element_text(family = "KpRoman"))
+@
+\end{document}

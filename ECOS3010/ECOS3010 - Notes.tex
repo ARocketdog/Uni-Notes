@@ -1,12 +1,20 @@
-\documentclass[a4paper]{article}
+\documentclass[colorful]{tufte-style-thesis}
 \usepackage{bchow}
 \usepackage{hhline}
 
+\author{Brendan Chow}
+\title{ECOS3010}
+\subtitle{Monetary Economics}
+\university{University of Sydney}
+\type{Notes}
+\date{Semester 2, 2022}
+\shoutouts{For all the Economics peeps}
+
 %font
-\setmainfont{KpLight}
-\setsansfont{CMU Bright}[Scale=MatchLowercase]
-\setmonofont{KpMono}
-\setmathfont{KpMath-Light.otf}[math-style=ISO,bold-style=TeX,StylisticSet={1,3,4},CharacterVariant={2,3,6}]
+\setmainfont{KpLight}[SmallCapsFeatures={Letters=SmallCaps},Numbers=Lowercase]
+\setsansfont{Gillius ADF}
+\setmonofont{DroidSansMono}
+\setmathfont{KpMath-Light.otf}[math-style=ISO,bold-style=TeX,StylisticSet={1,2,3,4},CharacterVariant={2,3,6}]
 
 \renewcommand{\familydefault}{\rmdefault}
 
@@ -14,22 +22,24 @@
 \graphicspath{{./images/}}
 
 \begin{document}
-\title{{ECOS3010}\\{\normalsize{Monetary Economics -- Notes}}}
-	\author{Brendan Chow}
-	\abstract{Based on the lecture notes by A/Prof Stella Huangfu}
-	\affiliation{
-	Student at the University of Sydney\\
-	\href{https://xagill.com/}{Website}\\
-	\href{https://www.linkedin.com/in/brendanchow/}{LinkedIn}\\
-	\href{https://github.com/ARocketdog}{GitHub}\\
-	}
-	\emailAdd{brendanchow@xagill.com}
-	\maketitle
-	\newpage
-	\pagestyle{fancynotes}
+
+\maketitle
+
+\frontmatter
+\chapter{Abstract}
+Lecture Notes for ECOS3010, taken in Semester 2, 2022.
+\chapter{Acknowledgements}
+Based on the course materials by A/Prof Stella Huangfu
+
+\tableofcontents
+%\listoffigures
+%\listoftables
+%\listoflistings
+
+\mainmatter
 %start document
-\section{A Simple Model of Money}
-\subsection{Introduction}
+\chapter{A Simple Model of Money}
+\section{Introduction}
 	\begin{itemize}
 		\item Money has always been important to people and to the economy.
 		\item Money has a long history.
@@ -57,7 +67,7 @@
 			\item dynamic.
 		\end{itemize}
 	\end{itemize}
-\subsection{Enviroment of the Model}
+\section{Enviroment of the Model}
 	\begin{itemize}
 		\item The economy begins in period 1 and runs forever: \( t = 1, 2, \dots , \infty \).
 		\item Individuals live for two periods: \textit{young} and \textit{old}.
@@ -110,7 +120,7 @@
 		\item Diminished marginal rate of substitution
 		\end{enumerate}
 	\end{itemize}
-\subsection{Centralised Solution: the Golden Rule Allocation}
+\section{Centralised Solution: the Golden Rule Allocation}
 	\begin{itemize}
 		\item Suppose there is a central planner who can allocate the available goods among the young and the old in each period.
 		\item Let \( (c_{1,t}, c_{2,t+1}) \) note the consumption bundle by individuals born in period \( t \).
@@ -162,7 +172,7 @@
 		\end{tikzpicture}
 		\caption{Golden Rule allocation}
 	\end{marginfigure}
-\subsection{Decentralised Solutions: a Competitive Equilibrium without Money}
+\section{Decentralised Solutions: a Competitive Equilibrium without Money}
 	\begin{itemize}
 		\item To achieve the golden rule allocation, the planner needs to redistribute \( c_2^* \) units of goods from each young to each old in every period.
 		\item Strong assumptions about the power of central planners.
@@ -189,7 +199,7 @@
 		\end{tikzpicture}
 		\caption{Decentralised solution}
 	\end{marginfigure}
-\subsection{Decentralised Solutions: a Monetary Equilibrium}
+\section{Decentralised Solutions: a Monetary Equilibrium}
 	\begin{itemize}
 		\item How can the economy achieve a better allocation than the autarkic allocation?
 		\item One way to allow some trading opportunities is to introduce \textbf{money}.
@@ -206,7 +216,7 @@
 			\item impossible (or very costly) to counterfeit.
 		\end{itemize}
 	\end{itemize}
-	\subsubsection{Demand for Money}
+	\subsection{Demand for Money}
 	\begin{itemize}
 		\item There is a fixed stock of money: \( M \) units.
 		\item Each of the initial old is endowed with \( M/N_0 \) units money.
@@ -253,7 +263,7 @@
 		\end{tikzpicture}
 		\caption{Demand for money}
 	\end{marginfigure}
-	\subsubsection{A Monetary Equilibrium}
+	\subsection{A Monetary Equilibrium}
 	\begin{itemize}
 		\item It remains to find \( \frac{v_{t+1}}{v_t} \). Recall that in any competitive market, the price (or value) of an object is determined as the price at which the supply of the object equals its demand.
 		\begin{itemize}
@@ -267,7 +277,7 @@
 			\]
 			\item \( v_t \) is determined through
 			\[
-				N_t (y-c_{t,1}) = v_t M_t \rightarrow v_t=\frac{N_t(y-c_{1,t})}{M_t}
+				N_t (y-c_{1,t}) = v_t M_t \rightarrow v_t=\frac{N_t(y-c_{1,t})}{M_t}
 			\]
 		\end{itemize}
 		\item From \( v_t \) and \( v_{t+1} \), we can find
@@ -317,7 +327,7 @@
 		\item Compared to competitive equilibrium without money, the introduction of money allows all future generations to achieve the golden rule allocation. It also benefits the initial old, whose consumption
 		increases from 0 to \( c_2^* \).
 	\end{itemize}
-\subsection{A Growing Economy}
+\section{A Growing Economy}
 	\begin{itemize}
 		\item So far we have learned that the introduction of money opens up trade opportunities and monetary equilibrium coincides with the golden rule allocation. We have assumed \textbf{a constant money supply} and \textbf{a constant population}.
 		\item Suppose that \( N_t = nN_{t-1} \) where \( n > 1 \). How does a growing population affect the golden rule allocation and the monetary equilibrium?
@@ -353,8 +363,8 @@
 		\]
 		\item The budget constraint is identical to the resource constraint. So the monetary equilibrium coincides with the golden rule allocation. Again, the introduction of money helps the economy achieve the best possible allocation!
 	\end{itemize}
-\section{Inflation}
-\subsection{Measuring Money}
+\chapter{Inflation}
+\section{Measuring Money}
 	\begin{itemize}
 		\item The definition of money as anything that is generally accepted in payments for goods and services does not tell us how we should measure money.
 		\item Which assets shall we include when we measure money? Each country's central bank provides precise definitions.
@@ -368,7 +378,7 @@
 		\end{itemize}
 		\item In general, currency < M1 < M3 < broad money.
 	\end{itemize}
-\subsection{Introduction}
+\section{Introduction}
 	\begin{itemize}
 		\item In our simple model of money, money supply is constant. From data on monetary aggregates, money supply seems to grow over time.
 		\item The supply of fiat money is usually controlled by the central bank. Printing new money is an important way to finance government spending needs.
@@ -379,7 +389,7 @@
 			\item seigniorage: theory and evidence.
 		\end{itemize}
 	\end{itemize}
-\subsection{Some Evidence}
+\section{Some Evidence}
 	\begin{itemize}
 		\item Money growth is the main determinant of inflation.
 		\item A few examples of extraordinarily high inflation rates -- hyperinflations:
@@ -397,7 +407,7 @@
 		\end{itemize}
 		\item To understand the causes and consequences of changing money growth rate, we will develop a theory.
 	\end{itemize}
-\subsection{A Growing Money Supply: New Money to the Public}
+\section{A Growing Money Supply: New Money to the Public}
 	\begin{itemize}
 		\item Consider the OLG economy that we developed so far. Suppose that money supply grows at a rate \( z \):
 		\[
@@ -416,7 +426,7 @@
 			\Rightarrow a_t = \frac{\left( 1 - \frac{1}{z}\right) v_t M_t}{N_{t-1}}
 		\]
 	\end{itemize}
-\subsubsection{A Monetary Equilibrium}
+\subsection{A Monetary Equilibrium}
 	\begin{itemize}
 		\item Budget constraints:
 		\begin{itemize}
@@ -499,7 +509,7 @@
 			c_1 = \frac{yz}{1+z} \text{ and } c_2 = \frac{y}{1+z}.
 		\]
 	\end{itemize}
-\subsubsection{Is the Monetary Equilibrium Efficient?}
+\subsection{Is the Monetary Equilibrium Efficient?}
 	\begin{itemize}
 		\item Consider the model with a constant population and a growing money supply, \( M_t = zM_{t-1} \)
 		\item An individual's budget constraint
@@ -536,7 +546,7 @@
 		\end{itemize}
 		\item In a monetary equilibrium, all future generations are worse off: utility at point \( B \) is lower than utility at point \( A \). The initial old are also worse off.
 	\end{itemize}
-\subsubsection{Cost of Inflation}
+\subsection{Cost of Inflation}
 	\begin{itemize}
 		\item In general, effects of inflation:
 		\begin{center}
@@ -550,7 +560,7 @@
 		\end{center}
 		\item Inflation is effectively a tax
 	\end{itemize}
-\subsubsection{A Growing Population}
+\subsection{A Growing Population}
 	\begin{itemize}
 		\item Suppose that population grows such that \( N_t = n N_{t-1} \)
 		\item Budget constraints:
@@ -614,14 +624,14 @@
 			\item The value of money needs to increase at a rate \( n \). That is \( \frac{v_{t+1}}{v_t} = n \)
 		\end{itemize}
 	\end{itemize}
-\subsubsection{Summary}
+\subsection{Summary}
 	\begin{itemize}
 		\item So far, we have shown that when money supply grows at a rate \( z \) with \( z > 1 \), the allocation in a monetary equilibrium generally differs from the golden rule allocation.
 		\item Inflation reduces individuals incentives to hold money and adversely affects transactions using money. As a result, inflation may reduce output and welfare.
 		\item In our model, the optimal growth rate of money supply is \textbf{always} \( z = 1 \), no matter the population is constant or growing. That is, \textbf{a constant money supply is the best policy}.
 	\end{itemize}
-\subsection{A Growing Money Supply: New Money to Finance Government Purchases}
-\subsubsection{A Monetary Equilibrium}
+\section{A Growing Money Supply: New Money to Finance Government Purchases}
+\subsection{A Monetary Equilibrium}
 	\begin{itemize}
 		\item Government needs to create revenue to finance various types of expenditures. The use of money creation as a revenue device is called \textbf{``seigniorage''}
 		\item We focus on stationary allocations and a constant population.
@@ -688,7 +698,7 @@
 		\]
 		Notice that \( G_t \) is also stationary because \( G_t = G_{t+1} \) for any \( t \).
 	\end{itemize}
-\subsubsection{Golden Rule Allocation}
+\subsection{Golden Rule Allocation}
 	\begin{itemize}
 		\item To discuss the optimality of monetary equilibrium, we need to find the golden rule allocation.
 		\item The planner's resource constraint
@@ -726,7 +736,7 @@
 		\end{itemize}
 		\item Note that in comparison with the golden rule allocation, inflation hurts all future generations, as well as the initial old because \( c_2^* \) is lower in a monetary equilibrium.
 	\end{itemize}
-\subsubsection{Inflation Tax v.s. Nondistorting Tax}
+\subsection{Inflation Tax v.s. Nondistorting Tax}
 	\begin{itemize}
 		\item Creating new money is one way to finance government purchases \( \rightarrow \) effectively an inflation tax. As we have shown, inflation leads to the monetary equilibrium allocation at point \( B \), which is inferior to the golden rule allocation at point \( A \).
 		\item Given the need for the government to raise revenue, are there other ways to raise revenue and make the golden rule allocation attainable?
@@ -763,7 +773,7 @@
 		\end{itemize}
 		\item Money creation has been a popular means to raise government revenue.
 	\end{itemize}
-\subsubsection{Seigniorage: Theory and Evidence}
+\subsection{Seigniorage: Theory and Evidence}
 	\begin{itemize}
 		\item The use of seigniorage as a source of government revenue varies from country to country and from time to time.
 		\begin{itemize}
@@ -865,8 +875,8 @@
 			\end{axis}
 		\end{tikzpicture}
 	\end{figure}
-\section{Price Surprises}
-\subsection{Introduction}
+\chapter{Price Surprises}
+\section{Introduction}
 	\begin{itemize}
 		\item The relationship between inflation and unemployment -- the Phillips curve.
 		\item Cross country evidence on the relationship between inflation and output.
@@ -878,14 +888,14 @@
 		\end{itemize}
 		\item The Lucas (1972) model and the Lucas critique.
 	\end{itemize}
-\subsection{The Data}
-\subsubsection{The Phillips Curve}
+\section{The Data}
+\subsection{The Phillips Curve}
 	\begin{itemize}
 		\item The original Phillips curve suggests that there is a negative relationship between inflation and unemployment, or there is a positive relationship between inflation and output.
 		\item Does it imply that there maybe an exploitable trade-off between inflation and unemployment? Can the government reduce unemployment and increase output by increasing inflation?
 		\item In the following decades, many governments tried to use monetary policy to stimulate the economy. Suddenly, the Phillips curve, a stable relationship for more than a century, disappeared. Inflation occurs with no gains in output or employment.
 	\end{itemize}
-\subsubsection{Cross-country Comparisons}
+\subsection{Cross-country Comparisons}
 	\begin{itemize}
 		\item The Phillips curve is a \textbf{time series} correlation between inflation and unemployment in different periods of the same country.
 		\item If we compare across countries, inflation rates are on average higher in countries with lower average real GDP growth rates. Note: its a \textbf{cross-section} comparison here.
@@ -895,8 +905,8 @@
 			Cross-country comparisons: \textbf{-ve} correlation between inflation and output.
 		\end{itemize}
 	\end{itemize}
-\subsection{The Lucas Model}
-\subsubsection{Basic Environment}
+\section{The Lucas Model}
+\subsection{Basic Environment}
 	\begin{itemize}
 		\item Consider the standard OLG model with money. Now assume that individuals live on two spatially separated islands.
 		\item \( N_t \) individuals are born in each period. \( N_t \) is constant. In each period,
@@ -984,7 +994,7 @@
 			\item We are assuming that the substitution effect of an increase in price \textbf{dominates} the income effect.
 		\end{itemize}
 	\end{itemize}
-\subsubsection{Nonrandom Inflation}
+\subsection{Nonrandom Inflation}
 	\begin{itemize}
 		\item Before we examine a random \( z_t \), we begin with a constant growth rate of money supply \( z_t = z \) in all periods.
 		\item Rational individuals infer the current stock of money. Individuals know \( M_{t-1} \) and \( z \). So they can infer \( M_t - zM_{t-1} \)
@@ -1002,7 +1012,7 @@
 			p_t^B = \frac{\frac{M_t}{2}}{N^B-{} l_t^B} = \frac{\frac{M_t}{2}}{\frac{2}{3}N l_t^B} \label{E:3.2}
 		\end{gather}
 		Claim: \( p_t^A > p_t^B \) -- the price level is higher on the island with less young individual.\\
-		Why? By contradiction. If \( p_t^A \leq p_t^B \) then the rate of return to labour is lower on island A which implies that \( l_t^A \leq l_t^B \). However, from \cref{E:3.1} and \cref{E:3.2}, \( l_t^A \leq l_t^B \) implies that \( p_t^A > p_t^B \), which is a contradiction to the assumption of \( p_t^A \leq p_t^B \). So it is only possible that \( p_t^A > p_t^B \).
+		Why? By contradiction. If \( p_t^A \leq p_t^B \) then the rate of return to labour is lower on island A which implies that \( l_t^A \leq l_t^B \). However, from \zref{E:3.1} and \zref{E:3.2}, \( l_t^A \leq l_t^B \) implies that \( p_t^A > p_t^B \), which is a contradiction to the assumption of \( p_t^A \leq p_t^B \). So it is only possible that \( p_t^A > p_t^B \).
 		\item We find that the price of goods is high on the island with relatively \textbf{less} young individuals and is low on the island with relatively \textbf{more} young individuals.
 		\begin{itemize}
 			\item Intuition: when there are less young people, there are less people supplying labour to produce the good. With the same number of old individuals, the demand for goods is relatively high on the island with less young individuals. Therefore, the price is high on the island with less young individuals.
@@ -1047,7 +1057,7 @@
 			\filldraw [black] (6,3) circle (3pt);
 		\end{tikzpicture}
 	\end{figure}
-\subsubsection{Random Inflation}
+\subsection{Random Inflation}
 	\begin{itemize}
 		\item So far we find that inflation reduces employment and output in our economy.
 		\item Now consider the following random monetary policy.
@@ -1070,10 +1080,13 @@
 		\item Let's think about the potential prices. Depending on the values of \( z_t \) and \( N^i \),
 		\begin{table}[h]\centering
 			\renewcommand{\arraystretch}{1.5}
-			\begin{tabular}{c|cc} \hhline{===}
-				& \( \frac{2}{3} N \) & \( \frac{1}{3} N \) \\ \hline
+			\begin{tabular}{ccc}
+				\hline
+				& \( \frac{2}{3} N \) & \( \frac{1}{3} N \) \\
+				\hline
 				\( z_t = 1 \) & \( p_t^a = \frac{M_{t-1} / 2}{\frac{2}{3} N l (p_t^a)} \) & \( p_t^b = \frac{M_{t-1} / 2}{\frac{1}{3} N l (p_t^b)} \) \\
-				\( z_t = 2 \) & \( p_t^c = \frac{2M_{t-1} / 2}{\frac{2}{3} N l (p_t^c)} \) & \( p_t^d = \frac{2M_{t-1} / 2}{\frac{1}{3} N l (p_t^d)} \) \\ [3pt] \hhline{===}
+				\( z_t = 2 \) & \( p_t^c = \frac{2M_{t-1} / 2}{\frac{2}{3} N l (p_t^c)} \) & \( p_t^d = \frac{2M_{t-1} / 2}{\frac{1}{3} N l (p_t^d)} \) \\
+				\hline
 			\end{tabular}
 		\end{table}
 		\item For any young individual, he does not know the population of the young on his island. He also does not know the current money supply in the economy. Can he still infer \( z_t \) and \( N^i \) from the prices?
@@ -1124,7 +1137,7 @@
 			\end{tikzpicture}
 		\end{figure}
 	\end{itemize}
-\subsubsection{The Lucas Critique}
+\subsection{The Lucas Critique}
 	\begin{itemize}
 		\item Imagine that an economy's time series plot of inflation and output resembles our previous figure.
 		\begin{itemize}
@@ -1157,8 +1170,8 @@
 			\item It is not sufficient just to look at the data.
 		\end{itemize}
 	\end{itemize}
-\section{International Monetary Systems}
-\subsection{Introduction}
+\chapter{International Monetary Systems}
+\section{Introduction}
 	\begin{itemize}
 		\item In the first three sections, we have examined closed economies -- economies that operate entirely in isolation with a single fiat money.
 		\item In modern world, trade and financial links between countries are increasingly important.
@@ -1170,7 +1183,7 @@
 			\item when a country's currency is more likely to be subject to speculative attack: the Asian Financial Crisis.
 		\end{itemize}
 	\end{itemize}
-\subsection{A Model of International Exchange}
+\section{A Model of International Exchange}
 	\begin{itemize}
 		\item Based on our standard OLG model with money: suppose there are two countries, country \( a \) and country \( b \), each with its own money/currency.
 		\item Assume that endowments in each country consist of the same goods (a good in country \( a \) is indistinguishable from a good in country \( b \)). Individuals are indifferent to the origin of the goods they purchase. There is free international trade.
@@ -1216,7 +1229,7 @@
 			\item We will examine the behaviour of this exchange rate under alternative international monetary arrangements.
 		\end{itemize}
 	\end{itemize}
-\subsection{Foreign Currency Controls}
+\section{Foreign Currency Controls}
 	\begin{itemize}
 		\item The first international monetary system that we consider is called ``foreign currency controls'' a policy that completely separates the monetary sectors of the two countries:
 		\begin{itemize}
@@ -1264,13 +1277,13 @@
 		\end{itemize}
 		\item A special case is \( e_{t+1} = e_t \) -- fixed exchange rate.
 	\end{itemize}
-\subsubsection{Fixed Exchange Rates}
+\subsection{Fixed Exchange Rates}
 	\begin{itemize}
 		\item A special case: \( e_t = e_{t+1} \), it requires that
 		\begin{equation}
 			z_a = \frac{n^a}{n^b} z^b \label{E:4.1}
 		\end{equation}
-		\item If country \( a \) choose to keep a fixed exchange rate with country \( b \), it needs to set its growth rate of money supply according to \cref{E:4.1}. Country \( a \) loses its independence in monetary policy.
+		\item If country \( a \) choose to keep a fixed exchange rate with country \( b \), it needs to set its growth rate of money supply according to \zref{E:4.1}. Country \( a \) loses its independence in monetary policy.
 		\begin{itemize}
 			\item Country \( a \) money and country \( b \) money have the same rate of return.
 			\item If country \( b \) increases its growth rate of money supply \( z^b \), country \( a \) will be forced to increase \( z^a \) to keep the fixed exchange rate.
@@ -1278,7 +1291,7 @@
 			\item With foreign currency controls, a country can choose the growth rate of money supply either to fix the exchange rate or to acquire its preferred level of seigniorage, it cannot meet both objectives.
 		\end{itemize}
 	\end{itemize}
-\subsection{The Indeterminacy of the Exchange Rate}
+\section{The Indeterminacy of the Exchange Rate}
 	\begin{itemize}
 		\item Suppose now that people are free to hold and use the money of any country. We can no longer have two separate money market clearing conditions. Instead,
 		\begin{itemize}
@@ -1302,12 +1315,12 @@
 		\item To find \( e_t \), we need to know \( v_t^a \) and \( v_t^b \). However, with one  money market clearing condition, how can we solve for two unknowns \( \left( v_t^a, v_t^b \right)\)
 		\begin{itemize}
 			\item One cannot solve for two unknowns with one equation.
-			\item There exists an infinite combinations of \( \left( v_t^a, v_t^b \right)\) that satisfy \cref{E:4.2}
-			\item In other words, for any positive exchange rate \( e_t \), we can find an equilibrium in which \cref{E:4.2} is satisfied.
+			\item There exists an infinite combinations of \( \left( v_t^a, v_t^b \right)\) that satisfy \zref{E:4.2}
+			\item In other words, for any positive exchange rate \( e_t \), we can find an equilibrium in which \zref{E:4.2} is satisfied.
 			\item The exchange rate is indeterminate!
 		\end{itemize}
 	\end{itemize}
-\subsubsection{Exchange Rate Fluctuations}
+\subsection{Exchange Rate Fluctuations}
 	\begin{itemize}
 		\item \textbf{In the absence of the government determination of the exchange rate}, the exchange rate in a unified world economy can be whatever people believe it to be. The exchange rate could fluctuate because these beliefs fluctuate. Exchange rate fluctuations need not be tied to changes in real economic conditions.
 		\item Before 1971, the U.S. dollar is pegged to gold at 35 dollars per ounce of gold (the Bretton Woods System). In 1971, the U.S. abandoned the effort to control exchange rates. Afterwards, the world has seen tremendous volatility in exchange rates.
@@ -1352,7 +1365,7 @@
 			\end{axis}
 		\end{tikzpicture}
 	\end{figure}
-\subsubsection{International Currency Traders}
+\subsection{International Currency Traders}
 	\begin{itemize}
 		\item Even with foreign currency controls sometimes the exchange rate can be indeterminate.
 		\item A model by King, Wallace and Weber (1992) about international currency traders. Three types of individuals:
@@ -1397,7 +1410,7 @@
 		\end{itemize}
 		\item Maybe monetary authorities would like to stabilise the exchange rate to reduce the risk associated with exchange rate fluctuations.
 	\end{itemize}
-\subsection{Fixing the Exchange Rate}
+\section{Fixing the Exchange Rate}
 	\begin{itemize}
 		\item Monetary authorities may want to stabilise the exchange rate to reduce exchange rate fluctuations.
 		\item How shall we organise the world to maintain a stable exchange rate?
@@ -1406,7 +1419,7 @@
 			\item Unilateral defence: unilateral commitment to a fixed exchange rate.
 		\end{itemize}
 	\end{itemize}
-\subsubsection{Cooperative Stabilisation}
+\subsection{Cooperative Stabilisation}
 	\begin{itemize}
 		\item If we take a cue from the monetary organisation of national economies, what determines the exchange rate between two different bills in a \textbf{single} national economy?
 		\begin{itemize}
@@ -1423,7 +1436,7 @@
 			\item the strong incentive to inflate when exchange rate is fixed.
 		\end{itemize}
 	\end{itemize}
-\subsubsection{Unilateral Defence of the Exchange Rate}
+\subsection{Unilateral Defence of the Exchange Rate}
 	\begin{itemize}
 		\item For the world economy, fixing the exchange rates requires cooperation of foreign central banks. In the absence of such cooperation, the government can keep a fixed exchange rate through unilateral defence of the exchange rate.
 		\item When a government commits to a fixed exchange rate unilaterally, the government needs to tax its citizens to acquire enough resources to defend the exchange rate.
@@ -1466,7 +1479,7 @@
 			c_2^a = c_2^b = v^a(4)+v^b(3) = (1)(4) + (2)(3) = 10 \text{ goods.}
 		\]
 	\end{itemize}
-\subsubsection{Cooperative Stabilisation}
+\subsection{Cooperative Stabilisation}
 	\begin{itemize}
 		\item Now suppose that every member of the initial old of both countries decides to cut their balances of country \( a \) money in half. Each member of the initial old turns in \$2 to the monetary authority of country \( a \) to acquire \pounds1.
 		\item \textbf{Cooperative stabilisation}: if monetary authority of country \( b \) agrees to cooperate by printing the amount of its currency demanded. At the end of currency exchange, the stock of dollars is \$400 and the stock of pounds is \pounds800.
@@ -1498,7 +1511,7 @@
 		\item If one country's government wants to inflate to collect seigniorage, \textbf{both} countries's citizens are taxed. If both governments wish to inflate to collect seigniorage, a large inflation of the world's money stock will result.
 		\item This inflation can be prevented if governments are willing to agree to limit their own growth rates of money supply. This can be difficult if some countries rely on seigniorage far more than others.
 	\end{itemize}
-\subsubsection{Unilateral Defence of the Exchange Rate}
+\subsection{Unilateral Defence of the Exchange Rate}
 	\begin{itemize}
 		\item \textbf{Unilateral defense}: if country \( b \) refuses to print money to accommodate the demand for its currency, country \( a \) has to attempt a unilateral defense of the exchange rate. To do this, country \( a \) government must raise tax revenue to provide all of the country \( b \) currency demanded.
 		\begin{itemize}
@@ -1545,7 +1558,7 @@
 			\item Overall, the unilateral defense policy has resulted in a transfer of goods from each old in country \( a \) to each old in country \( b \).
 		\end{itemize}
 	\end{itemize}
-\subsubsection{Speculative Attacks on Currencies}
+\subsection{Speculative Attacks on Currencies}
 	\begin{itemize}
 		\item The unilateral defence of the fixed exchange rate relies on the government's willingness to take actions (taxation) that make its citizens worse off.
 		\begin{itemize}
@@ -1601,8 +1614,8 @@
 		\end{itemize}
 		\item Speculative attacks on currency is called currency crisis. Sometimes currency crisis can lead to financial crisis.
 	\end{itemize}
-\subsection{The Optimal International Monetary System}
-\subsubsection{Currency Union}
+\section{The Optimal International Monetary System}
+\subsection{Currency Union}
 	\begin{itemize}
 		\item What is the optimal international monetary system?
 		\begin{itemize}
@@ -1628,8 +1641,8 @@
 		\end{itemize}
 		\item The success of a currency union depends largely on the ability of the centralised monetary authority to deal with issues of competing political interests.
 	\end{itemize}
-\section{Capital and Private Debt}
-\subsection{Introduction}
+\chapter{Capital and Private Debt}
+\section{Introduction}
 	\begin{itemize}
 		\item So far, the only asset in our model is fiat money. In the real world, there are many other assets:
 		\begin{itemize}
@@ -1645,7 +1658,7 @@
 			\item Inflation rate and interest rate.
 		\end{itemize}
 	\end{itemize}
-\subsection{A Model with Capital}
+\section{A Model with Capital}
 	\begin{itemize}
 		\item Consider the following production technology:
 		\begin{itemize}
@@ -1711,7 +1724,7 @@
 			\node at (9,1) {\( f'(x) \)};
 		\end{tikzpicture}
 	\end{figure}
-\subsection{A Model with Private Debt}
+\section{A Model with Private Debt}
 	\begin{itemize}
 		\item Consider private debt as IOUs issued by individuals -- private loans. Let there be two types of individuals:
 		\begin{itemize}
@@ -1825,7 +1838,7 @@
 			\draw [dashed] (4.5,0) node [below]{\( L^* \)}-- (4.5,2.75) -- (0,2.75) node [left]{\( r^* \)};
 		\end{tikzpicture}
 	\end{figure}
-\subsection{Rate of Return Equality}
+\section{Rate of Return Equality}
 	\begin{itemize}
 		\item Suppose that we introduce capital to our model with private debt.
 		\begin{itemize}
@@ -1849,7 +1862,7 @@
 		\item Suppose that there are many assets available to individuals. Without any uncertainty about returns and any government restrictions (\textbf{perfect substitutes}), the rate of return on these assets must be identical for people to hold all available assets simultaneously.
 		\item We refer to this as the principle of ``\textbf{rate-of-return equality}''.
 	\end{itemize}
-\subsection{Coexistence of Money and Other Assets}
+\section{Coexistence of Money and Other Assets}
 	\begin{itemize}
 		\item If we introduce money into our model with capital and private debt, the rate-of-return equality requires that for all assets to be held by individuals,
 		\[
@@ -1858,7 +1871,7 @@
 		Here \(n\) is the growth rate of population and \(z\) is the growth rate of money supply; so \(n/z\) is the rate of return on money.
 		\item \textbf{If all assets are perfect substitutes}, then rate-of-return equality holds for all assets to coexist. In this case, how does money interact with other assets?
 	\end{itemize}
-\subsubsection{The Tobin Effect}
+\subsection{The Tobin Effect}
 	\begin{itemize}
 		\item Consider a standard OLG model with money and capital. Each young is endowed with \( y \) units of consumption goods when young and nothing when old.
 		\item Suppose that capital displays a diminishing marginal product. That is, \( f''(k)<0 \).
@@ -1891,7 +1904,7 @@
 			\item The Tobin effect is not large in the real world.
 		\end{itemize}
 	\end{itemize}
-\subsection{The Golden Rule Capital Stock}
+\section{The Golden Rule Capital Stock}
 	\begin{itemize}
 		\item Let the feasible set be
 		\[
@@ -1920,7 +1933,7 @@
 			\draw [thick] (1,8) .. controls (1.25,4) and (2.5,1.25) .. (8,1) node [right]{ marginal benefit \( f'(k)/n \)};
 		\end{tikzpicture}
 	\end{figure}
-\subsection{When Money and Other Assets are not Perfect Substitutes}
+\section{When Money and Other Assets are not Perfect Substitutes}
 	\begin{itemize}
 		\item In the real world, fiat money and other assets \textbf{are not perfect substitutes}. In particular, the rate of return on money is generally lower than the rate of return on other assets. What are the effects of anticipated inflation on interest rate, capital and output?
 		\item This raises an obvious question: why would money still be valued? We postpone this question for later sections. For now, consider a simple argument: legal restriction. Each young is required by law to acquire money worth a fixed number of goods \( q^* \)
@@ -1936,7 +1949,7 @@
 		\begin{equation}
 			r_t = \frac{R_tp_t}{p_{t+1}} = R_t\frac{p_t}{p_{t+1}} \label{E:5.1}
 		\end{equation}
-		If we arrange \cref{E:5.1}, we can obtain
+		If we arrange \zref{E:5.1}, we can obtain
 		\[
 			\underbrace{R_{t-1}}_{\substack{\text{net nominal}\\\text{interest rate}}} = \underbrace{(r_t - 1)}_{\substack{\text{net real}\\\text{interest rate}}} + \underbrace{\left(\frac{p_{t+1}}{p_t} - 1\right)}_{\text{net inflation rate}} + (r_t -1)\left(\frac{p_{t+1}}{p_t} - 1\right)
 		\]
@@ -1972,7 +1985,7 @@
 			\item overall, an increase in inflation will still lead to a rise in the nominal interest rate, however, beacuse of the simultaneous decrease in the real interest rate, the nominal interest rate will not rise by the full amount of the rise in inflation.
 		\end{itemize}
 	\end{itemize}
-\subsection{Risk}
+\section{Risk}
 	\begin{itemize}
 		\item So far, we have assumed that all assets pay a rate of return that is known with complete certainty. What would happen to rate-of-return equality if instead one asset has a random rate of return?
 		\begin{itemize}
@@ -1995,8 +2008,8 @@
 		The greater the potential loss and the greater the probability of the loss, the larger the risk premium must be.
 		\item In many real economies, why do people choose to hold fiat money when many alternative assets appear to offer greater rates of return?
 	\end{itemize}
-\section{Liquidity and Financial Intermediation}
-\subsection{Introduction}
+\chapter{Liquidity and Financial Intermediation}
+\section{Introduction}
 	\begin{itemize}
 		\item We have discussed why money is valued in many real economies in which other assets have a greater return than money:
 		\begin{itemize}
@@ -2009,7 +2022,7 @@
 			\item Financial intermediation could emerge by borrowing at a low rate of return while investing at a high rate of return.
 		\end{itemize}
 	\end{itemize}
-\subsection{Money as a Liquid Asset}
+\section{Money as a Liquid Asset}
 	\begin{itemize}
 		\item People might hold money and other assets for different motives.
 		\begin{itemize}
@@ -2024,7 +2037,7 @@
 		\end{itemize}
 		\item We say that an asset is ``liquid'' if it is exchanged easily, quickly, and at little cost. Money is the most liquid asset.
 	\end{itemize}
-\subsection{A Model of Illiquidity}
+\section{A Model of Illiquidity}
 	\begin{itemize}
 	\item We develop a model based on Freeman (1985) to capture the essential distinctions between liquid and illiquid assets. The model is consistent with the following observations:
 		\begin{enumerate}[label=\textbf{\arabic*.}]
@@ -2105,12 +2118,12 @@
 			\item It verifies that the velocity of money is higher than the velocity of capital.
 		\end{itemize}
 	\end{itemize}
-\subsection{The Business of Banking}
+\section{The Business of Banking}
 	\begin{itemize}
 		\item Suppose that now at least some people cannot hide from their creditors so that enforcement of their IOUs is possible. \( \rightarrow \) This allows the emergence of banking and a new form of liquid asset -- private debt (IOUs).
 		\item Suppose that you are the only one in the economy who can issue IOUs. How might you use your ability to make profits?
 	\end{itemize}
-\subsubsection{A Simple Arbitrage Plan}
+\subsection{A Simple Arbitrage Plan}
 	\begin{itemize}
 		\item Here is a plan:
 		\begin{itemize}
@@ -2120,7 +2133,7 @@
 		\end{itemize}
 		\item In this case, you are essentially a third party that channels economy's saving to assets with the highest rate of return
 	\end{itemize}
-\subsubsection{The Effect of Arbitrage on Equilibrium}
+\subsection{The Effect of Arbitrage on Equilibrium}
 	\begin{itemize}
 		\item Suppose that you are not the only one that is able to ussye IOUs. A large number of competitive people (labelled as banks or intermediaries) can borrow goods from the younf (by costlessly issuing IOUs) and invest the goods in capital creation. How does this affect our equilibrium outcome> In particular, what will the one-period rate of return (call it \( r \)) paid on these IOUs in a competitive equilibrium be?
 		\begin{itemize}
@@ -2136,7 +2149,7 @@
 		\item Financial intermediation serves to mobilize all the savings of the economy for investment in the asset that generates a greater rate of return. It implies that output will be higher in an economy with financial intermediation.
 		\item In terms of welfare, all future generations benefit. Only the initial middle-aged are worse off (money loses value as people abandon it).
 	\end{itemize}
-\subsection{Summary}
+\section{Summary}
 	This section focuses on models where money and other assets are \textbf{not} perfect substitutes.
 	\begin{itemize}
 		\item In the model of illiquidity, money serves as the liquid asset and capital serves as the illiquid asset. Money earns a lower rate of return, but is exchanged more frequently.
@@ -2149,8 +2162,8 @@
 			\item Banks can enjoy other economies of scale.
 		\end{itemize}
 	\end{itemize}
-\section{Bank Risk}
-\subsection{Introduction}
+\chapter{Bank Risk}
+\section{Introduction}
 	\begin{itemize}
 		\item In our model of banks, banks take deposits and invest in interest-bearing assets. Are there any risk that banks face?
 		\item In the real world, there are many instances of bank failures.
@@ -2160,7 +2173,7 @@
 			\item unexpectedly low return on interest bearing assets.
 		\end{itemize}
 	\end{itemize}
-\subsection{A Model of Demand Deposit Banking}
+\section{A Model of Demand Deposit Banking}
 	\begin{itemize}
 		\item Banks have liabilities that are payable on demand but assets that are not. This mismatch of bank assets and liabilities raises the possibility of a ``bank panic'' or ``bank run''.
 		\begin{itemize}
@@ -2214,7 +2227,7 @@
 			\item Type 2 people do not want to claim to be type 1: if they do so, they will withdraw their deposits earlier and store the goods by themselves. Overall, the rate of return is 1, which is less than \( X \).
 		\end{itemize}
 	\end{itemize}
-\subsection{Bank Runs}
+\section{Bank Runs}
 	\begin{itemize}
 		\item Suppose you are a type-2 consumer and now you hear a \textbf{rumor} that every other type 2 is going to pretend to be type 1 in order to withdraw his deposits from the bank. Would you rush to the bank and try to withdraw early?
 		\begin{itemize}
@@ -2224,7 +2237,7 @@
 			\item In this way, the bank would not be able to meet all its obligations and a bank run occurs.
 		\end{itemize}
 	\end{itemize}
-\subsection{Preventing Panics}
+\section{Preventing Panics}
 	\begin{itemize}
 		\item How can the bank in our model avoid the bank run? There are several ways that economists have identified.
 		\item Interbank lending: if a bank faces a run can borrow enough to meet all withdrawals, it can avoid the losses from the sale of its capital.
@@ -2240,7 +2253,7 @@
 			\item This policy may not work well if the number of type 1 people is \textbf{random}.
 		\end{itemize}
 	\end{itemize}
-\subsubsection{Government Deposit Insurance}
+\subsection{Government Deposit Insurance}
 	\begin{itemize}
 		\item Why should the government care more about bank failures?
 		\item Government deposit insurance: the government can help prevent bank runs by guaranteeing type 2 people that they will receive their promised return even if the bank becomes insolvent.
@@ -2256,7 +2269,7 @@
 			\item In the U.S., the Federal Deposit Insurance Corporation (FDIC) gives the resolution costs of \$197.68 billion from 1980 to 1994.
 		\end{itemize}
 	\end{itemize}
-\subsection{Bank Failures}
+\section{Bank Failures}
 	\begin{itemize}
 		\item The U.S. history of bank failures.
 		\begin{itemize}
@@ -2345,7 +2358,7 @@
 		\end{table}
 		\item Insolveny occurs since there are not enough assets to pay off the liabilities.
 	\end{itemize}
-\subsection{Moral Hazard of Deposit Insurance}
+\section{Moral Hazard of Deposit Insurance}
 	\begin{itemize}
 		\item A bank that takes on too much risk will be unable to attract shareholders or depositors.
 		\item How will a bank attract depositors if there is government depositor insurance?
@@ -2357,7 +2370,7 @@
 			\item A \textbf{moral hazard} problem of insurance.
 		\end{itemize}
 	\end{itemize}
-\subsection{Importance of Capital Requirement}
+\section{Importance of Capital Requirement}
 	\begin{itemize}
 		\item What can the government do to limit the risk taking that deposit insurance encourages?
 		\item A ``capital requirement'' forces banks to maintain a net worth no less than some fraction of their assets.
@@ -2366,7 +2379,7 @@
 		\end{itemize}
 		\item For example, the US government increased the core capital requirements from 3 percent of total assets to \textbf{8} percent in 1989;
 	\end{itemize}
-\subsection{Summary}
+\section{Summary}
 	In this section, we
 	\begin{itemize}
 		\item examined two sources of bank failures: runs on banks and bank holding risky assets;
@@ -2374,8 +2387,8 @@
 		\item identified the moral hazard problem associated with government deposit insurance;
 		\item Notice that so far our model of banks does not have money. The available assets are storage and capital. We proceed to the next section to include money and discuss the bank risk in a banking model with money.
 	\end{itemize}
-\section{Liquidity Risk and Bank Panics}
-\subsection{Introduction}
+\chapter{Liquidity Risk and Bank Panics}
+\section{Introduction}
 	\begin{itemize}
 		\item Our previous model of bank run: there is no money in the model economies -- the model economy focused on real factors.
 		\item In the real economy: liquidity shortages, in the form of too little money (cash), are frequently associated with widespread bank failures, which can turn into bank panics.
@@ -2385,7 +2398,7 @@
 			\item the optimal monetary policy.
 		\end{itemize}
 	\end{itemize}
-\subsection{A Model of Random Relocation}
+\section{A Model of Random Relocation}
 	\begin{itemize}
 		\item There are two islands: island 1 and island 2.
 		\item On each island, \( N \) (a large number) of two-period lived individuals are born in each period. In the first period, each island has \( N \) initial old who live only in the first period.
@@ -2408,7 +2421,7 @@
 			\item there is limited communication across islands, which renders claims against capital worthless.
 		\end{itemize}
 	\end{itemize}
-\subsubsection{Without Banks}
+\subsection{Without Banks}
 	\begin{itemize}
 		\item Decisions of an individual who is born in period \( t \):
 		\begin{itemize}
@@ -2461,7 +2474,7 @@
 			\pi u (v_{t+1}m_t) + (1-\tau)u(v_{t+1}m_t+xk_t)
 		\]
 	\end{itemize}
-\subsubsection{With Banks}
+\subsection{With Banks}
 	\begin{itemize}
 		\item Suppose that banks exist on each island. They can accept deposits and use the deposits to acquire assets.
 		\item We assume that banks can identify who is a mover and who is a non-mover.
@@ -2532,7 +2545,7 @@
 			\item role of banks -- banks provide liquidity insurance for depositors.
 		\end{itemize}
 	\end{itemize}
-\subsubsection{Comparison of the cases with and without Banks}
+\subsection{Comparison of the cases with and without Banks}
 	\begin{itemize}
 		\item Expected utility in the case with banks
 		\[
@@ -2555,7 +2568,7 @@
 			Hence expected utility of banks dominates for both non-movers and movers.
 		\end{itemize}
 	\end{itemize}
-\subsection{Optimal Allocation}
+\section{Optimal Allocation}
 	\begin{itemize}
 		\item What is the optimal allocation in this economy? The planner maximizes aggregate welfare
 		\[
@@ -2575,7 +2588,7 @@
 			s = y \quad\text{and}\quad c^m=c^n=c^*= xy.
 		\]
 	\end{itemize}
-\subsection{Optimal Allocation and Optimal Monetary Policy}
+\section{Optimal Allocation and Optimal Monetary Policy}
 	\begin{itemize}
 		\item What would monetary policy have to be to achieve perfect risk sharing?
 		\begin{itemize}
@@ -2600,7 +2613,7 @@
 		\end{itemize}
 		\item To summarize, to achieve full risk sharing, the optimal monetary policy is to set \( z = \frac{1}{x} \); to achieve the highest expected utility of all future generations, the optimal monetary policy is to set \( z=1 \).
 	\end{itemize}
-\subsection{Bank Risk}
+\section{Bank Risk}
 	\begin{itemize}
 		\item So far, there is no aggregate uncertainty. Banks do not have any risk. To consider bank risk, we modify our model and assume that \( \pi \) is a random variable.
 		\begin{itemize}

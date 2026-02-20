@@ -1,32 +1,48 @@
-\documentclass[a4paper]{article}
-\usepackage{bchow2}
+\documentclass[colorful]{tufte-style-thesis2}
+\usepackage{bchow}
+
+\author{Brendan Chow}
+\title{ECOS3021}
+\subtitle{Business Cycles and Asset Markets}
+\university{University of Sydney}
+\type{Tutorials}
+\date{Semester 2, 2022}
+\shoutouts{For all the Economics peeps}
 
 %font
-\setmainfont{KpLight}
-\setsansfont{CMU Bright}[Scale=MatchLowercase]
-\setmonofont{KpMono}
-\setmathfont{KpMath-Light.otf}[math-style=ISO,bold-style=TeX,StylisticSet={1,3,4},CharacterVariant={2,3,6}]
+\setmainfont{KpLight}[SmallCapsFeatures={Letters=SmallCaps},Numbers=Lowercase]
+\setsansfont{Gillius ADF}
+\setmonofont{DroidSansMono}
+\setmathfont{KpMath-Light.otf}[math-style=ISO,bold-style=TeX,StylisticSet={1,2,3,4},CharacterVariant={2,3,6}]
 
 \renewcommand{\familydefault}{\rmdefault}
 
+%image path
+\graphicspath{{./images/}}
+\allowdisplaybreaks
 
 \begin{document}
-\title{{ECOS3021}\\{\normalsize{Business Cycles and Asset Markets -- Tutorial}}}
-	\author{Brendan Chow}
-	\abstract{Based on the lecture notes by Dr. James Graham}
-	\affiliation{
-	Student at the University of Sydney\\
-	\href{https://xagill.com/}{Website}\\
-	\href{https://www.linkedin.com/in/brendanchow/}{LinkedIn}\\
-	\href{https://github.com/ARocketdog}{GitHub}\\
-	}
-	\emailAdd{brendanchow@xagill.com}
-	\maketitle
-	\newpage
-	\pagestyle{fancynotes}
+
+\maketitle
+
+\frontmatter
+
+\chapter{Abstract}
+Tutorials for ECOS3021, taken in Semester 2, 2022. Notes are in a separate document.
+
+\chapter{Acknowledgements}
+Based on the lectures by Dr James Graham
+
+\tableofcontents
+\listoffigures
+%\listoftables
+%\listoflistings
+
+\mainmatter
+
 %start document
 
-\section{Tutorial 2}
+\chapter{Tutorial 2}
 	\begin{questionbox}{Question 1}
 		Consider a household choosing between consumption \( C \) and leisure \( L \). They face the following decision problem:
 		\begin{align*}
@@ -144,7 +160,7 @@
 			\end{explanationbox}
 		\end{enumerate}
 	\end{questionbox}
-\section{Tutorial 3}
+\chapter{Tutorial 3}
 	\begin{questionbox}{Question 1}
 		Consider a simple household consumption and savings problem:
 		\begin{align*}
@@ -266,7 +282,7 @@
 					C_2 = \frac{1}{1 + \beta^{\frac{-1}{\sigma}}R^{1-\frac{1}{\sigma}}} (RY_1 + Y_2) \notag\\
 					C_2 = \frac{\beta}{\beta + (\beta R)^{1 - \frac{1}{\sigma}}} (RY_1 + Y_2) \label{3.1}
 				\end{align}
-				Now solve for consumption demand in period 1 by substituting \cref{3.1} into the inter-temporal budget constraint:
+				Now solve for consumption demand in period 1 by substituting \zref{3.1} into the inter-temporal budget constraint:
 				\begin{align*}
 					&C_1 + \frac{\beta}{\beta + (\beta R)^{1 - \frac{-1}{\sigma}}} (RY_1 + Y_2) = Y_1 + \frac{Y_2}{R}\\
 					&C_1 = \left( 1 - \frac{\beta}{\beta + (\beta R)^{1 - \frac{1}{\sigma}}} \right) \left( Y_1 +\frac{Y_2}{R} \right)\\
@@ -347,11 +363,11 @@
 			\end{explanationbox}
 			\item Use the first order conditions to solve for the two savings decisions as functions of incomes and interest rates.
 			\begin{explanationbox}
-				Rearranging \cref{3.3} for \( S_3 \)
+				Rearranging \zref{3.3} for \( S_3 \)
 				\begin{equation}
 					S_3 = \frac{\beta^2}{1+\beta^2}(Y_1 - S_2) \label{3.4}
 				\end{equation}
-				Substituting equation \cref{3.4} into \cref{3.2}, and solve for \( S_2 \):
+				Substituting equation \zref{3.4} into \zref{3.2}, and solve for \( S_2 \):
 				\begin{align*}
 					\frac{1}{Y_1-S_2-S_3} &= \frac{\beta R_2}{Y_2 + S_2R_2}\\
 					(Y_2 + S_2R_2) &= \beta R_2 (Y_1 - S_2 - S_3)\\
@@ -367,7 +383,7 @@
 				\begin{equation}
 					S_2 = \frac{\beta}{1 + \beta + \beta^2} Y_1 - \frac{1 + \beta^2}{R_2(1 + \beta + \beta^2)}Y_2 \label{3.5}
 				\end{equation}
-				Substituting \cref{3.4} into \cref{3.5} to find \( S_3 \):
+				Substituting \zref{3.4} into \zref{3.5} to find \( S_3 \):
 				\begin{align}
 					S_3 &= \frac{\beta^2}{1+\beta^2}(Y_1 - \frac{\beta}{1 + \beta + \beta^2} Y_1 - \frac{1 + \beta^2}{R_2(1 + \beta + \beta^2)}Y_2) \notag \\
 					&= \frac{\beta^2}{1+\beta^2}\left( \frac{1 + \beta^2}{R_2(1 + \beta + \beta^2)}Y_1 + \frac{1 + \beta^2}{R_2(1 + \beta + \beta^2)}Y_2 \right) \notag
@@ -378,9 +394,9 @@
 			\item How does the household use the available assets to finance its retirement? How does your answer change when second period income, \( Y_2 \), is very large or very small?
 			\begin{explanationbox}
 				\begin{itemize}
-					\item The household always has positive retirement savings, since \cref{3.6} is always positive. Notice that \( S_2 \) is a function of both period 1 income and period 2 income. But the household can only save for retirement in period 1, when it does not yet have access to period 2 income. This means that the household may borrow against period 2 income, in order to finance retirement savings in period 3. This can be seen from \cref{3.5}. We can see that \( S_2 \) may be negative, if the second term is much larger than the first term. In this case, the household borrows using \( S_2 \) in order to then save in the retirement savings account \( S_3 \).
-					\item If \( Y_2 \) is very large, then the second term in \cref{3.5} dominates the first term, and \( S_2 \) is negative. This is the case where the household borrows against period 2 income in order to finance retirement savings.
-					\item If \( Y_2 \) is very small, then the second term in \cref{3.5} is smaller than the first term, and \( S_2 \) is positive. In this case, the household is very wealthy in period 1 and does not need to borrow against period 2 income in order to save for retirement. Instead, in period 1 the household saves resources to be consumed in both periods 2 and 3. Thus, when the household is very wealthy in period 1, they will smooth income across both of the subsequent periods by saving through assets \( S_2 \) and \( S_3 \) in period 1.
+					\item The household always has positive retirement savings, since \zref{3.6} is always positive. Notice that \( S_2 \) is a function of both period 1 income and period 2 income. But the household can only save for retirement in period 1, when it does not yet have access to period 2 income. This means that the household may borrow against period 2 income, in order to finance retirement savings in period 3. This can be seen from \zref{3.5}. We can see that \( S_2 \) may be negative, if the second term is much larger than the first term. In this case, the household borrows using \( S_2 \) in order to then save in the retirement savings account \( S_3 \).
+					\item If \( Y_2 \) is very large, then the second term in \zref{3.5} dominates the first term, and \( S_2 \) is negative. This is the case where the household borrows against period 2 income in order to finance retirement savings.
+					\item If \( Y_2 \) is very small, then the second term in \zref{3.5} is smaller than the first term, and \( S_2 \) is positive. In this case, the household is very wealthy in period 1 and does not need to borrow against period 2 income in order to save for retirement. Instead, in period 1 the household saves resources to be consumed in both periods 2 and 3. Thus, when the household is very wealthy in period 1, they will smooth income across both of the subsequent periods by saving through assets \( S_2 \) and \( S_3 \) in period 1.
 				\end{itemize}
 			\end{explanationbox}
 			\item How are retirement savings affected by the second period interest rate \( R_2 \)? How are retirement avings affected by the third period interest rate, \( R_3 \)?
@@ -406,7 +422,7 @@
 			\end{explanationbox}
 		\end{enumerate}
 	\end{questionbox}
-\section{Tutorial 4}
+\chapter{Tutorial 4}
 	\begin{questionbox}{Question 1}
 		Denote the price of a nominal bond that pays one dollar next period as \( S_t^1 \). Now denote the price of a nominal bond that pays one dollar \textbf{two periods from now} as \( S_t^2 \). Both bonds can be purchased today, but the first pays off next period while the second pays off two periods from now.
 		\begin{enumerate}[(a)]
@@ -522,13 +538,13 @@
 				\end{figure}
 				Since households want to hold more money, but the money supply has not changed, the nominal interest rate on bonds must increase in order to induce households to hold bonds and keep their money holdings at their original quantity.
 			\end{explanationbox}
-			\item Combine budget constraints and the money demand \cref{4.2} to find an expression for the bond-demand equation as a function of \( C_1 \). As above, rewrite the equation to express the bond demand equation with the interest rate as a function of real bond holdings, \( B/P_1 \). Why is the bond demand curve upward sloping? Use both math and economic intuition in your answer.
+			\item Combine budget constraints and the money demand \zref{4.2} to find an expression for the bond-demand equation as a function of \( C_1 \). As above, rewrite the equation to express the bond demand equation with the interest rate as a function of real bond holdings, \( B/P_1 \). Why is the bond demand curve upward sloping? Use both math and economic intuition in your answer.
 			\begin{explanationbox}
 				The first period budget constraint after dividing through by \( P_1 \), is:
 				\[
 					C_1 + \frac{M}{P_1} + \frac{B}{P_1} = Y_1
 				\]
-				Now substitute in the money demand \cref{4.2}, and rearrange for real bond holdings:
+				Now substitute in the money demand \zref{4.2}, and rearrange for real bond holdings:
 				\begin{align*}
 					C_1 + \omega C_1 \left( \frac{r^n}{1+r^n} \right)^{-1} + \frac{B}{P_1} = Y_1\\
 					C_1 \left( 1 + \omega \left( 1 + \frac{1}{r^n} \right) \right) + \frac{B}{P_1} = Y_1\\
@@ -575,7 +591,7 @@
 			\end{explanationbox}
 		\end{enumerate}
 	\end{questionbox}\pagebreak
-\section{Tutorial 5}
+\chapter{Tutorial 5}
 	\begin{questionbox}{Question 1}
 		Consider the following household problem:
 		\begin{align*}
@@ -785,7 +801,7 @@
 				\end{explanationbox}
 			\end{enumerate}
 	\end{questionbox}
-\section{Tutorial 6}
+\chapter{Tutorial 6}
 	\begin{questionbox}{Question 1}
 		Consider the simple present discounted value formula for an asset:
 		\begin{equation}
@@ -793,7 +809,7 @@
 		\end{equation}
 		where \( P_t \) is the price of the asset, \( P_{t+1} \) is the resale price of the asset next period, \( D_{t+1} \) is a dividend paid by the asset next period, and \( R \) is the interest rate used for discounting future values.
 		\begin{enumerate}[(a)]
-			\item Take \Cref{6.1} and iterate forward one period to show next period's price as a function of the following period's price and dividend. Next, substitute this pricing equation back into (\ref{6.1}) to express the current period asset price as a function of period \( t+1 \) and \( t+2 \) prices and dividend payments.
+			\item Take \zref{6.1} and iterate forward one period to show next period's price as a function of the following period's price and dividend. Next, substitute this pricing equation back into (\ref{6.1}) to express the current period asset price as a function of period \( t+1 \) and \( t+2 \) prices and dividend payments.
 			\begin{explanationbox}
 				Iterating forward one period:
 				\[
@@ -875,7 +891,7 @@
 		\end{equation}
 		where \( P_t \) is the price of the asset, \( P_{t+1} \) is the resale price of the asset next period, \( D_{t+1} \) is a dividend paid by the asset next period, and \( R \) is the interest rate used for discounting future values.
 		\begin{enumerate}[(a)]
-			\item Suppose this asset is held for 3 periods and then resold, now show how \cref*{6.2} can be expressed as a function of future dividends and prices.
+			\item Suppose this asset is held for 3 periods and then resold, now show how \zref*{6.2} can be expressed as a function of future dividends and prices.
 			\begin{explanationbox}
 				The asset pricing formulas at periods \( t,t+1 \) and \( t+2 \) are:
 				\begin{align*}
@@ -890,7 +906,7 @@
 				\end{align*}
 				where we used the Law of Iterated Expectations for the second step.
 			\end{explanationbox}
-			\item Suppose this asset is held for 5 periods and then resold, now show how \cref{6.2} can be expressed as a function of future dividends and prices.
+			\item Suppose this asset is held for 5 periods and then resold, now show how \zref{6.2} can be expressed as a function of future dividends and prices.
 			\begin{explanationbox}
 				The asset pricing formulas at periods \( t,t+1,t+2,t+3,t+4 \) and \( t+5 \) are:
 				\begin{align*}
@@ -909,7 +925,7 @@
 				\end{align*}
 				where we used the Law of Iterated Expectations for the second step.
 			\end{explanationbox}
-			\item Suppose this asset is held for an arbitrary large \( K \) periods and then resold, now show how \cref{6.2} can be expressed as a function of future dividends and prices. Suppose \( K \) tends to inﬁnity. What is the no bubble condition for this asset? Write down the inﬁnite-horizon present discount value formula after imposing the no bubble condition.
+			\item Suppose this asset is held for an arbitrary large \( K \) periods and then resold, now show how \zref{6.2} can be expressed as a function of future dividends and prices. Suppose \( K \) tends to inﬁnity. What is the no bubble condition for this asset? Write down the inﬁnite-horizon present discount value formula after imposing the no bubble condition.
 			\begin{explanationbox}
 				We can now generalise from our previous calculations. We can see that for any future period \( t+K \), the asset pricing formula must have all of the discounted dividend ﬂows from \( t+1 \) up until \( t+K \), and it has the \( t+K \) discounted price. This suggests that a generic \( K \)-period horizon yields the pricing formula:
 				\[
@@ -953,7 +969,7 @@
 			\end{explanationbox}
 		\end{enumerate}
 	\end{questionbox}
-\section{Tutorial 8}
+\chapter{Tutorial 8}
 	\begin{questionbox}{Question 1}
 		Consider a two-period model of the housing market. There are three agents in the housing market: Renters, Homeowners, and Investors.\\
 		The problem of a renter:
@@ -1095,7 +1111,7 @@
 			\end{explanationbox}
 		\end{enumerate}
 	\end{questionbox}
-\section{Tutorial 9}
+\chapter{Tutorial 9}
 	\begin{questionbox}{Question 1}
 		Consider the purchase of a house in Sydney for \$1 million. A buyer needs to borrow using a mortgage in order to finanace the house purchase. However, the mortgage may be subject to different borrowing constraints that restrict how much can be borrowed.
 		\begin{enumerate}[(a)]
@@ -1192,8 +1208,8 @@
 			Rewrite this household problem in terms of \( C_1,C_2, \) and \textit{DTI}. To do this, rewrite the budget constraints to elimiate \( B \) so that the constraints are instead functions of the \textit{DTI} decision variable.
 		\end{enumerate}
 	\end{questionbox}
-\section{Tutorial 10}\pagebreak
-\section{Tutorial 11}
+\chapter{Tutorial 10}\pagebreak
+\chapter{Tutorial 11}
 	\begin{questionbox}{Question 1}
 		A household investor chooses consumption and assets, given income, asset prices, and cash ﬂows on the asset, The household decision problem is:
 		\begin{align*}

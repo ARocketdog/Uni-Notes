@@ -1,0 +1,1502 @@
+\documentclass[colorful]{tufte-style-thesis2}
+\usepackage{bchow}
+
+\author{Brendan Chow}
+\title{STAT3022/3922/4022}
+\subtitle{Applied Linear Models}
+\university{University of Sydney}
+\type{Tutorials and Labs}
+\date{Semester 1, 2025}
+\shoutout{To all the Statistics and DS students out there!}
+
+%font
+\setmainfont{KpLight}[SmallCapsFeatures={Letters=SmallCaps},Numbers=Lowercase]
+\setsansfont{Gillius ADF}
+\setmonofont{DroidSansMono}
+\setmathfont{KpMath-Light.otf}[math-style=ISO,bold-style=TeX,StylisticSet={1,2,3,4},CharacterVariant={2,3,6}]
+
+\renewcommand{\familydefault}{\rmdefault}
+
+%image path
+\graphicspath{{./figure/}}
+
+%math operators
+\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator*{\se}{se}
+\DeclareMathOperator*{\SSF}{SS}
+\DeclareMathOperator*{\SST}{SST}
+\DeclareMathOperator*{\SSR}{SSR}
+\DeclareMathOperator*{\SSE}{SSE}
+\DeclareMathOperator*{\MSE}{MSE}
+\DeclareMathOperator*{\MSF}{MS}
+\DeclareMathOperator*{\MSR}{MSR}
+\DeclareMathOperator*{\rank}{rank}
+\DeclareMathOperator*{\df}{df}
+\DeclareMathOperator*{\trace}{trace}
+\DeclareMathOperator*{\cor}{Cor}
+
+
+%R
+\lstset{breaklines=true, showstringspaces=false, language=R, basicstyle={\ttfamily\color{myblue}}}
+<<setup, include=FALSE>>=
+library(knitr)
+library(kableExtra)
+library(tidyverse)
+library(GGally)
+library(skimr)
+library(multcomp)
+library(data.table)
+library(emmeans)
+library(lme4)
+library(lmerTest)
+library(showtext)
+font_add("KpRoman", regular="C:\\texlive\\2025\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Light.otf", italic="C:\\texlive\\2025\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Italic.otf")
+knitr::opts_chunk$set(
+comment = '', fig.dim=c(4,3), message = FALSE, echo = TRUE, tidy=TRUE, cache=TRUE, cache.path = 'cache/Tutorial/',fig.align='center', fig.path = 'figure/Tutorial_', echo = TRUE, fig.showtext = TRUE
+)
+options(replace.assign = TRUE, width=80, knitr.table.format = "latex")
+render_listings()
+@
+
+\begin{document}
+
+\maketitle
+
+\frontmatter
+\chapter{Abstract}
+Tutorials and Labs for STAT3022, taken in Semester 1, 2025.
+\chapter{Acknowledgements}
+Based on the course materials by Linh Nghiem
+
+\tableofcontents
+%\listoffigures
+%\listoftables
+%\listoflistings
+
+\mainmatter
+%start document
+\chapter{Week 1}
+\section{Tutorial Problems}
+There are no tutorial problems in Week 1.
+
+\section{Computer Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+
+(Assumed knowledge) Use R to find the following probabilities
+\begin{enumerate}[(a)]
+	\item \( \probaOf{Z > -0.785}, Z \sim \gaussian{0}{1}, \) with \texttt{pnorm(q, lower.tail = FALSE)}.
+	\begin{explanationbox}
+		<<L01.1a>>=
+		pnorm(-0.785, lower.tail=FALSE)
+		@
+	\end{explanationbox}
+	\item \( \probaOf{t_2 \geq -1.26}  \) with \texttt{pt(q, df, lower.tail = FALSE)}.
+	\begin{explanationbox}
+		<<L01.1b>>=
+		pt(-1.26, 2, lower.tail=FALSE)
+		@
+	\end{explanationbox}
+	\item \( \probaOf{\chi^{2}_4} < 4.7  \) with \texttt{pchisq(q, df)}.
+	\begin{explanationbox}
+		<<L01.1c>>=
+		pchisq(4.7, 4)
+		@
+	\end{explanationbox}
+	\item \( \probaOf{\abs{t_9} > 1.95}  \) with \texttt{pf(q**2, df1, df2, lower.tail = FALSE)} after thinking about how the \( t \) and \( F \) distribution relate to each other
+	\begin{explanationbox}
+		Recall that \( \probaOf{\abs{t_9} > 1.85} = 2\probaOf{t_9 > 1.85} \). The probability would then be given as
+		<<L01.1d1>>=
+		2 * pt(1.85, 9, lower.tail = FALSE)
+		@
+		which also can be calculated from
+		<<L01.1d2>>=
+		2 * pt(1.85, 9, lower.tail = FALSE)
+		@
+		using the fact that \( t^{2}_v \overset{d}{=} F_{1,v} \) 
+	\end{explanationbox}
+\end{enumerate}
+
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 2}}}
+
+(Assumed knowledge) Use \texttt{qnorm, qt, qchisq,} and \texttt{qf} to find \( c \) in the following
+\begin{enumerate}[(a)]
+	\item \( \probaOf{t_4 \geq c} = .995 \) with \texttt{qt},
+	\begin{explanationbox}
+		Note that \( \probaOf{t_4 \geq c} = .995 \to \probaOf{t_4 < c} = 0.005 \).
+		<<L01.2a>>=
+		qt(0.005, 4)
+		@
+	\end{explanationbox}
+	\item \( \probaOf{\abs{Z} \leq c} = \frac{1}{11} \) with both, \texttt{qnorm} and \texttt{qchisq},
+	\begin{explanationbox}
+		Note that \( \probaOf{\abs{Z} \leq c} = \frac{1}{11} \to 1 - 2\probaOf{Z > c} = \frac{1}{11} \to \probaOf{Z < c} = \frac{6}{11} \)
+		<<L01.2b1>>=
+		qnorm(6/11)
+		@ 
+		Note that \( \probaOf{\abs{Z} \leq c} = \frac{1}{11} \to \probaOf{Z^{2} \leq c^{2}} = \frac{1}{11} \) and \( N(0,1)^{2} \overset{d}{=} \chi^{2}_1 \) so
+		<<L01.2b2>>=
+		sqrt(qchisq(1/11, 1))
+		@
+	\end{explanationbox}
+	\item \( \probaOf{F_{3,12} \leq c} = 0.90 \) with \texttt{qf}.
+	\begin{explanationbox}
+		<<L01.2c>>=
+		qf(0.9, 3, 12)
+		@
+	\end{explanationbox}
+\end{enumerate}
+
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 3}}}
+
+(Assumed knowledge) A machine produces metal pieces that are cylindrical in shape. A sample of 8 pieces is taken and the diameters are
+\[
+	1.01, 0.97, 0.39, 1.03, 1.04, 0.99, 0.98, 0.99.
+\]
+\begin{enumerate}[(a)]
+	\item Construct a box plot representation of this data set. (Hint: with \texttt{x <- c(1.01,..., 0.99)}) and \texttt{boxplot()}.
+	\begin{explanationbox}
+		<<L01.3a, fig.dim=c(3,3), echo=FALSE>>=
+		x <- c(1.01, 0.97, 0.39, 1.03, 1.04, 0.99, 0.98, 0.99)
+		n <- length(x)
+		boxplot(x)
+		@
+	\end{explanationbox}
+	\item Estimate the average diameter, \( \mu \), Estimate the standard error \( (=s/\sqrt{n}) \) of your estimate? (\texttt{mean(x)}, s = \texttt{sd()}, and n = \texttt{length(x)}).
+	\begin{explanationbox}
+		The estimate of average diameter is given by \texttt{mean(x)}, i.e. 0.925 unit. The standard error is given by \texttt{sd(x)/sqrt(n)} = 0.0769044.
+	\end{explanationbox}
+	\item Assuming that the diameter can be modelled by a normal distribution, calculate a 98\% confidence interval for \( \mu \). (Hint: with \texttt{t.test(x, mu = 1, conf.level = 0.98)}, gives you the solution for (d) as well).
+	\begin{explanationbox}
+		<<L01.3b>>=
+		t.test(x, mu = 1, conf.level = 0.98)
+		@
+		The 98\% confidence interval for μ is (0.6944444, 1.1555556) as from the above.
+	\end{explanationbox}
+	\item Would you reject the hypothesis \( H_0\colon \mu = 1.00 \)  at significance level \( \alpha = .02 \) on the basis of these data?
+	\begin{explanationbox}
+		You fail to reject the null hypothesis as the 98\% confidence interval above contains 1.
+	\end{explanationbox}
+\end{enumerate}
+
+\pagebreak
+\chapter{Week 2}
+\section{Tutorial Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+
+Suppose the linear regression model is given by \( y_i = \beta_0 + \beta_1 x_i + \epsilon_i \), \( i = 1,\dotsc,n \geq 2 \). Assume \( \expect{\epsilon_i} = 0, \var(\epsilon_i) = \sigma^2 \) and \( \epsilon_i \) and \( \epsilon_j \) are independent for any \( i \neq j \). In this question, we will fill out some mathematical details and derive some useful properties for the least square estimators. For this question, you may find the formula sheet for expectation, variance, and covariance
+\begin{enumerate}[(a)]
+	\item In the lecture, we derive the normal equations for the OLS estimate to be
+	\[
+		\sum_{i=1}^{n} (y_i - b_0 - b_1 x_i) x_i = 0, \sum_{i=1}^{n} (y_i - b_0 - b_1 x_i) = 0.
+	\]
+	Solve this system of equation in detail to obtain the OLS estimate as written in the lecture. Some equalities that may be useful include \( \sum_{i=1}^{n} (x_i - \overbar{x}) = \sum_{i=1}^{n} (y_i - \overbar{y}) = 0 \)
+	\begin{explanationbox}
+		The normal equations for the estimates are
+		\begin{gather}
+			\sum_{i=1}^{n} (y_i - b_0 - b_1 x_i)x_i = 0 \label{eq:1}\\
+			\sum_{i=1}^{n} (y_i - b_0 - b_1 x_i) \label{eq:2}
+		\end{gather}
+		From \zref{eq:1}, we have
+		\[
+			\sum_{i=1}^{n} y_i - nb_0 - b_1 \sum_{i=1}^{n} x_i = 0.
+		\]
+		Noting that \( \sum_{i=1}^{n} y_i = n\overbar{y} \) and \( \sum_{i=1}^{n} x_i = n\overbar{x} \). Then
+		\[
+			n\overbar{y} = nb_0 - nb_1 \overbar{x} = 0, \;\text{so}\; b_0 = \overbar{y} - b_1 \overbar{x}
+		\]
+		Substituting it into \zref{eq:1}, we then have
+		\[
+			\sum_{i=1}^{n} x_i \mleft[ y_i - \overbar{y} - b_1 (x_1 - \overbar{x}) \mright] = 0, \;\text{so}\; \sum_{i=1}^{n} x_i (y_i - \overbar{y}) = b_1 \sum_{i=1}^{n} x_i (x_i - \overbar{x}).
+		\]
+		Since \( \sum_{i=1}^{n} \mleft(y_i - \overbar{y}\mright) = 0 \), then
+		\[
+			\sum_{i=1}^{n} x_i \mleft(y_i - \overbar{y}\mright) = \sum_{i=1}^{n} x_i \mleft(y_i - \overbar{y}\mright) - \overbar{x} \sum_{i=1}^{n} \mleft(y_i - \overbar{y}\mright) = \sum_{i=1}^{n} (x_i - \overbar{x})\mleft(y_i - \overbar{y}\mright) = S_{xy}.
+		\]
+		Similarly, since \( \sum_{i=1}^{n} (x_i - \overbar{x}) = 0 \), then
+		\[
+			\sum_{i=1}^{n} x_i (x_i - \overbar{x}) = \sum_{i=1}^{n} (x_i - \overbar{x}) - \overbar{x} \sum_{i=1}^{n} (x_i - \overbar{x}) = \sum_{i=1}^{n} (x_i - \overbar{x})^{2} = S_{xx}.
+		\]
+		Therefore, we have \( \hat{\beta}_1 = S_{xy} / S_{xx} \) and \( \hat{\beta}_0 = \overbar{y} - b_1 \overbar{x} \) as derived in the lecture.
+	\end{explanationbox}
+	\item Prove that \( R^{2} = r^{2}_{xy} \), where \( R^{2} = \SSR/SST \) is the coefficient of determination, and \( r_{xy} \) is the sample correlation.
+	\begin{explanationbox}
+		For part (b) and (c), note that we can write
+		\[
+			\SSR = \sum_{i=1}^{n} \mleft( \hat{y}_i - \overbar{y} \mright)^{2} = \sum_{i=1}^{n} \mleft( \hat{\beta}_0 + \hat{\beta}_1 x_i - \overbar{y} \mright)^{2} = \sum_{i=1}^{n} \mleft( \overbar{y} - \beta_1 \overbar{x} + \hat{\beta}_1 x_i - \overbar{y} \mright)^{2} = \hat{\beta}^{2}_1 \sum_{i=1}^{n} (x_i - \overbar{x})^{2} = \hat{\beta}^{2}_1 S_{xx}
+		\]
+		For part (b),
+		\[
+			R^{2} = \frac{\SSR}{\SST} = \frac{\hat{\beta}^{2}_1 S_{xx}}{S_{yy}} = r^{2}_{xy} \frac{S_{yy}}{S_{xx}} \frac{S_{xx}}{S_{yy}} = r^{2}_{xy},
+		\]
+		because \( \hat{\beta}_1 = r_{xy} \frac{s_y}{s_x} = r_{xy} \sqrt{\frac{S_{yy}}{S_{xx}}} \). 
+	\end{explanationbox}
+\end{enumerate}
+Now we will compute the expectation each sums of squares in the decomposition formula SST = SSR + SSE, with \( \SST = \sum_{i=1}^{n} \mleft(y_i - \overbar{y}\mright)^{2}, \SSR = \sum_{i=1}^{n} \mleft( \hat{y}_i - \overbar{y} \mright)^{2} \) and \( \SSE = \sum_{i=1}^{n} \mleft( y_i - \hat{y}_i \mright)^{2} \), where \( \hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1 x_i \) is the fitted value for the \( i \)th observation.
+\begin{enumerate}[resume*]
+	\item Using appropriate formulas in slide 14 of Topic 2, prove that
+	\[
+		\expect{\SSR} = \sigma^{2} + \beta^{2}_1 S_{xx}.
+	\]
+	\begin{explanationbox}
+		We have
+		\begin{align*}
+			\expect{\SSR} &= S_{xx} \expect{\hat{\beta}^{2}_1} = S_{xx} \mleft[ \var\mleft( \hat{\beta}_1 + \mleft\{ \expect{\hat{\beta}_1} \mright\}^{2} \mright) \mright] \\
+			&= S_{xx} \mleft( \frac{\sigma^{2}}{S_{xx}} + \beta^{2}_1 \mright) = \sigma^{2} + \beta^{2}_1 S_{xx}.
+		\end{align*}
+	\end{explanationbox}
+\end{enumerate}
+Now, to compute expectation for SST, note that we have \( y_i = \beta_ 0 + \beta_1 x_i + \epsilon_i \), so
+	\begin{align*}
+		\overbar{y} = \frac{1}{n} \sum_{j=1}^{n} y_j &= \frac{1}{n} \sum_{i=1}^{n} \mleft( \beta_0 + \beta_1 x_j + \epsilon_j \mright)\\
+		&= \beta_0 + \beta_1 \overbar{x} + \overbar{\epsilon} = \frac{1}{n} \sum_{j=1}^{n} x_j, \overbar{\epsilon} = \frac{1}{n} \sum_{j=1}^{n} \epsilon_j.
+	\end{align*}
+As a result, we can write \( y_i - \overbar{y} = \beta_1 (x_i - \overbar{x}) + \epsilon_i - \overbar{\epsilon} \). 
+\begin{enumerate}[resume*]
+	\item What are the expectation and variance of \( \overbar{\epsilon} \)? Use them to show that \( \expect{\epsilon_i - \overbar{\epsilon}}^{2} = \sigma^{2} - \sigma^{2}/n \).
+	\begin{explanationbox}
+		\( \overbar{\epsilon} \) is the average of \( n \) independent random variables each with mean zero and variance \( \sigma^{2} \), so \( \expect{\overbar{\epsilon}} = 0 \) and \( \var\mleft( \overbar{\epsilon} \mright) = \expect{\overbar{\epsilon}^{2}} = \sigma^{2} / n \). Next, we have
+		\begin{align}
+			\expect{\epsilon_i - \overbar{\epsilon}}^{2} &= \expect{\epsilon^{2}_i + \overbar{\epsilon}^{2} - 2 \epsilon_i  \overbar{\epsilon}} \notag \\
+			&= \expect{esp^{2}_i} + \expect{\overbar{\epsilon}^{2}} - 2 \expect{\epsilon_i \overbar{\epsilon}} \notag \\
+			&= \sigma^{2} + \frac{\sigma^{2}}{n} - 2 \expect{\epsilon_i \overbar{\epsilon}} \label{eq:3}
+		\end{align}
+		For the last term, note that
+		\[
+			\expect{\epsilon_i \overbar{\epsilon}} = \expect{\epsilon_i \frac{1}{n} \sum_{i=1}^{n} \epsilon_j} = \frac{1}{n} \sum_{j=1}^{n} \expect{\epsilon_i \epsilon_j}.
+		\]
+		In the above sum, if \( i = j \), then \( \expect{\epsilon_i \epsilon_j} = \expect{\epsilon^{2}_i} = \var(\epsilon_i) = \sigma^{2} \). If \( i \neq j \) , then \( \expect{\epsilon_i \epsilon_j} = \expect{\epsilon_i} \expect{\epsilon_j} = 0 \) because \( \epsilon_i \) and \( \epsilon_j \) are assumed to be independent for \( i \neq j \). Hence we have
+		\[
+			\expect{\epsilon_i \overbar{\epsilon}} = \frac{1}{n} \sum_{j=1}^{n} \expect{\epsilon^{2}_i} = \frac{\sigma^{2}}{n}.
+		\]  
+		Substituting it into \ref{eq:3}, we have
+		\[
+			\expect{\epsilon_i \overbar{\epsilon}}^{2} = \sigma^{2} + \frac{\sigma^{2}}{n} - 2 \frac{\sigma^{2}}{n} = \sigma^{2} - \frac{\sigma^{2}}{n}.
+		\]
+	\end{explanationbox}
+	\item Then, show that \( \epsilon(y_i - \overbar{y})^{2} = \beta^{2}_1 (x_i - \overbar{x})^{2} + \sigma^{2} - \sigma^{2}/n \), and \( \expect{\SST} - \beta^{2}_1 S_{xx} + (n-1)\sigma^{2} \).
+	\begin{explanationbox}
+		as hint in the question, we have \( y_i - \overbar{y} = \beta_1 (x_i - \overbar{x}) + \epsilon_i - \overbar{\epsilon} \). Then,
+		\[
+			(y_i - \overbar{y}) = \beta^{2}_1 (x_i - \overbar{x})^{2} + (\epsilon_i - \overbar{\epsilon})^{2} + 2\beta_1 (x_i - \overbar{x}) + (\epsilon_i - \overbar{\epsilon}).
+		\]
+		In this formula, only \(  \epsilon_i \) and \( \overbar{\epsilon} \) are random variables, so its expectation is
+		\begin{align*}
+			\expect{y_i -\overbar{y}}^{2} &= \beta^{2}_1 (x_i - \overbar{x})^{2} + \expect{\epsilon_i - \overbar{\epsilon}}^{2} + 2\beta_1 (x_i - \overbar{x}) \underbrace{\expect{\epsilon_i - \overbar{\epsilon}}}_0 \\
+			&= \beta^{2}_1 (x_i - \overbar{x})^{2} + \sigma^{2} - \frac{\sigma^{2}}{n}.
+		\end{align*}
+		Then, summing over all observations, we have
+		\begin{align*}
+			\expect{\SST} &= \shortexpect\mleft[ \sum_{i=1}^{n} (y_i - \overbar{y})^{2} \mright] = \sum_{i=1}^{n} \expect{y_i - \overbar{y}}^{2} \\
+			&= \sum_{i=1}^{n} \mleft( \beta^{2}_1 (x_i - \overbar{x})^{2} + \sigma^{2} - \frac{\sigma^{2}}{n} \mright) \\
+			&= \beta^{2}_1 \sum_{i=1}^{n} (x_i - \overbar{x})^{2} + n \sigma^{2} - n \frac{\sigma^{2}}{n} \\
+			&= \beta^{2}_1 S_{xx} + (n-1) \sigma^{2}.
+		\end{align*}
+	\end{explanationbox}
+	\item Finally, show that \( \expect{\SSE} = (n-2)\sigma^{2} \).
+	\begin{explanationbox}
+		Using the decomposition SST = SSR + SSE, we obtain
+		\[
+			\expect{\SSE} = \expect{\SST} - \expect{\SSR} = \beta^{2}_1 S_{xx} + (n-1)\sigma^{2} - \sigma^{2} - \beta^{2}_1 S_{xx} = (n-2) \sigma^{2}
+		\]
+	\end{explanationbox}
+\end{enumerate}
+
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 2}}}
+
+Show that the \( F \)-statistic
+\[
+	F = \frac{\SSR / 1}{\SSE / (n-2)} = \frac{\beta^{2}_1 S_{xx}}{\hat{\sigma}^{2}},
+\]
+can be written as
+\[
+	F = \frac{r^{2}(n-2)}{1-r^{2}}
+\]
+where \( r \) is the sample coefficient of correlation between \( x \) and \( y \).
+\begin{explanationbox}
+	For the numerator, we have
+	\[
+		\beta^{2}_1 S_{xx} = r^{2} \frac{S_{yy}}{S_{xx}} S_{xx} r^{2} S_{yy}
+	\]
+	For the denominator, we have
+	\[
+		\sigma^{2} = \frac{1}{n-2} SSE = \frac{1}{n-2} (SST - SSR) = \frac{1}{n-2} (S_{xx} - r^{2} S_{yy}) = \frac{S_{yy} (1-r^{2})}{n-2}
+	\]
+	Therefore, the \( F \)-statistic can be written as
+	\[
+		F = \frac{\hat{\beta}^{2}_1 S_{xx}}{\hat{\sigma}^{2}} = \frac{r^{2} S_{yy}}{(1-r^{2})S_{yy} / (n-2)} = \frac{r^{2} (n-2)}{1-r^{2}}.
+	\]
+\end{explanationbox}
+
+\section{Lab Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+\begin{enumerate}[(a)]
+	\item Store the \texttt{olympic.txt} dataset in R as the data frame \texttt{olympic}. \textbf{Hint}: the dataset is tab delimited (\texttt{codesep="\t"})
+	\begin{explanationbox}
+		<<L02.1a>>=
+		olympic <- read.table("data/olympic.txt", sep = "\t", header = TRUE)
+		@
+	\end{explanationbox}
+	\item Describe, and where possible explain, any unusual features about \texttt{olympic}.
+	\begin{explanationbox}
+		<<L02.1b>>=
+		head(olympic, 6)
+		summary(olympic)
+		tail(olympic)
+		@
+		There are two unusual features in the dataset: the last three entries of HighJump are missing, and Year is relative to 1900 rather than the actual year.
+	\end{explanationbox}
+	\item Create a new data frame \texttt{olympicMetric} that has measurements in metres, by using the conversion 1 m = 39.3701 inches, and the full year (e.g. 1900 rather than 0). Show the first 6 rows of the \texttt{olympicMetric}. \textbf{Hint}: The Olympics were held every 4 years except for 1916, 1940, and 1944 due to war.
+	\begin{explanationbox}
+		<<L02.1c, warning=FALSE>>=
+		olympicMetric <- olympic %>% 
+  			mutate_at(.vars = vars(-Year), .funs = funs(./39.3701)) %>% 
+  			mutate(Year = Year + 1900) # changes the relative year to the actual year
+		head(olympicMetric)
+		@
+	\end{explanationbox}
+\end{enumerate}
+
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 2}}}
+\begin{enumerate}[(a)]
+	\item Plot the first 20 values of LongJump (\( x_i \)) against the first 20 values of HighJump (\( y_i \) ). Briefly comment on the pattern.
+	\begin{explanationbox}
+		<<L02.2a>>=
+		ggplot(olympicMetric, aes(LongJump, HighJump)) + 
+  			geom_point() + 
+  			labs(x="Long Jump", y="High Jump")
+		@
+		There appears to be a linear trend.
+	\end{explanationbox}
+	\item Fit the simple linear regression model
+	\[
+		y_i = \beta_0 + \beta_1 x_i + \epsilon_i
+	\]
+	for \( i = 1,\dotsc,20 \) using \inlinecode{R}|olympicLm <- lm(HighJump ~ LongJump, data = olympicMetric)|
+	\begin{explanationbox}
+		<<L02.2b>>=
+		olympicLm <- lm(HighJump ~ LongJump, data = olympicMetric)
+		@
+	\end{explanationbox}
+	\item Construct 95\% confidence intervals for \( \beta_1 \). Manually compute it using the summary output and verify the results with \inlinecode{R}|confint(olympiclm)|
+	\begin{explanationbox}
+		<<L02.2c>>=
+		summary(olympicLm)
+		@
+		Hence, the point estimates are \( \hat{\beta}_0 = 0.07790, \hat{\beta}_1 = 0.25355 \) and \( \sigma = 0.08177 \) 
+	\end{explanationbox}
+	\item Use the anova function to produce the ANOVA table for the fitted linear model. Verify the relationship between the F-test and the t-test for testing \( H_0 : \beta_1 = 0:25 \) versus \( H_1 : \beta_1 > 0:25 \)
+	\begin{explanationbox}
+		The 95\% confidence intervals for \( \beta_1 \) is given as
+		\[
+			\hat{\beta}_1 \pm t_{n-2, 1-\alpha/2} \se \mleft( \hat{\beta}_1 \mright)
+		\]
+		From the summary table, we get 
+		<<L02.2d1>>=
+		tstar <- qt(0.05/2, 18, lower.tail = FALSE)
+		tstar
+		@
+		Hence, the confidence interval for \( \beta_1 \) is
+		<<L02.2d2>>=
+		c(0.25355 - 2.100922 * 0.03199, 0.25355 +  2.100922 * 0.03199)
+		@
+		which is the same (ignore rounding) as given by
+		<<L02.2d3>>=
+		confint(olympicLm)
+		@
+		The ANOVA table for the fitted model is given by
+		<<L02.2d4>>=
+		anova(olympicLm)
+		@
+		For testing \( H_0\colon \beta_1 = 0 \) vs \( H_1\colon \beta_1 \neq 0 \), the \( t \)-statistic as given in the summary table is \(  T = 7.925 \), and the \( F \)-statistic is \( F = 62.813 = (7.925)^2 \) (ignoring rounding), and the \( p \)-values of the two tests are the same.  
+	\end{explanationbox}
+	\item Formally test the hypotheses \( H_0 : \beta_1 = 0:25 \) versus \( H_1 : \beta_1 > 0:25 \). Include the value of the test statistic, p-value and the conclusion.
+	\begin{explanationbox}
+		For testing \( H_0\colon \beta_1 = 0.25 \) vs \( H_1\colon \beta_1 > 0.25 \), we can use the \( t \)-test. The test statistic is
+		\[
+			T = \frac{\hat{\beta}_1 - 0.25}{\se \mleft( \hat{\beta}_1 \mright)}  = \dfrac{0.25355 - 0.25}{0.03199} = 0.111
+		\]
+		Under \( H_0 \) , this test statistic follows a \( t \) distribution with \( n-2=18 \) degrees of freedom, so the \( p \)-value is equal to \( \probaOf{t_{18} > 0.1109}  \) .
+		<<L02.2e>>=
+		pt(0.111, 18, lower.tail = FALSE)
+		@
+	\end{explanationbox}
+\end{enumerate}
+
+\pagebreak
+\chapter{Week 3}
+\section{Tutorial Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+
+A researcher is interested in whether a teenager's income (measured in UK pound per week) can be used to predict the amount they will gamble (gambling expenditure measured in UK pound per year), at least for the teenagers who do regularly gamble. The dataset contains the information of 36 teenagers who spend at least 1 pound on gambling per week. Below are some summary statistics for the two variables in the dataset.
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[l]X[c]X[1.6,c]X[c,m]},
+		width = 0.6\linewidth,
+		cell{2}{4}={r=2}{}
+		}
+		\toprule
+		& Mean & Standard deviation & Correlation \\ \midrule
+		Gamble \( (Y) \) & 25.151 & 33.985 & 0.64 \\ 
+		Income \( (X) \) & 4.968 & 3.807 & \\ \bottomrule
+	\end{tblr}
+\end{table}
+Based \red{only} on given information, (1) complete the summary table below and (2) produce the ANOVA table of the simple linear regression model between gamble and income.
+
+Noting that for \( X \) data, the sample standard deviation is equal to \( s_x / \sqrt{n-1} \), with \( s_x = \sqrt{S_{xx}} = \sqrt{\sum_{i=1}^{n} (x_i - \overbar{x})^{2}} \). Similar calculation holds for \( Y \) data.
+\begin{explanationbox}
+	\begin{itemize}
+		\item The estimated slope for the income is 
+		\[
+			\hat{\beta}_1 = r_{xy} \frac{s_y}{s_x} = 0.64 \times \frac{33.985}{3.807} = 5.713.
+		\]
+		\item The estimated intercept is
+		\[
+			\hat{\beta}_0 = \overbar{y} - \hat{\beta}_1 \overbar{x} = (25.141) - (5.713) \times (4.9868) = -3.231
+		\]
+		\item The \( t \)-value in the table is the ratio of the estimate on the standard error. So the \( t \)-value for the intercept is \( -3.231 / 7.303 = -0.442 \) and for the slope of income is \( 5.713 / 1.173 = 4.870 \)
+		\item The degrees of freedom for the residual standard error is \( n-2 = 36-2 = 34 \).
+		\item The multiple \( R^{2} = r^{2}_{xy} = (0.64)^{2} = 0.4096 \).
+		\item The value of the \( F \)-statistic is equal to the square of \( t-value \) associated with the slope, so \( F = (4.87)^{2} = 23.72 \) Its degree of freedom are 1 and 34, and the corresponding \( p \) value is the same as the \( p \)-value associated with the slope, \( 2.38e^{-05} \thickapprox 0 \).
+	\end{itemize}
+	For the ANOVA table, we need to compute the sum of squares, and there are multiple ways to do it. One way to do it is first, we have
+	\[
+		\SSE = (n-2) \hat{\sigma}^{2} = (36-2) \times (26.42)^{2} = 23732.56.
+	\]
+	Noting that \( R^{2} = 1 - \SSE / \SST \) so \( \SST = \SSE/(1-R^{2}) = 23732.56 / (1-0.64^{2}) = 40197.42 \), and hence
+	\[
+		\SSR = \SST - \SSE = 40197.42 - 23732.56 = 16464.86.
+	\]
+	The complete ANOVA table then is given by
+	\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[-1]X[-2]X[1.1]X[1.7]X[-1]X[-0.7]},
+		width = 0.85\linewidth,
+		}
+		\toprule
+		& df & SS & MS & F & \( p \)-value \\ \midrule
+		Income & 1 & SSR = 16464.86 & MSR = SSR/1 = 16464.86 & 23.58 & 2.37e-05 \\ 
+		Residuals & 34 & SSE = 23732.56 & MSE = 23732.56/34 = 698.01 \\ \bottomrule
+	\end{tblr}
+\end{table}
+\end{explanationbox}
+
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 2}}}
+
+A vector of random variables \( \symbf{X} = (X_1,X_2,X_3)^{\top} \) has covariance matrix
+\[
+	\symbf{\Sigma} =
+	\begin{pmatrix}
+		9 & -4 &  1 \\
+		-4 & 25 &  0 \\
+		1 & 0 &  2 \\
+	\end{pmatrix}
+\]
+\begin{enumerate}[(a)]
+	\item Find the correlation coefficient between \( X_1 \) and \( X_2 \).
+	\begin{explanationbox}
+		The correlation is \( \sigma_{12} / (\sigma_1 \sigma_2) = -3/\sqrt{25 \times 9} = -0.2667 \) 
+	\end{explanationbox}
+	\item Find the variance of \( Y = -2X_1 + 3X_2 \). Write \( Y \) as \( \symbf{a}^{\top} \symbf{X} \) and show that the variance is \( \symbf{a}^{\top} \symbf{\Sigma a} \)
+	\begin{explanationbox}
+		\( Y = \symbf{a}^{\top} \symbf{X} = (-2,3,0) \cdot (X_1,X_2,X_3)^{\top} \). The variance is
+		\begin{align*}
+			\var(Y) &= (-2)^{2} \var(X_1) + 9 \var(x_2) + 2(-2)3 \cov(X_1,X_2) \\
+			&= 4 \times 9 + 9 \times 25 - 12 \times (-4) = 309 \\
+		\end{align*} 
+		Checking:
+		\begin{align*}
+			\var(\symbf{X}) &= \symbf{\Sigma} =
+			\begin{pmatrix}
+				\var(X_1) & \cov(X_1,X_2) & \cov(X_1,X_3)  \\
+				\cov(X_1,X_2) & \var(X_2) & \cov(X_2,X_3)  \\
+				\cov(X_1,X_3) & \cov(X_2,X_3) & \var(X_3)  \\
+			\end{pmatrix} \\
+			\var(Y) &= \symbf{a}^{\top} \symbf{\Sigma a} =
+			\begin{pmatrix}
+				-2 & 3 &  0 \\
+			\end{pmatrix}
+			\begin{pmatrix}
+				\var(X_1) & \cov(X_1,X_2) & \cov(X_1,X_3)  \\
+				\cov(X_1,X_2) & \var(X_2) & \cov(X_2,X_3)  \\
+				\cov(X_1,X_3) & \cov(X_2,X_3) & \var(X_3)  \\
+			\end{pmatrix}
+			\begin{pmatrix}
+				 -2 \\
+				 3 \\
+				 0 \\
+			\end{pmatrix}\\
+			&= (-2\var(X_1) + 3\cov(X_2,X_1), -2\cov(X_1,X_2) + 3\var(X_2), -2\cov(X_1,X_3) + 3\cov(X_2,X_3))
+			\begin{pmatrix}
+				 -2 \\
+				 3 \\
+				 0 \\
+			\end{pmatrix}\\
+			&= -2 \mleft[ -2\var(X_1) + 3\cov(X_2,X_1) \mright] + 3\mleft[ -2\cov(X_1,X_2) + 3\var(X_2) \mright] \\
+			&= (-2)^{2} \var(X_1) + 9\var(X_2) + 2(-2)(3)\cov(X_1,X-2) = 309
+		\end{align*}
+	\end{explanationbox}
+	\item What is the standard deviation of \( X_3 \)?
+	\begin{explanationbox}
+		The standard deviation is \( \sqrt{2} \) 
+	\end{explanationbox}
+\end{enumerate}
+
+\section{Lab Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+
+We will conduct the \( F \)-test for the null hypothesis \( H_0\colon \beta_0 = 0 \) using the general full-reduced model approach.
+\begin{enumerate}[(a)]
+	\item What are the models under \( H_0\colon \beta_0 = 0 \) and the models under \( H_1 \)?
+	\begin{explanationbox}
+		Under \( H_0 \) we have \( \beta_0 = 0 \) so the model is \( y_i = \beta_1 x_i + \epsilon_i \) for \( i = 1,\dotsc,n \). Under \( H_1 \), we do not have any constraint on \( \beta_0 \) nor \( \beta_1 \), so the model is \( y_i = \beta_0 + \beta_1 x_1 + \epsilon_i \) for \( i = 1,\dotsc,n \).  The model under \(H_1\) is the same as the model we fitted in part (b).
+	\end{explanationbox}
+	\item Fit the model under \( H_0 \) in R and obtain the corresponding SSE of this model.
+	\begin{explanationbox}
+		<<L03.1b1>>=
+		olympic_H0 <- lm(HighJump ~ -1 + LongJump, data = olympicMetric)
+		summary(olympic_H0)
+		@
+		Note that the part tells R to remove the intercept out of the model. To obtain the SSE of this model, we can use
+		<<L03.1b2>>=
+		sum(residuals(olympic_H0)^2)
+		@
+	\end{explanationbox}
+	\item From the two fitted models, obtain the \( F \)-statistic manually using the formula
+	\[
+		F = \frac{SSE}{SSE}
+	\]
+	Compute the corresponding \( p \)-value of the test. Verify your calculations with the result given by \texttt{anova(olympic\_H0, olympicLm)}
+	\begin{explanationbox}
+		We have \( \text{SSE}(H_0) = 0.1210132, \text{SSE}(H_1) = 0.1203647 \).  The degrees of freedom under \( H_0 \) and \( H_1 \) are 19 and 18 respectively. Hence the \( F \)-statistic is
+		\[
+			F = \frac{\frac{0.1210132 - 0.1203647}{19-18}}{\frac{0.1203647}{18}} = 0.097
+		\]
+		<<L03.1c1>>=
+		pf(0.097, 1, 18, lower.tail = FALSE)
+		@
+		Our calculation can be verified by
+		<<L03.1c2>>=
+		anova(olympic_H0, olympicLm)
+		@
+		Here we can see that the relative reduction in SSE is very small, so we do not have enough evidence to favor the model under \(H_1\) i.e we fail to reject the null hypothesis \(H_0: \beta_0 = 0\).
+	\end{explanationbox}
+	\item Verify the relationship between the computed F -statistic and the t-statistic associated with the intercept in the summary table of \texttt{olympicLm}
+	\begin{explanationbox}
+		The \( t \)-statistic associated with the intercept in the model \( H_1 \) is 0.311, so we have \( (0.311)^{2} = 0.097 \), so \( t^2 = F \) as expected.
+	\end{explanationbox}
+	\item Find point estimates for missing values of HighJump. Is it more appropriate to construct prediction intervals or confidence intervals for missing values of HighJump? Explain your answer.
+	\begin{explanationbox}
+		The missing values of HighJump are the last 3 values of the dataset. The point estimates from the regression are respectively
+		<<L03.1e1>>=
+		olympicLm$coefficients[1] + olympicLm$coefficients[2] * olympicMetric$LongJump[21:23]
+		@
+		It is more appropriate to construct prediction intervals, as the missing observations can be thought of as random variables, not parameters. The 99\% prediction intervals for the missing values of HighJump are
+		<<L03.1e2>>=
+		predict(olympicLm, newdata = data.frame(LongJump = olympicMetric$LongJump[21:23]),
+        interval = "prediction", level = 0.99)
+		@
+	\end{explanationbox}
+	\item Check the model assumptions using the graphical diagnostic plots from the lectures. Conduct the Shapiro-Wilk test for the normality assumption, using \texttt{shapiro.test(residual\_vector)}
+	\begin{explanationbox}
+		We will use the fitted value vs. residual plot to check constant variance assumption and the QQ-plot to check normality assumption.
+		<<L03.1f1>>=
+		fit_df <- olympicLm %>% augment()
+
+		g1 <- fit_df %>% 
+		ggplot(aes(x = .fitted, y = .resid)) + 
+		geom_point() +
+		geom_hline(yintercept = 0, linetype = 2) +
+		labs(x = "Fitted", y = "Residuals", title = "Residual vs fitted values")
+		
+		g2 <- fit_df %>% 
+		ggplot(aes(sample=.resid)) + 
+		stat_qq() + stat_qq_line(color="blue") + 
+		labs("Normal QQ-plot")
+
+		g1 + g2
+		@
+		Both plots seem to suggest there is no violation of the assumption. For the normality, we can conduct a normality test
+		<<L03.1f2>>=
+		shapiro.test(residuals(olympicLm))
+		@
+		On this test, the null hypothesis is \(H_0\): normality is reasonable and the alternative is \(H_1\): normality is not reasonable. Since \(p\)-value is big, then we fail to reject \(H_0\) and conclude that normality is reasonable.
+	\end{explanationbox}
+	\item Plot the fitted regression line along with the confidence interval and the prediction intervals for all the points in the range of the dataset.The confidence interval for the mean response (displayed in black line) is always more narrow than the prediction interval (displayed in red) at the same point.
+	\begin{explanationbox}
+		<<L03.1g, warning=FALSE>>=
+		fit_df$lower.ci <- predict(olympicLm, interval = "confidence")[, 2]
+		fit_df$upper.ci <- predict(olympicLm, interval = "confidence")[, 3]
+		fit_df$lower.pi <- predict(olympicLm, interval = "prediction")[, 2]
+		fit_df$upper.pi <- predict(olympicLm, interval = "prediction")[, 3]
+		ggplot(fit_df, aes(LongJump, HighJump)) + 
+			geom_point() + geom_smooth(method="lm", se=F, formula = "y ~ x") +
+			geom_line(aes(x = LongJump, y = lower.ci), linetype = 2) +
+			geom_line(aes(x = LongJump, y = upper.ci), linetype = 2) +
+			geom_line(aes(x = LongJump, y = lower.pi), linetype = 2, col = "red") +
+			geom_line(aes(x = LongJump, y = upper.pi), linetype = 2, col = "red") +
+			NULL
+		@
+		The confidence interval for the mean response (displayed in black line) is always more narrow than the prediction interval (displayed in red) at the same point.
+	\end{explanationbox}
+\end{enumerate}
+\pagebreak
+
+\chapter{Week 4}
+\section{Tutorial Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+
+Consider the simple linear regression model,
+\[
+	y_i - \beta_0 + \beta_1 x_i + \epsilon_i, i = 1,\dotsc,n
+\]
+with \( \expect{\epsilon_i} = 0, \var(\epsilon_i)  = \sigma^{2}, \epsilon_i \)'s being mutually independent
+\begin{enumerate}[(a)]
+	\item Write the simple linear regression model in the matrix form, \( \symbf{y} = \symbf{X} \symbf{\beta} + \symbf{\epsilon} \)
+	\item Verify the formula for the OLS estimator given \( \hat{\symbf{\beta}} = (\symbf{X}^{\top}\symbf{X})^{-1} \symbf{X}^{\top} \symbf{y} \) gives the same formula for
+\end{enumerate}
+\pagebreak
+
+\chapter{Week 8}
+\section{Tutorial Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+
+In order to compare four different brands of golf balls, five balls from each brand are placed in a machine that exerts the force produced by a 200 metre drive. The number of simulated drives needed to crack or chip each ball is recorded below
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[c]X[c]X[c]X[c]},
+		width = 0.4\textwidth
+		}\toprule
+		A & B & C & D \\ \midrule
+		281 & 270 & 218 & 364 \\
+		220 & 334 & 244 & 302 \\
+		274 & 307 & 225 & 325 \\
+		242 & 290 & 273 & 337 \\
+		251 & 331 & 249 & 355 \\ \bottomrule
+	\end{tblr}
+\end{table}
+Some summary statistics are given in the R output below.
+<<T08.1>>=
+dat <- data.frame(Trt=rep(LETTERS[1:4], times=5),
+Y=c(281, 270, 218, 364,
+220, 334, 244, 302,
+274, 307, 225, 325,
+242, 290, 273, 337,
+251, 331, 249, 355))
+dat |> group_by(Trt) |>
+summarise(n=n(), TrtSum=sum(Y))
+sum((dat$Y - mean(dat$Y))^2)
+@
+\begin{enumerate}[(a)]
+	\item Write down the statistical model to analyse the effects of brands on the simulated drives. Explicitly define the notations and assumptions in the statistical model.
+	\begin{explanationbox}
+		The statistical model is given by
+		\[
+			y_{ij} = \mu + \alpha_i + \epsilon_{ij}, \quad \epsilon_{ij} \sim \gaussian{0}{\sigma^2}
+		\]
+		where \( y_{ij} \) is the number of simulated drivers for the \( j \)th ball with the \( i \)th brand, \( \mu \) is the overall mean, \( \alpha_i \) represents the effect of the \( i \)th brand, \( i = A,B,C,D \) for \( j = 1,2,3,4,5 \) and \( \epsilon_{ij} \) is the random noise.
+	\end{explanationbox}
+	\item Compute the estimate of the parameters under (1) the sum constraint, (2) the first treatment constraint if group \( C \) is considered the first treatment.
+	\begin{explanationbox}
+		We have
+		\begin{align*}
+			y_{\bullet\bullet} &= \sum_{i=1}^{t}\sum_{i=1}^{n_i} y_{ij} = 1268 + 1532 + 1209 + 1683 = 5692, \wideoverbar{y}_{\bullet\bullet} = \frac{y_{\bullet\bullet}}{n} = \frac{5692}{20} = 284.6 \\
+			\wideoverbar{y}_{A\bullet} &= \frac{1268}{5} = 253.6,\; \wideoverbar{y}_{B\bullet} = \frac{1532}{5} = 306.4,\; \wideoverbar{y}_{C\bullet} = \frac{1209}{5} = 241.8,\; \wideoverbar{y}_{D\bullet} = \frac{1683}{5} = 336.6
+		\end{align*}
+		Under the sum constraint, then \( \widehat{\mu} = \wideoverbar{y}_{\bullet\bullet} = 284.6 \), and
+		\begin{align*}
+			\widehat{\alpha}_A &= \wideoverbar{y}_{A\bullet} - \wideoverbar{y}_{\bullet\bullet} = -31\\
+			\widehat{\alpha}_B &= \wideoverbar{y}_{B\bullet} - \wideoverbar{y}_{\bullet\bullet} = 21.8\\
+			\widehat{\alpha}_C &= \wideoverbar{y}_{C\bullet} - \wideoverbar{y}_{\bullet\bullet} = -42.8\\
+			\widehat{\alpha}_D &= \wideoverbar{y}_{D\bullet} - \wideoverbar{y}_{\bullet\bullet} = 52\\
+		\end{align*} 
+		Under the first treatment constraint with \( C \) being the first treatment, we have \( \widehat{\alpha}_C = 0 \), so \( \widehat{\mu} = \wideoverbar{y}_{C\bullet} = 241.8 \). The other estimates are
+		\begin{align*}
+			\widehat{\alpha}_A &= \wideoverbar{y}_{A\bullet} - \widehat{\alpha}_C = 11.8\\
+			\widehat{\alpha}_B &= \wideoverbar{y}_{A\bullet} - \widehat{\alpha}_C = 64.6\\
+			\widehat{\alpha}_D &= \wideoverbar{y}_{A\bullet} - \widehat{\alpha}_C = 94.8\\
+		\end{align*}
+	\end{explanationbox}
+	\item Construct an analysis of variance table on these data. What is an estimate for \( \sigma^2 \)?
+	\begin{explanationbox}
+		From the output, we have SSTotal = 39558.8. To compute SSB (sum of squares between treatment) and SSW (sum of squares within treatment), we have
+		\begin{align*}
+			\text{SSB} &= \sum_{i=1}^{t} n_i (\wideoverbar{y}_{i\bullet} - \wideoverbar{y}_{\bullet\bullet})^{2} \\
+			&= 5 \times \mleft\{ (253.6-285.6)^{2} + (306.4-285.6)^{2} + (241.8-285.6)^{2} + (336.6-284.6)^{2} \mright\} \\
+			&= 29860.4 \\
+			\text{SSW} &= \text{SSTotal} - \text{SSB} = 39558.8 - 29860.4 = 9698.4
+		\end{align*}
+		Hence, the \( F \)-statistic is
+		\[
+			F = \frac{\text{SSB}/(t-1)}{\text{SSW}/(n-t)} = \frac{29860.4/(4-1)}{9698.4/(20-4)} = \frac{9953.467}{606.15} = 16.42
+		\]
+		\begin{table}[H]
+		\centering
+		\begin{tblr}{
+				colspec={X[2]X[0.5]XXX},
+				width = 0.65\linewidth
+			}
+			\toprule
+				Source of Variation & df & SS & MS & F \\
+			\midrule
+				Brands & 3 & 29860.4 & 9953.467 & 16.42 \\
+				Residuals & 16 & 9698.4 & 606.15 & \\
+			\midrule
+				Total & 19  &  &  & \\
+			\bottomrule
+		\end{tblr}
+		\end{table}
+		Test \( H_0\colon \alpha_1 = \alpha_2 = \alpha_3 = \alpha_4 \). The p-value for the test is
+		\[
+			\probaOf{F_{3,16} \geq 16.42} < 0.001, 
+		\]
+		so there is strong evidence that the mean number of drives is not the same across the 4 brands.
+		The estimate for \( \sigma^{2} \) is
+		\[
+			\widehat{\sigma}^{2} = \MSE = 606.15.
+		\]
+	\end{explanationbox}
+\end{enumerate}
+
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 2}}}
+
+In an effort to improve the quality of tapes, the effects of four kinds of coatings (A, B, C and D) on the reproducing quality of sound are compared. The measurements of sound distortion were analysed to give the following analysis of variance table
+	<<T08.2>>=
+	y <- c(1.79, 0.54, 1.26, 3.58, 3.25, 5.93, 4.27, 4.26, 2.56, 4.09,
+	0.65, 3.75, 1.8, 3.99, 1.2, 2.33, 3.54, 4.85, 5.82, 4.61,
+	4.6, 3.72, 4.58, 3.98, 4.07, 5.29, 2.54)
+	coatings <- rep(c("A", "B", "C", "D"), times=c(5, 4, 8, 10))
+	M1 <- lm(y ~ coatings)
+	anova(M1)
+	tapply(y, coatings, mean)
+	table(coatings)
+	c(qt(0.95, 23), qt(0.975, 23))
+	@
+Find the standard errors of the differences of mean for A and B and hence perform a t-test for the hypothesis that the difference is zero for this difference. Also give a 95\% confidence interval for this difference.
+\begin{explanationbox}
+	Here we investigate a treatment contrast between A and B, thus \( c_1 = 1, c_2 = -1 \) and \( c_3 = c_4 = 0 \). Clearly \( \sum_{i=1}^{t} c_i = c_1 + c_2 + c_3 + c_4 = 0 \), and hence \( c = \sum_{i=1}^{4} c_i \alpha_i \) is estimable. Then an unbiased estimator for \( c \) would be \( \widehat{c} = \wideoverbar{y}_{1\bullet} - \wideoverbar{y}_{2\bullet} = 2.084 - 4.255 = -2.17. \)
+
+	An estimator for \( \sigma^{2} \) from the summary output is \( \widehat{\sigma}^{2} = 1.415 \), so the standard error of \( \widehat{c} \) is
+	\[
+		\se(\widehat{c}) = \widehat{\sigma}\sqrt{\sum_{i=1}^{t} \frac{c^{2}_i}{n_i}} = \sqrt{1.415}\sqrt{\frac{1^{2}}{5}+\frac{(-1)^{2}}{4}} = 0.7980.
+	\]
+	The \( t \)-statistic is then equal to
+	\[
+		t = \frac{\widehat{c}}{\se(\widehat{c})} = \frac{-2.171}{0.7980} = -2.721.
+	\]
+	The corresponding two-sided p-value is equal to
+	\[
+		2\probaOf{t_{23} < -2.721} < 0.05 
+	\]
+	thus we reject the null-hypothesis, that is coating A and B have different treatment effects (under significance threshold of 0.05). The 95\%-CI for this treatment contrast by
+	\begin{align*}
+		\widehat{c} \pm t_{1-\alpha/2,n-t} \se(\widehat{c}) &= -2.171 \pm t_{0.975,23} \times 0.7980 \\
+		&= -2.171 \pm 2.069 \times 0.7980
+	\end{align*}
+	thus the 95\%-CI calculates to \( [-3.82,-0.52] \), which does not include zero.
+\end{explanationbox}
+
+\section{Computer Problems}
+The \texttt{poison} dataset contains the survival time of an animal when it is exposed to three different kind of poisson and four under treatments. Read the data in and make sure the \texttt{treat} and \texttt{poison} are \texttt{factors}
+<<L08.1>>=
+dat <- read.csv("data/poison.csv")
+dat$treat <- factor(dat$treat)
+dat$poison <- factor(dat$poison)
+@
+First, consider the effect of treatment by the one-way factor effect model
+\[
+	y_{ij} = \mu + \alpha_i + \epsilon_{ij}, \, \epsilon_{ij} \sim \gaussian{0}{\sigma^2}
+\]
+where \( y_{ij} \) is the survival time for the \( j \)th replication with the \( i \)th treatment, \( \mu \) is the overall mean, \( \alpha_i \) represents the effect of treatment \( i,\, i = A,\dotsc,D \) for \( j=1,\dotsc,n_i \).
+\begin{enumerate}[(a)]
+	\item Write down the statistical model to analyse the effects of treatment on the survival time. Explicitly define the notations and assumptions used in the model.
+	\begin{explanationbox}
+		The statistical model is given by
+		\[
+			y_{ij} = \mu + \alpha_i + \epsilon_{ij}, \quad \epsilon_{ij} \sim \gaussian{0}{\sigma^2}
+		\]
+		where \( y_{ij} \) is the number of simulated drivers for the \( j \)th animal exposed to the \( i \)th treatment, \( \mu \) is the overall mean, \( \alpha_i \) represents the effect of the \( i \)th treatment, \( i = A,B,C,D \) for \( j = 1,\dotsc,12 \) and \( \epsilon_{ij} \) is the random noise.
+		<<L08.a>>=
+		table(dat$treat)
+		@
+	\end{explanationbox}
+	\item Fit the model in R, obtain the summary and ANOVA table and conclude about the overall treatment effect. Which treatment level is considered to be the first treatment (i.e base level) in R?
+	\begin{explanationbox}
+		<<L08.b>>=
+		m1 <- lm(time ~ treat, data = dat)
+		summary(m1)
+		@
+		The overall F-test is very significant, so we conclude that there is at least one treatment level has a different effect on the outcome than the others. The summary of model m1 gives the estimates under the first treatment constraint, with group \( A \) being considered the first treatment (because we don't see any treatA in the summary table).
+	\end{explanationbox}
+	\item From the summary table of the model, what are the estimates of the parameters under the sum constraint?
+	\begin{explanationbox}
+		Under the first treatment group, we have \( \widehat{\alpha}_A = 0, \widehat{\mu} = \wideoverbar{y}_{A\bullet} - \wideoverbar{y}_{\bullet\bullet} \) for \( i \in \{B,C,D\} \). Substituting the number given in the R output, we have
+		\begin{alignat*}{2}
+			\wideoverbar{y}_{A\bullet} &= \widehat{\mu} = 0.314 \qquad&& \text{estimate corresponding to intercept}\\
+			\wideoverbar{y}_{B\bullet} &- \wideoverbar{y}_{A\bullet} = \widehat{\alpha}_{B} = 0.362 \qquad&& \text{estimate corresponding to treatB} \\
+			\wideoverbar{y}_{C\bullet} &- \wideoverbar{y}_{A\bullet} = \widehat{\alpha}_{C} = 0.078 \qquad&& \text{estimate corresponding to treatC} \\
+			\wideoverbar{y}_{D\bullet} &- \wideoverbar{y}_{A\bullet} = \widehat{\alpha}_{D} = 0.220 \qquad&& \text{estimate corresponding to treatD}
+		\end{alignat*}
+		Based on this, we obtain
+		\begin{alignat*}{2}
+			\wideoverbar{y}_{A\bullet}\;&& \quad &= 0.314 \\
+			\wideoverbar{y}_{B\bullet}\;&& = 0.314 + 0.362 &= 0.676 \\
+			\wideoverbar{y}_{C\bullet}\;&& = 0.314 + 0.078 &= 0.392 \\
+			\wideoverbar{y}_{D\bullet}\;&& = 0.314 + 0.220 &= 0.534
+		\end{alignat*}
+		so we can compute
+		\[
+			\wideoverbar{y}_{\bullet\bullet} = \frac{\wideoverbar{y}_{\bullet\bullet}}{n} = \frac{\sum_{i=1}^{D} n_i \wideoverbar{y}_{i\bullet}}{n} = \frac{12(0.314+0.676+0.392+0.534)}{48} = 0.479
+		\]
+		Hence, the estimate under the sum constraint is
+		\begin{align*}
+			\widehat{\mu} &= \wideoverbar{y}_{\bullet\bullet} = 0.479 \\
+			\widehat{\alpha}_A &= \wideoverbar{y}_{A\bullet} - \wideoverbar{y}_{\bullet\bullet} = -0.165 \\
+			\widehat{\alpha}_B &= \wideoverbar{y}_{B\bullet} - \wideoverbar{y}_{\bullet\bullet} = 0.197 \\
+			\widehat{\alpha}_C &= \wideoverbar{y}_{C\bullet} - \wideoverbar{y}_{\bullet\bullet} = -0.087 \\
+			\widehat{\alpha}_D &= \wideoverbar{y}_{D\bullet} - \wideoverbar{y}_{\bullet\bullet} = 0.055
+		\end{align*}
+		The estimate for \( \sigma^{2} \) is \( \widehat{\sigma}^{2} = \MSE = 0.047361 \), and the residual standard error is \( \widehat{\sigma} = \sqrt{\widehat{\sigma}^{2}} = 0.2176 \) 
+	\end{explanationbox}
+\end{enumerate}
+\pagebreak
+\begin{enumerate}[resume*]
+	\item One important assumption about the one-way ANOVA model is the constant variance assumption, i.e the variance of the outcome does not change with the group. To check it, draw the side-by-side boxplots of outcome corresponding to each level of treatment, and compare the variability of these boxplots. Back up your conclusion with the Bartlett test of homogeneity of variances.
+	\begin{explanationbox}
+		<<L08.d>>=
+		ggplot(dat, aes(x = treat, y = time, fill = treat)) + geom_boxplot() + theme_classic()
+		bartlett.test(time ~ treat, data = dat)
+		@
+		The boxplot suggests that the variability may not be constant among the four groups; particularly, treatments B and D have significantly larger variability than treatments A and C.
+		
+		The Bartlett test results in a very small \( p \)-value and hence also rejects the assumption of constant variance.
+	\end{explanationbox}
+\end{enumerate}
+\pagebreak
+\begin{enumerate}[resume*]
+	\item Obtain the residuals and the QQ-plot to verify the normality assumption. Back up your conclusion by the Shapiro-Wilk normality test implemented by the function \texttt{shapiro.test} in R.
+	\begin{explanationbox}
+		<<L08.e, fig.dim=c(4,4)>>=
+		plot(m1, which = 2)
+		shapiro.test(residuals(m1))
+		@
+		The normal QQ-plot suggests most of the points lie in the \( y = x \) line, so the normality is reasonable. The Shapiro-Wilk test also fails to reject normality, so we have additional evidence to back up the above conclusion.
+	\end{explanationbox}
+\end{enumerate}
+
+\pagebreak
+\chapter{Week 9}
+\section{Tutorial Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+
+Consider the two-way ANOVA models of 2 factors A and B with additive effect
+\[
+	y_{ijk} = \mu + \alpha_i + \beta_j + \epsilon_{ijk},\; \epsilon_{ijk} \sim \gaussian{0}{\sigma^2}
+\]
+where \( \alpha_i \) represents the effect of the \( i \)th level of factor \( A \) and \( \beta_j \) represents the effect of the \( j \)th level of factor \( B \), \( i = 1,\dotsc,a \) and \( j = \dotsc,b \). Assume orthogonal designs, so each \( (i,j) \) factor-level combination has \( r > 0 \) replications.
+\begin{enumerate}[(a)]
+	\item Write the model in terms of the linear regression models by defining the response vector \( \symbf{y} \), design matrix \( \symbf{X} \), coefficient vector \( \symbf{\beta} \) and error vector \( \epsilon \) respectively.
+	\begin{explanationbox}
+		The model can be written in terms of linear regression model,
+		\[
+			\symbf{y} = \symbf{X \beta} + \epsilon
+		\]
+		with
+		\[
+			\symbf{y} = \begin{bmatrix}
+				 y_{111} \\
+				 Y_{112} \\
+				 \vdots \\
+				 y_{11r} \\
+				 y_{121} \\
+				 \vdots \\
+				 y_{abr} \\
+			\end{bmatrix},\;
+			\symbf{X} = \begin{bmatrix}
+				1 & 0 & 0 & \dots & 0 & 1 & 0 & \dots &  0 \\
+				1 & 1 & 0 & \dots & 0 & 1 & 0 & \dots &  0 \\
+				\vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \ddots &  \vdots \\
+				1 & 1 & 0 & \dots & 0 & 1 & 0 & \dots &  0 \\
+				1 & 1 & 0 & \dots & 0 & 0 & 1 & \dots & 0  \\
+				\vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \ddots &  \vdots \\
+				1 & 0 & 0 & \dots & 1 & 0 & 0 & 
+				\dots & 1  \\
+			\end{bmatrix},\;
+			\symbf{\beta} = \begin{bmatrix}
+				 \mu \\
+				 \alpha_1 \\
+				 \vdots \\
+				 \alpha_a \\
+				 \beta_1 \\
+				 \vdots \\
+				 \beta_b \\
+			\end{bmatrix},\;
+			\symbf{\epsilon} = \begin{bmatrix}
+				 \epsilon_{111} \\
+				 \epsilon_{112} \\
+				 \vdots \\
+				 \epsilon_{11r} \\
+				 \epsilon_{121} \\
+				 \vdots \\
+				 \epsilon_{abc} \\
+			\end{bmatrix}
+		\]
+		In the design matrix, the 1st column is always the column of ones, the next \( a \) columns to factor \( A \) and the last \( b \) columns corresponding to factor \( B \).
+	\end{explanationbox}
+	\item Verify that in this model, each column corresponding to factor \( A \) is uncorrelated with each column corresponding to factor \( B \).
+	\begin{explanationbox}
+		To simplify the notation, let \( \symbf{x}_A \) and \( \symbf{x}_B \) denote any column corresponding to factor \( A \) and \( B \) respectively, and let \( \wideoverbar{x}_A \) and \( \wideoverbar{x}_B \) denote the sample averages of these columns.\\
+		The sample covariance between the two columns are given by
+		\begin{align*}
+			r &= \frac{1}{abr-1} \mleft( \sum_{i=1}^{abr} \mleft( x_{Ai} - \overline{x}_A \mright) \mleft( x_{Bi} - \overline{x}_B \mright) \mright) \\
+			&= \frac{1}{abr-1} \mleft( \sum_{i=1}^{abr} x_{Ai} x_{Bi} - \overline{x}_A \sum_{i=1}^{abr} x_{Bi} - \overline{x}_B \sum_{i=1}^{abr} x_{Ai} + (abr) \overline{x}_A \overline{x}_B \mright) \\
+			&= \frac{1}{abr-1} \mleft( \sum_{i=1}^{abr} x_{Ai} x_{Bi} - (abr) \overline{x}_A \overline{x}_B - (abr) \overline{x}_A \overline{x}_B + (abr) \overline{x}_A \overline{x}_B \mright) \\
+			&= \frac{1}{abr - 1} \mleft( \sum_{i=1}^{abr} x_{Ai} x_{Bi} - (abr)\overline{x}_A \overline{x}_B \mright)
+		\end{align*}
+		There are exactly \( br \) ones and \( (a-1)br \) zeros in \( \symbf{x}_A \), and exactly \( ar \) ones and \( (b-1)ar \) zeros in \( \symbf{X}_B \), so
+		\[
+			\overline{x}_A = \frac{1}{abr} \sum_{i=1}^{abr} x_{Ai} = \frac{br}{abr} = \frac{1}{a}, \overline{x}_B = \frac{1}{abr} \sum_{i=1}^{abr} x_{Bi} = \frac{ar}{abr} = \frac{1}{b}.
+		\]
+		Next, in the sum \( \sum_{i=1}^{abr} x_{ai} x_{Bi} \), there are only exactly \( r \) terms where both \( x_{Ai} = x_{Bi} = 1 \), and the rest are zero. Therefore, \( \sum_{i=1}^{abr} = x_{Ai}x_{Bi} = r \).
+
+		Putting everything together, we have
+		\[
+			r = \frac{1}{abr-1} \mleft( \sum_{i=1}^{abr} x_{Ai} x_{Bi} - (abr)\wideoverbar{x}_A \wideoverbar{x}_B \mright) = \frac{1}{abr-1} \mleft( r - abr \frac{1}{ab} \mright) = \frac{1}{abr-1} (r-r) = 0.
+		\]
+	\end{explanationbox}
+	\item Let \( r = 1 \) and \( \symbf{c} = (c_0,c_1,\dotsc,c_a,d_1,\dotsc,d_b)^{\top} \). Using the result that a linear combination \( \Theta = \symbf{c}^{\top}\symbf{\beta} = c_0 \mu + \sum_{i=1}^{a} c_i \alpha_i + \sum_{j=1}^{b} d_j \beta_j \) is estimable if and only if \( \symbf{c} = \symbf{X}^{\top} \symbf{a} \) for some vector \( \symbf{a} \), prove that \( \symbf{\Theta} \) is estimable if and only if \( c_0 = \sum_{i=1}^{a} c_i = \sum_{j=1}^{b} d_j \).
+	\begin{explanationbox}
+		With \( r = 1 \) the matrix \( \symbf{X} \) has exactly \( n = ab \) rows, with each row corresponding to one factor level combination of A and B.
+		\[
+			\symbf{X} =
+			\begin{bNiceArray}{c|cccc|cccc}
+				1 & 1 & 0 & \cdots & 0 & 1 & 0 & \cdots & 0 \\
+				1 & 1 & 0 & \cdots & 0 & 0 & 1 & \cdots & 0 \\
+				\vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \ddots & \vdots \\
+				1 & 0 & 0 & \cdots & 1 & 0 & 0 & \cdots & 0 \\
+				1 & 0 & 0 & \cdots & 1 & 0 & 0 & \cdots & 1 \\
+			\end{bNiceArray}
+		\]
+		From the result that \( \Theta = \symbf{c}^{\top}\symbf{\beta} \) is estimable if and only if the coefficient vector \( \symbf{c} = \symbf{C}^{\top} \symbf{a} \), i.e \( \symbf{c}^{\top} = \symbf{a}^{\top}\symbf{X} \). Let \( \symbf{a}^{\top} = (a_1,\dotsc,a_n) \). Then we have
+		\[
+			[c_0,c_1,\dotsc,c_a,d_1,\dotsc,d_b] = \symbf{c}^{\top} = \symbf{a}^{\top}\symbf{X} =
+			\begin{bmatrix}
+				a_1 & \cdots & a_n \\
+			\end{bmatrix}
+			\begin{bNiceArray}{c|cccc|cccc}
+				1 & 1 & 0 & \cdots & 0 & 1 & 0 & \cdots & 0 \\
+				1 & 1 & 0 & \cdots & 0 & 0 & 1 & \cdots & 0 \\
+				\vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots & \ddots & \vdots \\
+				1 & 0 & 0 & \cdots & 1 & 0 & 0 & \cdots & 0 \\
+				1 & 0 & 0 & \cdots & 1 & 0 & 0 & \cdots & 1 \\
+			\end{bNiceArray},
+		\] 
+		Hence we have
+		\[
+			c_0 = \sum_{i=1}^{n} a_i = \symbf{a}^{\top} \textbf{1}_n,\; c_i = \symbf{a}^{\top} \symbf{x}_{Ai},\; d_j = \symbf{a}^{\top} \symbf{x}_{Bj},\; i = 1,\dotsc,a,\; j = 1,\dotsc,b
+		\]
+		where \( \symbf{x}_{Ai} \) and \( \symbf{X}_{Bj} \) are the columns corresponding to the \( i \)th level of factor \( A \) and \( j \)th level of factor \( B \) respectively, in the design matrix. Noting that \( \sum_{i=1}^{a} \symbf{x}_{Ai} = \sum_{j=1}^{b} \symbf{x}_{Bj} = \textbf{1}_n \), which is the column of ones (the first column). Hence,
+		\[
+			\sum_{i=1}^{a} c_i = \symbf{a}^{\top} \sum_{i=1}^{a} \symbf{x}_{Ai} = \symbf{a}^{\top} \textbf{1}_n = \sum_{i=1}^{a} a_i = c_0
+		\]
+		and similarly,
+		\[
+			\sum_{j=1}^{b} d_i = \symbf{a}^{\top} \sum_{j=1}^{b} \symbf{x}_{Bj} = \symbf{a}^{\top} \textbf{1}_n = \sum_{j=1}^{b} a_i = c_0,
+		\]
+		so the proof is complete.
+	\end{explanationbox}
+\end{enumerate}
+
+\pagebreak
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 2}}}
+
+For the two-way ANOVA models with additive effect and orthogonal design,
+\[
+	y_{ijk} = \mu + \alpha_i + \beta_j + \epsilon_{ijk},\; \epsilon_{ijk} \sim \gaussian{0}{\sigma^2}
+\]
+which of the following linear combinations of parameters are estimable (i.e uniquely determined by the constraints)?
+\begin{enumerate}[(a)]
+	\item \( \mu + \alpha_1 \)
+	\item \( \mu + (1/2) \alpha_1 + (1/2) \beta_2 \)
+	\item \( \mu + (1/2) \alpha_1 + (1/2) \alpha_2 + (3/4) \beta_j + (1/4) \beta_2 \)
+	\item \( (\alpha_1 - \alpha_2) + (1/3)\beta_1 - (2/3) \beta_2 + (1/3) \beta_3 \) 
+\end{enumerate}
+For the two-way ANOVA models with interaction effect and orthogonal design,
+\[
+	y_{ijk} = \mu + \alpha_i + \beta_j + \gamma_{ij} + \epsilon_{ijk},\; \epsilon_{ijk} \sim \gaussian{0}{\sigma^2}
+\]
+which of the following linear combinations of parameters are estimable?
+\begin{enumerate}[resume*]
+	\item \( \gamma_{11} - \gamma_{12} - (\gamma_{21} - \gamma_{22}) \) 
+	\item \( \alpha_1 - \alpha_2 + \beta_1 - \beta_2 \)
+	\item \( \mu + \alpha_1 + \beta_2 + \gamma_{12} \) 
+	\item \( \beta_1 - \beta_2 + \gamma_{21} - \gamma_{22} \)  
+\end{enumerate}
+\begin{explanationbox}
+	For the additive model, a linear combination that is estimable must have the coefficient associated with \( \mu \) equals the sum of coefficients associated with all the \( \alpha \)s and equals the sum of coefficients associated with the \( \beta \)s. Hence only (c) and (d) are estimable.
+	
+	For the model with the interaction, by a similar process to part 3 of question 1, a linear combination that is estimable when all the following conditions are true
+	\begin{itemize}
+		\item The coefficient associated with \( \mu \)  equals the sum of coefficients associated with \( \alpha \)s, the sum of coefficients associated with \( \beta \)s and the sum of coefficients associated with \( \gamma \)s
+		\item For any \( i \), the sum of coefficients associated with \( \gamma_{ij} \) must equal the coefficient associated with \( \alpha_i \).
+		\item For any \( j \) j, the sum of coefficients associated with \( \gamma_{ij} \) must equal the coefficient associated with \( \beta_j \).
+	\end{itemize}
+	Among the four linear combinations, (e), (g) and (h) are estimable. The linear combination (f) is not estimable, since the coefficient for \( \alpha_1 \) is one, but the sum of coefficients associated with  \( \gamma_{1j} \) is zero (you can see many other violations).
+\end{explanationbox}
+
+\section{Lab Problems}
+
+We continue to work with the \texttt{poison} dataset, which contains the survival time of an animal when it is exposed to three different kind of poisson and four under treatments. The dataset is available on Canvas. Read the data in and make sure the \texttt{treat} and \texttt{poison} are \texttt{factors}.
+In the previous computer lab, we have fitted the one-way ANOVA model that studies the effect of treatment on the outcome.
+<<L09.m1>>=
+m1 <- lm(time ~ treat, data = dat)
+@
+Now, we consider the two-way additive M2 (main effects) model that studies the effect of both poison and treatment.
+\[
+	y_{ijk} = \mu + \alpha_i + \beta_j + \epsilon_{ijk},\; \epsilon_{ijk} \sim \gaussian{0}{\sigma^2}
+\]
+where \( i \in \{A,\dotsc,D\}, j = 1,2,3, k = 1,2,3,4 \).
+\begin{enumerate}[(a)]
+	\item Fit the two following models
+	<<L09.m2>>=
+	m2a <- lm(time ~ treat + poison, data = dat)
+	m2b <- lm(time ~ poison + treat, data = dat)
+	@
+	and obtain the corresponding ANOVA tables. What do you notice about these ANOVA tables?
+
+	Compare the sum of square for treatment obtains from these two models with the sum of square for treatment in the one-way ANOVA model \texttt{m1}.
+	\begin{explanationbox}
+		<<L09.1a>>=
+		anova(m2a)
+		anova(m2b)
+		@
+		Since the design is orthogonal, we can see that the sum of square corresponding to each factor (poison and treat) does not depend on the order it is added to the model. Furthermore, the sum of square corresponding to treatment is also the same as one obtained in model \texttt{m1}, so with the orthogonal design, each factor has a separate effect on the outcome.
+	\end{explanationbox}
+	\item Calculate the 95\% confidence intervals for \( \alpha_B - \alpha_A \) and \( \beta_1 - (1/2)(\beta_2 + \beta_3) \). Verify both linear combinations are estimable before calculating the confidence intervals.
+	\begin{explanationbox}
+		We have \( \alpha_B - \alpha_A = 0\mu + (-1)\alpha_A + \alpha_B + 0\alpha_c + \alpha_d + 0\beta_1 + 0\beta_2 + 0\beta_3 \) is estimable, since the sum of coefficients for \( \alpha \)'s is zero, which is equal to the sum of coefficients for \( \beta \)'s and the coefficient of \( \mu \).
+
+		Hence, we can use any estimate \( \widehat{\alpha}_B - \widehat{\alpha}_A \) (under any constraint) to estimate \( \alpha_B - \alpha_A \). The summary of model m1 gives the estimates under the first treatment constraint where the first treatment for treat, then we have
+		\[
+			\widehat{\alpha}_B - \widehat{\alpha}_A = 0.362 - 0 = 0.362.
+		\]
+		We furthermore note that \( \widehat{\alpha}_B - \widehat{\alpha}_A = \wideoverbar{y}_{B\bullet\bullet} - \wideoverbar{y}_{A\bullet\bullet} \), so the variance is equal to
+		\[
+			\var(\widehat{\alpha}_B - \widehat{\alpha}_A) = \var(\wideoverbar{y}_{B\bullet\bullet} - \wideoverbar{y}_{A\bullet\bullet}) \overset{(i)}{=} \var(\wideoverbar{y}_{B\bullet\bullet}) + \var(\wideoverbar{y}_{A\bullet\bullet}) \overset{(ii)}{=} \frac{\sigma^{2}}{br} + \frac{\sigma^{2}}{br} = \frac{2\sigma^{2}}{br},
+		\]
+		where step (\textit{i}) follow from \( \wideoverbar{y}_{B\bullet\bullet} \) and \( \wideoverbar{y}_{A\bullet\bullet} \) are independent, and step (\textit{ii})follows from \( \wideoverbar{y}_{B\bullet\bullet} \) and \( \wideoverbar{y}_{A\bullet\bullet} \) each being the averages of \( br \) independent observations, each of which having variance \( \sigma^{2} \).
+		
+		Hence we can calculate the standard error to be
+		\[
+			\se(\widehat{\alpha}_B - \widehat{\alpha}_A) = \widehat{\sigma}\sqrt{\frac{2}{br}} = 0.1582 \times \sqrt{\frac{2}{12}} = 0.065
+		\]
+
+		Note that this corresponds to the standard error for treatB reported in the summary table of model m1. Similarly, you can also verify on your own that the standard error corresponding to treatC and treatD are the standard errors for \( \wideoverbar{y}_{C\bullet\bullet} - \wideoverbar{y}_{A\bullet\bullet} \) and  \( \wideoverbar{y}_{D\bullet\bullet} - \wideoverbar{y}_{A\bullet\bullet} \), respectively. The standard error corresponding to poison2 and poison3 are the standard errors for \( \wideoverbar{y}_{\bullet2\bullet} - \wideoverbar{y}_{\bullet\bullet} \) and \( \wideoverbar{y}_{\bullet3\bullet} - \wideoverbar{y}_{\bullet\bullet} \), respectively.
+
+		Therefore, the 95\% confidence interval for \( \alpha_B - \alpha_A \) is given by
+		\[
+			0.362 \pm t_{0.05/2,42} \times 0.06458 = (0.232,0.492)
+		\]
+		For the other linear combination, we can write \( \beta_1 - (1/2)(\beta_2 + \beta_3) = 0\mu + \sum_{i=A}^{D} 0\alpha_i + \beta_1 - (1/2)\beta_2 - 1/2\beta_3 \). Hence, it is estimable, since the sum of coefficients for \( \alpha \)'s is zero, which is equal to the sum of coefficients for \( \beta \)'s and the coefficient of \( \mu \).
+
+		Hence, we can use any estimate  \( \widehat{\beta}_1 - (1/2)(\widehat{\beta}_2 + \widehat{\beta}_3) \) (under any constraint) to estimate \( \beta_1 - (1/2)(\beta_2 + \beta_3) \). The summary of model m1 gives the estimates under the first treatment constraint where the first poison is considered the first treatment for poison, then we have
+		\[
+			\widehat{\beta}_1 - (1/2)(\widehat{\beta}_2 + \widehat{\beta}_3) = 0 - (1/2) \times  (-0.07313 - 0.34125) = 0.20719.
+		\]
+		Since this is equal to \( \wideoverbar{y}_{\bullet1\bullet} - (1/2)(\wideoverbar{y}_{\bullet2\bullet} - \wideoverbar{y}_{\bullet3\bullet}) \), we can use a similar argument as in the first part and obatin
+		\[
+			\se\{\widehat{\beta}_1 - (1/2)(\widehat{\beta}_2 + \widehat{\beta}_3)\} = \widehat{\sigma} \sqrt{\frac{1^{2} + (-1/2)^{2} + (-1/2)^{2}}{ar}} = 0.1582 \times \sqrt{\frac{3}{32}} = 0.048,
+		\]
+		and the 95\% confidence interval is
+		\[
+			0.20719 \pm \pm t_{0.05/2,42} \times 0.048 = (0.109,0.305)
+		\]
+	\end{explanationbox}
+\end{enumerate}
+Now consider the model M3 allowing interaction effect between two factors
+\[
+	y_{ijk} = \mu + \alpha_i + \beta_j + \gamma_{ij} + \epsilon_{ijk},\; \epsilon_{ijk} \sim \gaussian{0}{\sigma^2}
+\]
+\begin{enumerate}[resume*]
+	\item Fit the model M3 in R, and obtain the ANOVA table for this model.
+	\begin{explanationbox}
+		<<L09.1c>>=
+		m3 <- lm(time ~ treat * poison, data = dat)
+		anova(m3)
+		@
+	\end{explanationbox}
+	\item Test whether the interaction effect is significant at significance level 5\%. Please include the null and alternative hypotheses, the test statistic, and the conclusion of the test.
+	\begin{explanationbox}
+		The null hypothesis for testing the interaction effect is
+		\[
+			H_0\colon \gamma_{ij} - \gamma_{ij^\prime} - (\gamma_{i^\prime j} - \gamma_{i^\prime j^\prime}) = 0,\; i \neq i^\prime, j \neq j^\prime,\; H_1\colon \text{not}\; H_0
+		\]
+		Note that this null hypothesis makes sense, because \( \gamma_{ij} - \gamma_{ij^\prime} - (\gamma_{i^\prime j} - \gamma_{i^\prime j^\prime}) \) is estimable. The ANOVA table of model M2 gives the F-statistic for interaction term is 1.8743 with the \( p \) value is 0.1123, so the interaction is not significant at 5\%.
+	\end{explanationbox}
+	\item Perform diagnostic check for normality assumption of model M3.
+	\begin{explanationbox}
+		<<L09.1e, fig.dim=c(5,4)>>=
+		e <- residuals(m3)
+		qqnorm(e)
+		qqline(e)
+		shapiro.test(e)
+		@
+		Both the normal quantile-quantile plots and the Shapiro-Wilk test suggests normality may not be reasonable.
+	\end{explanationbox}
+\end{enumerate}
+
+\pagebreak
+\chapter{Week 10}
+\section{Tutorial Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+
+To determine the effect of exhaust index (in seconds) and pump heater voltage (in volts) on the pressure inside a vacuum tube (in microns of mercury), three exhaust indices and two voltages are chosen at fixed levels. It was decided to run two trials for each combination of index and voltage so in all 12 trials were run. A completely randomised design was deemed appropriate.
+
+The results of the 12 experiments are given below.
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+			colspec = {X[2,c]X[c]X[c]X[c]X[1.2,c]},
+			width = 0.55\linewidth,
+			cell{1}{1,5} = {r=2}{},
+			cell{1}{2} =  {c=3}{}}
+		\toprule
+			{Pump Heater\\Voltage} & Exhaust index &  &  & Row Sum  \\
+		\cmidrule{2-4}
+			 & 60 & 90 & 120 &   \\
+		\midrule
+			127 & 48, 58 & 28, 33 & 7, 15 & 189 \\
+			220 & 62, 54 & 14, 10 & 9, 6 & 155 \\
+			Column Sum & 222 & 85 & 37 & 344 \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+\begin{enumerate}[(a)]
+	\item Write out the statistical model to analyse the effects of the two factors on the response. Clearly define the notations and state the assumptions of the model.
+	\begin{explanationbox}
+		Let factor A be Voltage and factor B be Exhaust Index with levels respectively \( a=2 \) and \( b=3 \). We have \( r=2 \) or each factor level combination. The statistical model is
+		\[
+			y_{ijk} = \mu + \alpha_i + \beta_j + \gamma_{ij} + \epsilon_{ijk}, \quad \epsilon_{ijk} \sim \gaussian{0}{\sigma^{2}}
+		\]
+		where \( y_{ijk} \) is the pressure on the \( k \)th experimental unit with the \( i \)th level of voltage index and \( j \)th level of exhaust index, \( \alpha_i \) represents the effect of the \( i \)th level of voltage, \( \beta_j \) represents the effect of the \( j \)th level of exhaust index, \( \gamma_{ij} \) represents the (joint) effect of the \( i \)th level of voltage and the \( j \)th level of exhaust index, and \( \epsilon_{ijk} \sim \gaussian{0}{\sigma^{2}} \) is the random noise for \( i=1,2 \) and \( j=1,2,3 \) and \( k=1,2 \)
+	\end{explanationbox}
+	\item Complete the following analysis of variance table. Note that the total sum of squares is 5126.67. Is the interaction significant?
+	\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[2.5,l]X[0.8,c]X[1.2,c]X[0.8,c]X[0.8,c]},
+		width = 0.6\linewidth
+		}
+		\toprule
+			Source & df & SS & MS & F & \( \probaOf{> F} \) \\
+		\midrule
+			Voltage(V) & ??? & ??? & ??? & ??? & ??? \\
+			Exhaust Index (E) & ??? & 4608.17 & ??? & ??? & ??? \\
+			Interaction(V:E) & ??? & ??? & ??? & ??? & ??? \\
+			Residuals & ??? & 139.00 & ??? & ??? \\
+		\bottomrule
+		\end{tblr}
+	\end{table}
+	\begin{explanationbox}
+		For the sum of squares for voltage we have:
+		\[
+			\SSF\nolimits_{\text{Voltage}} = \SSF\nolimits_A = \sum_{i=1}^{2} br(\wideoverbar{y}_{i\bullet\bullet} - \wideoverbar{y}_{\bullet\bullet\bullet})^{2} = 6 \mleft( \frac{189}{6} - \frac{344}{12} \mright)^{2} + 6 \mleft( \frac{155}{6} - \frac{344}{12} \mright)^{2} \thickapprox 96.33
+		\]
+		For the interaction sum of squares, it is more complicated to calculate directly and is often calculated by subtraction:
+		\[
+			\SSF\nolimits_{\text{V:E}} = \underbrace{5126.67}_\text{Total SS} - 4608.17 - 96.33 - 139 \thickapprox 283.17.
+		\]
+		The complete ANOVA is given in the table below. In this table, the df for V and E are \( a-1 = 1 \) and \( b-1=2 \), respectively, and for V:E is \( (a-1)(b-1) = 1(2) = 2 \) and for residuals is \( ab(r-1) = 6 \). MS = SS/df, and the F-statistic for the two factors and interaction are obtained by dividing the corresponding MS with the MSE.
+		\begin{table}[H]
+	\centering
+	\begin{tblr}{
+		colspec = {X[1.8,l]X[0.3,c]X[0.65,c]X[0.65,c]X[0.4,c]X[2.5,l]},
+		width = 0.85\linewidth
+		}
+		\toprule
+			Source & df & SS & MS & F & \( \probaOf{> F} \) \\
+		\midrule
+			Voltage(V) & 1 & 96.33 & 96.33 & 4.16 & \( \probaOf{F_{1,6} > 4.16} = 0.09 \) \\
+			Exhaust Index (E) & 2 & 4608.17 & 2304.08 & 99.46 & \( \probaOf{F_{2,6} > 99.46} = 2.51 \times 10^{-5} \) \\
+			Interaction(V:E) & 2 & 283.17 & 141.58 & 6.11 & \( \probaOf{F_{2,6} > 6.11} = 0.04 \) \\
+			Residuals & 6 & 139.00 & 23.17 & \\
+		\bottomrule
+		\end{tblr}
+	\end{table}
+	The test statistic for interaction effect is \( F = 6.11 \) with the corresponding \( p \)-value to be 0.04 thus there is evidence to indicate there some significant interaction effect between the two factors at significance level 5\%.
+	\end{explanationbox}
+	\item Calculate a 95\% confidence interval for the average difference in pressure at the two voltage levels when the exhaust index is set at 90 using a two-way ANOVA interaction model.
+	\begin{explanationbox}
+		Fixing the exhaust index at 90 (factor 2, level 2), we want to compare the \textit{average} difference in pressure between the two voltage levels (factor 1, level 1 and 2). This comparison can be estimated by the sample mean difference
+		\[
+			\wideoverbar{y}_{12\bullet} - \wideoverbar{y}_{22\bullet} = \frac{28+33}{2} - \frac{14+10}{2} = 18.5.
+		\]
+		To construct confidence interval, we need estimate of the standard error with 6 df which is given by
+		\[
+			\se(\wideoverbar{y}_{12\bullet} - \wideoverbar{y}_{22\bullet}) = \sqrt{\frac{\widehat{\sigma}^{2}}{2} + \frac{\widehat{\sigma}^{2}}{2}} = \sigma^{2} = \sqrt{\frac{139}{6}} \thickapprox 4.81
+		\]
+		since we have \( r=2 \) = 2 for each and SSE = 139 with 6 df. Therefore the 95\% confidence interval using \( t_6(0.975) \) is given by
+		\[
+			18.5 \pm 4.81 \times 2.446921 = (6.7,30.3)
+		\]
+	\end{explanationbox}
+\end{enumerate}
+
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 2}}}
+
+Wilkinson (1954) reports the results of a study on the influence of time of bleeding and diethylstilbestrol (estrogen compound) on plasma phospholipid in lambs. Five lambs were assigned at random to each of the four treatment groups.
+\begin{table}[H]
+	\centering
+	\begin{tblr}{
+			colspec = {X[1.5,c]X[c]X[c]X[c]},
+			width = 0.5\linewidth,
+			cell{1}{1} = {c=4}{},
+			cell{2}{1,4} = {r=2}{},
+			cell{2}{2} =  {c=2}{}}
+			Sums of 5 values in each treatment group. & & & \\
+		\toprule
+			Factor B & Time (Factor A) &  & Row Sum  \\
+		\cmidrule{2-4}
+			 & am & pm &   \\
+		\midrule
+			No estrogen & 66.39 & 182.67 & 249.06 \\
+			Estrogen & 96.80 & 139.06 & 235.86 \\
+			Column Sum & 163.19 & 321.73 & 484.92 \\
+		\bottomrule
+	\end{tblr}
+\end{table}
+The total sum of squares for the data set of 20 values is 1919.33 and the residual sum of squares is 379.923.
+\begin{enumerate}[(a)]
+	\item Construct the analysis of variance table for this factorial design, analyse the data and comment.
+	\begin{explanationbox}
+		The statistical model to analyze the data is
+		\[
+		y_{ijk} = \mu + \alpha_i +\beta_j + \gamma_{ij} + \epsilon_{ijk}, \;\epsilon_{ijk} \sim \gaussian{0}{\sigma^{2}}
+		\]
+		\( i = 1,\dotsc,a, j = 1,\dotsc,b, k = 1,\dotsc,r \)
+		
+		From the data we have
+		\begin{itemize}
+			\item \( r=5 \) observations at each factor level combination
+			\item \( a=2 \) levels for the time factor.
+			\item \( b=2 \) levels for the estrogen factor.
+			\item \( b=rab=20 \) observations in total.
+			\item \( y_{\bullet\bullet\bullet} = \sum_{i} \sum_{j} \sum_{k} y_{ijk} = 484.92 \)
+			\item Total SS = 1919.33 (as given)
+		\end{itemize}
+		To construct the ANOVA table, we would need to compute the sum of square (SS) corresponds to Time, Estrogen, the interaction, and the residuals. Typically, we will compute the SS for the two separate factors (Time, Estrogen), and the SS for the residuals, and then get the SS for the interaction by subtracting the Total SS from other sums of squares.
+
+		First, we have
+		\begin{align*}
+			\text{Time SS} &= br \sum_{i=1}^{a} (\wideoverbar{y}_{i\bullet\bullet} - \wideoverbar{y}_{\bullet\bullet\bullet})^{2} \\
+			&= 10 \mleft\{ \mleft( \frac{163.19}{10} - \frac{482.92}{20} \mright)^{2} + \mleft( \frac{321.73}{10} - \frac{482.92}{20} \mright)^{2} \mright\} = 1256.747
+		\end{align*}
+		Similarly, for the Estrogen,
+		\begin{align*}
+			\text{Estrogen SS} &= ar \sum_{j=1}^{b} (\wideoverbar{y}_{\bullet j\bullet} - \wideoverbar{y}_{\bullet\bullet\bullet})^{2} \\
+			&= 10 \mleft\{ \mleft( \frac{249.06}{10} - \frac{482.92}{20} \mright)^{2} + \mleft( \frac{235.86}{10} - \frac{482.92}{20} \mright)^{2} \mright\} = 8.712
+		\end{align*}
+		Finally, the interaction sum of square is equal to
+		\begin{align*}
+			\text{Interaction SS} &= \text{Total SS} - \text{Time SS} - \text{Estrogen SS} - \text{Residual SS}\\
+			&= 919.33 - 1256.747 - 8.712 - 379.923 = 273.948.
+		\end{align*}
+		The ANOVA table is:
+		\begin{table}[H]
+		\centering
+			\begin{tblr}{
+			colspec = {X[1.3]X[1.7]XXXX},
+			width = 0.75\linewidth
+			}
+			\toprule
+				Source & df & SS & MS & F & \( p \)-value \\
+			\midrule
+				Time & \( a-1 = 1 \) & 1256.747 & 1256.747 & 52.9268 & 0 \\
+				Estrogen & \( b-1 = 1 \) & 8.712 & 8.712 & 0.3669 & 0.5532 \\
+				Interaction & \( (a-1)(b-1) = 1 \) & 273.948 & 273.948 & 11.54 & 0.0037 \\
+				Residuals & \( n-ab=16 \) & 379.923 & 23.745 & \\
+			\bottomrule
+			\end{tblr}
+		\end{table}
+		From the ANOVA table we see that the interaction term is significant and hence cannot be dropped, \( p \)-value is \( \probaOf{F_{1,16} > 11.54} \thickapprox 0.0037 < 0.05 \).
+	\end{explanationbox}
+	\item Using the two-way ANOVA model, construct a 95\% confidence interval for the difference in mean outcomes for lambs receiving estrogen and those not.
+	\begin{explanationbox}
+		Since the interaction effect is significant, the main effects of each factor are not estimable, so we can't construct a 95\% confidence interval for the mean difference in the outcome corresponding to two levels of estrogen (any comparison here must be based on a combination of levels from both A and B)
+	\end{explanationbox}
+	\item Calculate the expectation of \( \wideoverbar{y}_{1\bullet\bullet} - \wideoverbar{y}_{2\bullet\bullet} \) i.e the difference in the sample averages corresponding to those who receive no estrogen and those who receive it. Verify that this expectation is an estimable linear combination of the parameters in the model.
+	\begin{explanationbox}
+		We have
+		\begin{align*}
+			E(\wideoverbar{y}_{1\bullet\bullet}) = E\mleft( \frac{1}{10} \sum_{j=1}^{2} \sum_{k=1}^{5} y_{1jk} \mright) = \frac{1}{10} \sum_{j=1}^{2} \sum_{k=1}^{5} y_{1jk} E(y_{1jk}) &= \frac{1}{10} \sum_{j=1}^{2} \sum_{k=1}^{5} y_{1jk}(\mu + \alpha_1 + \beta_j + \gamma_{1j}) \\
+			&= \mu + \alpha_1 + \frac{1}{2}(\beta_1 + \beta_2 +\gamma_{11} + \gamma_{12})
+		\end{align*}
+		Similarly, we have
+		\[
+			E(\wideoverbar{y}_{2\bullet\bullet}) = \mu + \alpha_2 + \frac{1}{2}(\beta_1 + \beta_2 + \gamma_{21} + \gamma_{22}),
+		\]
+		so
+		\begin{align*}
+			E(\wideoverbar{y}_{1\bullet\bullet} &= \wideoverbar{y}_{2\bullet\bullet}) = E(\wideoverbar{y}_{1\bullet\bullet}) - E(\wideoverbar{y}_{2\bullet\bullet}) \\
+			&= \mu + \alpha_1 + \frac{1}{2}(\beta_1 + \beta_2 +\gamma_{11} + \gamma_{12}) - \mleft\{ \mu + \alpha_2 + \frac{1}{2}(\beta_1 + \beta_2 + \gamma_{21} + \gamma_{22}) \mright\} \\
+			&= \alpha_1 - \alpha_2 + \frac{1}{2} (\gamma_{11} + \gamma_{12} - \gamma_{21} - \gamma_{22})
+		\end{align*}
+		This linear combination is estimable, since
+		\begin{enumerate}[(1)]
+			\item the sum of coefficients for \( \alpha \)'s = \( (1+(-1)) = 0 \), which is the same as the sum of coefficients for \( \beta \)'s and the same as the coefficient for \( \mu \)
+			\item the sum of coefficients for \( \gamma_{11} \) and \( \gamma_{12} \) which is \( 1/2 + 1/2 = 1 \), equals the sum of coefficients for  \( \alpha_1 \)
+			\item the sum of coefficients for \( \gamma_{21} \) and \( \gamma_{22} \) which is \( -1/2 - 1/2 = -1 \), equals the sum of coefficients for  \( \alpha_2 \)
+			\item the sum of coefficients for \( \gamma_{11} \) and \( \gamma_{21} \) which is \( 1/2 - 1/2 = 0 \), equals the sum of coefficients for  \( \beta_1 \) and
+			\item the sum of coefficients for \( \gamma_{12} \) and \( \gamma_{22} \) which is \( 1/2 - 1/2 = 0 \), equals the sum of coefficients for  \( \beta_2 \) 
+		\end{enumerate}
+		Note that this above sample average \( \wideoverbar{y}_{1\bullet\bullet} - \wideoverbar{y}_{2\bullet\bullet} \) does \textbf{NOT} estimate the main effect \( \alpha_1 - \alpha_2 \) (of course \( \alpha_1 - \alpha \) is not estimable so there should be no estimator for it).
+	\end{explanationbox}
+\end{enumerate}
+
+\section{Lab Problems}
+An experiment was conducted to determine the effects that the sign size and sign material have on detection distance (the distance at which drivers can first detect highway caution signs). drivers were randomly selected for each combination of sign size (small, medium, and large) and sign material (marked 1, 2, and 3). Each driver covered the same stretch of highway at a constant speed during the same time of day, and the detection distance (in feet) was determined for hte driver's assignment caution sign. The data is recorded into \texttt{highwaySigns.csv}
+<<L10.data>>=
+dat <- read.csv("data/highway_signs.csv")
+dat$Size <- factor(dat$Size)
+dat$Material <- factor(dat$Material)
+@
+\begin{enumerate}[(a)]
+	\item Verify the design is complete and balanced by checking the number of observations per combination of size and material.
+	\begin{explanationbox}
+		We checked the number of observations per combination of size and material:
+		<<L10.1a>>=
+		table(dat$Size, dat$Material)
+		@
+		Each factor-level combination of size and material has the same \( r = 4 \) replicates, so the design is complete and balanced.
+	\end{explanationbox}
+	\item it an appropriate model to examine the effect of size and materials of courses on the outcome, allowing for the interaction between the two factors.
+	\begin{explanationbox}
+		We first fit the model of the outcome on the two factors with the interaction and obtain the corresponding ANOVA table:
+		<<L10.1b>>=
+		m1 <- lm(Distance ~ Size * Material, data = dat)
+		anova(m1)
+		@
+		From the ANOVA table, the interaction term has the \( p \)-value of 0.41, which is not significant.
+	\end{explanationbox}
+	\item Obtain the ANOVA table of the model, and conclude whether the interaction effect is significant
+	\begin{explanationbox}
+		Since the interaction term is not significant, we drop this term out of model and fit the model with the main effects of the two factors only.
+		<<L10.1c>>=
+		m2 <- lm(Distance ~ Size + Material, data = dat)
+		anova(m2)
+		@
+		From the ANOVA results, we see that the both material type and sign size appear to have significant effect on the detection distance (both \( p \) values are very small). Hence we next can compute confidence intervals for all the pairwise differences in the outcome for each factor, adjusting for multiple comparison using Tukey method
+	\end{explanationbox}
+	\item Compute appropriate confidence intervals, adjusting for multiple comparisons if needed, to conclude about the effects of the two factors on the outcome.
+	\begin{explanationbox}
+		\textbf{For Size}:
+		<<L10.1d1>>=
+		confint(pairs(emmeans(m2, "Size"), adjust = "tukey"), level = 0.95)
+		@
+		\textbf{For Material}:
+		<<L10.1d2>>=
+		confint(pairs(emmeans(m2, "Material"), adjust = "tukey"), level = 0.95)
+		@
+		It appears that for both factors, all the pairwise differences are significantly difference. For \texttt{Size} the mean outcome is largest for Large size and smallest for Small. For \texttt{Material}, the mean outcome is largest for Material 1 and smallest for Material 3.
+	\end{explanationbox}
+\end{enumerate}
+
+\chapter{Week 11}
+\section{Tutorial Problems}
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 1}}}
+
+The surface finish of metal parts made on four machines is being studied. An experiment is conducted in which each machine is run by three different operators and two specimens from each operator are collected and tested. Because of the location of the machines, different operators are used on each machine. The data are recorded in the \texttt{dat}, whose the first six rows and summary statistics are given below and the outcome variable is stored in the \texttt{Finish} column.
+\begin{enumerate}[(a)]
+	\item Is this a block, factorial or a nested design?
+	\begin{explanationbox}
+		This is a nested design, since each operator used for each machine is different. In other words, the factor \texttt{Operator} is nested inside the factor \texttt{Machine}
+	\end{explanationbox}
+	\item Construct an appropriate ANOVA table for the given data.
+	\begin{explanationbox}
+		To construct the ANOVA table, we need to compute the sum of squares (SS) for Machine and the  SS for Operator nested inside the machine. The computation is done below.
+
+	\end{explanationbox}
+	\item Let \( \alpha_i \) be the main effect of the \( i \)th machine, and \( \beta_{j(i)} \) be the effect of the \( j \)th operator for the \( i \)th machine. Which of the following linear combination is estimable? If it is estimable, construct a 95\% confidence interval for it.
+	\begin{enumerate}[(i)]
+		\item \( \alpha_1 - \alpha_2 \)
+		\begin{explanationbox}
+			\( \alpha_1 - \alpha_2 \) is not estimable since we have \( c_1 = 1 \neq \sum_{j=1}^{3} w_{1j} \) 
+		\end{explanationbox}
+		\item \( \beta_{1(2)} - \beta_{2(1)} \)
+		\begin{explanationbox}
+			\( \beta_{1(2)} - \beta_{2(1)} \) is not estimable because we have \( \sum_{j=1}^{3} w_{2j} = w_{21} = 1 \) but \( c_1 = 0 \)
+		\end{explanationbox}
+		\item \( \beta_{1(2)} - \beta_{2(2)} \)
+		\begin{explanationbox}
+			\( \beta_{1(2)} - \beta_{2(2)} \) is estimable; all the conditions are satisfied. This is actually just the effect Operator within the same Machine 2, so its unbiased estimator is
+			\[
+				\widehat{\beta_{1(2)}} - \widehat{\beta_{2(2)}} = \wideoverbar{y}_{21\bullet} - \wideoverbar{y}_{22\bullet} = 95.5 - 82.0 = 13.5
+			\]
+			and the standard error is
+			\[
+				\se\mleft( \widehat{\beta_{1(2)}} - \widehat{\beta_{2(2)}} \mright) = \sqrt{\frac{\widehat{\sigma}^{2}}{2} + \frac{\widehat{\sigma}^{2}}{2}} = \widehat{\sigma} = \sqrt{\MSE} = 9.18
+			\]
+			Hence, a 95\% confidence interval for it is
+			\[
+				13.5 \pm t_{0.025,12} \times 9.18 = (-6.50,33.5)
+			\]
+		\end{explanationbox}
+		\item \( \mu + \alpha_1 + (1/2)\beta_{1(1)} + (1/2)\beta_{2(1)} \)
+		\begin{explanationbox}
+			This linear combination is also estimable; all the conditions are satisfied. Note that this linear combination can be also written as
+			\[
+				\mu + \alpha_1 + (1/2)\beta_{1(1)} + (1/2)\beta_{2(1)} = \frac{1}{2}(\mu + \alpha_1 + \beta_{1(1)}) + \frac{1}{2}(\mu + \alpha_1 + \beta_{2(1)}) = \frac{1}{2}(\mu_{1(1)} + \mu_{2(1)})
+			\]
+			where \( \mu_{i(j)} = \mu + \alpha_i + \beta_{j(i)} \) is the population mean for the operator \( j \) inside the \( i \)th machine. Hence, an unbiased estimator for it is
+		\end{explanationbox}
+	\end{enumerate}
+\end{enumerate}
+
+{\addfontfeatures{Style=Swash}\blue{\textbf{Question 2}}} (Maximum likelihood estimation for linear model)
+
+Recall a random variable \( X \) follows a normal distribution with mean \( \mu \) and variance \( \sigma^{2} \) if its density is
+\[
+	f(x) = \frac{1}{\sqrt{2\pi\sigma^{2}}} \exp\mleft( -\frac{(x-\mu)^{2}}{2\sigma^{2}} \mright)
+\]
+Now, consider the linear model \( \symbf{y} = \symbf{X}\symbf{\beta} + \symbf{\epsilon} \) where \( \symbf{\epsilon} = (\epsilon_1,\dotsc,\epsilon_n)^{\top} \sim \gaussian{\textbf{0}}{\sigma^{2} \symbf{I}_n} \) . In other words \( \epsilon_1,\dotsc,\epsilon_n \) is an iid sample from \( \gaussian{0}{\sigma^{2}} \).
+\begin{enumerate}[(a)]
+	\item What is a joint probability density function of \( (\epsilon_1,\dotsc,\epsilon_n)^{\top} \) Write that probability density function in the whole vector \( \symbf{\epsilon} \)
+	\item Use the definition that \( \symbf{\epsilon} = \symbf{y} - \symbf{X \beta} \) , find the likelihood function and log-likelihood of \( (\symbf{\beta},\symbf{\sigma}^{2}) \) for the linear model.
+	\item Taking derivative of the log-likelihood function with respect to \( \symbf{\beta} \) and \( \sigma^{2} \) and obtain that the maximum likelihood estimates (MLE) \( \widehat{\symbf{\beta}} \) and \( \symbf{\sigma}^{2} \) satisfying
+	\[
+		\symbf{X}^{\top}\symbf{X}\widehat{\symbf{\beta}} = \symbf{X}^{\top} \symbf{y}, \quad \sigma^{2} = \frac{1}{n} \mleft( (\symbf{y}-\symbf{X}\widehat{\symbf{\beta}})^{\top} (\symbf{y}-\symbf{X}\widehat{\symbf{\beta}}) \mright)
+	\]
+	\item Comparing the MLE estimates versus the ordinary least square estimates developed in 
+\end{enumerate}
+
+\chapter{Week 12}
+\section{Tutorial Problems}
+An experiment was performed to investigate the capability of a measurement system. Ten parts were selected, and two operators were selected to measure each part three times. The data are recorded in a \texttt{dat} data frame, with three columns included \texttt{y}, \texttt{part} and \texttt{operator}.
+
+The purpose of this problem is to identify different formulation of linear mixed effect models corresponding to different assumptions about the data collection process.
+
+For each of the following model fit in R syntax,
+\begin{enumerate}[(1)]
+	\item identify appropriate designs: which factor(s) is/are treated to have fixed effect, which factor is treated to have random effect, whether the factors are crossed or nested.
+	\item write out the statistical model in mathematical notations
+	\item convert it into the matrix form of a linear mixed model \( \symbf{y} = \symbf{X}\symbf{\beta} + \symbf{Z}\symbf{u} + \symbf{\epsilon} \)
+	\item count how many parameters are included,
+	\item write out the covariance matrix for the random effects with the explicit dimensions.
+\end{enumerate}
+
+Model 1
+<<T12.m1, output = FALSE, warning = FALSE>>=
+m1 <- lmer(y ~ 1 + (1|part) + (1|operator), data = gagerr)
+@
+Model 2
+<<T12.m2, output = FALSE, warning = FALSE>>=
+m2 <- lmer(y ~ 1 + (1|part) + (1|operator) + (1|part:operator), data = gagerr)
+@
+
+\chapter{Week 13}
+\section{Tutorial Problems}
+An experiment was conducted to determine whether either firing temperature or furnace position affects the baked density of a carbon anode (outcome). In the experiment, the outcome is measured at two randomly selected positions (1, 2) and three pre-specified temperatures (800, 825, 850 degree). The positions are the same across all temperatures. For each combination of position and temperature, three measurements were made.
+Some summary statsitics are given below.
+\end{document}

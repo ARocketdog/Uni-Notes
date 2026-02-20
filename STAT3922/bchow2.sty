@@ -1,4 +1,4 @@
-%% bchow.sty
+%% bchow2.sty
 %% A package modified from NotesTeXV3.sty from 
 %%        https://jhep.sissa.it/jhep/help/JHEP_TeXclass.jsp 
 %% by Brendan Chow. 
@@ -94,6 +94,7 @@
 \definecolor{mygold}{HTML}{997b22}
 \definecolor{myred}{HTML}{992240}
 \definecolor{mypurple}{HTML}{7b2299}
+\definecolor{mycyan}{HTML}{22997b}
 \definecolor{myblack}{HTML}{000000}
 
 % ----------------------------------------------------------------------
@@ -102,13 +103,11 @@
 \DeclareGraphicsExtensions{.pdf,.png,.jpg}
 
 \geometry{
-paperwidth=8.5in,
-paperheight=11in,
 inner=.06\paperheight,
 voffset=-70pt,
 headheight=.02\paperheight,
-textwidth=.85\paperwidth,
-textheight=.78\paperheight,
+textwidth=.83\paperwidth,
+textheight=.8\paperheight,
 headsep=.02\paperheight,
 footskip=30pt
 }
@@ -124,7 +123,7 @@ footskip=30pt
 \fancypagestyle{fancynotes}{%
     \fancyhf{}%
     \fancyhead[L]{{\textsc\leftmark}}%
-    \fancyhead[R]{\footnotesize \textit{\rightmark}~~~~ {\addfontfeatures{Numbers=Lowercase}\thepage}}%
+    \fancyhead[R]{\textsc{\rightmark}~~~~ {\addfontfeatures{Numbers=Lowercase}\thepage}}%
 }%
 
 % ----------------------------------------------------------------------
@@ -209,9 +208,12 @@ footskip=30pt
 \newcommand{\en}[1]{\marginnote{\footnotesize{#1}}}
 \newcommand{\sn}[1]{\sidenote{\itshape\footnotesize #1}}
 
-% Boxes
-\newtcolorbox{questionbox}[1]{enhanced, breakable, colback=white, colbacktitle=myblue, colframe=myblue, title=#1,sharpish corners, fonttitle=\bfseries, boxrule=0pt, attach boxed title to top left={yshift=-2mm}}
-\newtcolorbox{explanationbox}{enhanced, breakable, borderline west={2pt}{0pt}{myblue}, colback=myblue!5, boxrule=0pt,frame hidden}
+% Question and boxes
+\newlist{question}{enumerate}{3}
+\setlist[question,1]{label=\textbf{\arabic*.},leftmargin=*,ref=\arabic*}
+\setlist[question,2,3]{label=(\alph*),labelindent=\parindent}
+\setlist[question,3]{label=(\roman*)}
+\newtcolorbox{explanationbox}{enhanced, breakable, borderline west={2pt}{0pt}{myblue}, colback=myblue!15, boxrule=0pt,frame hidden}
 \newtcolorbox{mybox}[1]{colback=white, colframe=mygold, notitle, sharp corners, halign=flush center,fontupper=\sffamily}
 \tcbset{highlight math style={enhanced, colframe=mygold, boxsep=0pt}}
 
@@ -237,6 +239,7 @@ footskip=30pt
 \newcommand{\gold}[1]{\textcolor{mygold}{#1}}
 \newcommand{\green}[1]{\textcolor{mygreen}{#1}}
 \newcommand{\purple}[1]{\textcolor{mypurple}{#1}}
+\newcommand{\cyan}[1]{\textcolor{mycyan}{#1}}
 
 % Shortcuts
 \newcommand{\eps}{\ensuremath{\varepsilon}\xspace}
@@ -284,8 +287,8 @@ footskip=30pt
 
 % Sets and indicators
 \newcommand{\setOfSuchThat}[2]{ \left\{\; #1 \;\colon\; #2\; \right\} } 			% sets such as "{ elems | condition }"
-\newcommand{\indicSet}[1]{\mathds{1}_{#1}}                                              % indicator function
-\newcommand{\indic}[1]{\indicSet{\left\{#1\right\}}}                                             % indicator function
+\newcommand{\indicSet}[1]{1{#1}}                                              % indicator function
+\newcommand{\indic}[1]{\indicSet{\mleft\{#1\mright\}}}                                             % indicator function
 \newcommand{\disjunion}{\amalg}%\coprod, \dotcup...
 
 % Distance
@@ -313,7 +316,7 @@ footskip=30pt
 \newcommand{\proba}{\operatorname{P}}
 \newcommand{\probaOf}[1]{\proba\mleft( #1 \mright)}
 \newcommand{\probaCond}[2]{\proba\mleft(#1 \mid #2\, \mright)}
-\newcommand{\probaDistrOf}[2]{\proba_{#1}\mleft( #2 \mright)}
+\newcommand{\probaDistrOf}[2]{\proba_{#1}\mleft\{ #2 \mright\}}
 \newcommand{\probaDistrOfCond}[3]{\proba_{#1}\mleft( #2 \mid #3 \mright)}
 
 % Support of a distribution/function
@@ -322,24 +325,26 @@ footskip=30pt
 % Expectation & variance
 \newcommand{\expect}[1]{\mathbb{E}\mleft(#1\mright)}
 \newcommand{\expectCond}[2]{\mathbb{E}\mleft(#1 \mid #2\mright)}
+\newcommand{\expectDistrOf}[2]{\mathbb{E}_{#1}\mleft\{ #2 \mright\}}
 \newcommand{\shortexpect}{\mathbb{E}}
 \newcommand{\var}{\operatorname{Var}}
 \newcommand{\cov}{\operatorname{Cov}}
 
 % Distributions
-\newcommand{\uniform}{\ensuremath{\mathbf{u}}}
+\newcommand{\uniform}{\ensuremath{U}}
 \newcommand{\uniformOn}[1]{\ensuremath{\uniform_{ #1 } }}
 \newcommand{\geom}[1]{\ensuremath{\operatorname{Geom}\mleft( #1 \mright)}}
-\newcommand{\bernoulli}[1]{\ensuremath{\operatorname{Bern}( #1 ) }}
-\newcommand{\binomial}[2]{\ensuremath{\operatorname{Bin}\mleft( #1, #2 \mright)}}
+\newcommand{\bernoulli}[1]{\ensuremath{\operatorname{Bernoulli}( #1 ) }}
+\newcommand{\binomial}[2]{\ensuremath{\operatorname{B}\mleft( #1, #2 \mright)}}
 \newcommand{\poisson}[1]{\ensuremath{\operatorname{Poisson}\mleft( #1 \mright) }}
-\newcommand{\gaussian}[2]{\ensuremath{ \mathcal{N}\mleft(#1,#2\mright) }}
+\newcommand{\gaussian}[2]{\ensuremath{N\mleft(#1,#2\mright) }}
 \newcommand{\gaussianpdf}[2]{\ensuremath{ g_{#1,#2}}}
 \newcommand{\betadistr}[2]{\ensuremath{ \operatorname{Beta}\mleft( #1, #2 \mright) }}
-\newcommand{\normal}[2]{\ensuremath{\operatorname{N}\mleft( #1, #2 \mright)}}
+\newcommand{\gammadistr}[2]{\ensuremath{ \operatorname{Gamma}\mleft( #1, #2 \mright) }}
+\newcommand{\multinormal}[3]{\ensuremath{\operatorname{\mathcal{N}}_{#1}\mleft( #2, #3 \mright)}}
 
 % Norms
-\newcommand{\norm}[1]{\lVert#1{\rVert}}
+\newcommand{\norm}[1]{\lVert{#1}\rVert}
 \newcommand{\normone}[1]{{\norm{#1}}_1}
 \newcommand{\normtwo}[1]{{\norm{#1}}_2}
 \newcommand{\norminf}[1]{{\norm{#1}}_\infty}
@@ -599,7 +604,7 @@ footskip=30pt
 % Page layout
 \renewcommand{\baselinestretch}{1.0}\normalsize
 \setlength\lineskip{1\p@}
-\setlength\parindent{1.2\parindent}
+\setlength\parindent{1pc}
 \setlength\normallineskip{1\p@}
 \setlength\parskip{0\p@ \@plus \p@}
 \@lowpenalty   51
@@ -633,7 +638,7 @@ footskip=30pt
 \renewcommand{\@dotsep}{10000}
 
 % Set table of contents depth
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{1}
 
 % section numbering
 \setcounter{secnumdepth}{0}
@@ -653,8 +658,8 @@ footskip=30pt
 \newcommand\ps@titlepage{\renewcommand\@oddfoot{}\renewcommand\@oddhead{}}
 
 %number equations after the sections
-\renewcommand{\theequation}{\thesection.\arabic{equation}}
-\numberwithin{equation}{section}
+%\renewcommand{\theequation}{\thesection.\arabic{equation}}
+%\numberwithin{equation}{section}
 
 %number figure after the sections
 \numberwithin{figure}{section}
@@ -682,35 +687,50 @@ footskip=30pt
                                    {1em}%
                                    {\normalfont\normalsize\bfseries}}
 
-\RequirePackage{titlesec}
+\RequirePackage{titlesec,titletoc}
 
 \titleformat{name=\section}
-[display]
-{\huge}
-{\thesection}
-{0pt}
-{\itshape}
-[]
-
+    [display]
+    {\huge}
+    {\thesection}
+    {0pt}
+    {\itshape}
+    []
+\titlecontents{section}%
+   [0em] % distance from left margin
+   {\vspace{1.5\baselineskip}\LARGE\rmfamily\itshape} % above (global formatting of entry)
+   {\hspace*{0em}\contentslabel{2em}} % before w/label (label = ``2'')
+   {\hspace*{0em}} % before w/o label
+   {\rmfamily\upshape\qquad\thecontentspage} % filler + page (leaders and page num)
+   [] % after
+\titlespacing*{\section}
+    {0pt}
+    {30pt}
+    {10pt}
+  
 \titleformat{name=\subsection}
-[hang]
-{\Large}
-{\thesubsection}
-{1em}
-{\itshape}
-[]
+    [hang]
+    {\Large}
+    {\thesubsection}
+    {1em}
+    {\itshape}
+    []
+\titlespacing*{\subsection}
+    {0pt}
+    {3.5ex plus 1ex minus .2ex}
+    {2.3ex plus .2ex}
 
 \titleformat{name=\subsubsection}
-[hang]
-{\large\itshape}
-{\thesubsubsection}
-{1em}
-{}
-[]
-
-\titlespacing*{\section}{0pt}{50pt}{20pt}
-\titlespacing*{\subsection}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
-\titlespacing*{\subsubsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus.2ex}
+    [hang]
+    {\large\itshape}
+    {\thesubsubsection}
+    {1em}
+    {}
+    []
+\titlespacing*{\subsubsection}
+    {0pt}
+    {3.25ex plus 1ex minus .2ex}
+    {1.5ex plus.2ex}
 
 %Caption of figure and table
 \def\fnum@figure{\textbf{\figurename\nobreakspace\thefigure}}
