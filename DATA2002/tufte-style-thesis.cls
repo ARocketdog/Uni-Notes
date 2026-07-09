@@ -47,11 +47,13 @@
 \if@justified
     \AtBeginDocument{
         \justifying
+		\raggedbottom
     }
 \else
     \AtBeginDocument{
         \setlength{\RaggedRightParindent}{1em}
         \RaggedRight
+		\raggedbottom
     }
 \fi
 
@@ -68,7 +70,7 @@
 \RequirePackage{gillius}		% sans font
 \RequirePackage[
 	defaultmono,
-	scale=.82
+	scale=.80
 ]{droidsansmono}				% mono font
 \RequirePackage{ragged2e}		% for better raggedright
 \RequirePackage{titlesec}		% header customization
@@ -76,6 +78,7 @@
 \RequirePackage[titles]{tocloft}% lof lot lol customizatios
 \RequirePackage{fancyhdr}		% page header customization
 \RequirePackage{graphicx}		% for images
+\RequirePackage{chngcntr}		% for resetting counters per chapter
 \RequirePackage[%				% listings
 	% numberbychapter=true,
 ]{listings}
@@ -109,8 +112,8 @@
 \RequirePackage{xparse}
 \RequirePackage{xpatch}
 \RequirePackage[
-	% doi=false,
-	% isbn=false,
+	doi=false,
+	isbn=false,
 	% url=false,
 	autocite 	= superscript,
 	backend 	= biber,
@@ -146,13 +149,14 @@
 \RequirePackage[
 	a4paper,
 	includeall,
-	inner=.05\paperwidth,
-	outer=.05\paperwidth,
+	inner=.1\paperwidth,
+	outer=.07\paperwidth,
 	textwidth=.635\paperwidth,
 	marginparsep=.015\paperwidth,
 	marginparwidth=.25\paperwidth,
-	textheight=.85\paperheight,
+	textheight=.87\paperheight,
 	headsep=.03\paperheight,
+	footskip=.03\paperheight,
 	nofoot,
 	voffset=20pt
 ]{geometry}
@@ -283,6 +287,11 @@
 	{\itshape\thesubsubsection}
 	{1ex}
 	{\itshape}[~~$\cdot$]
+\titleformat{\paragraph}[runin]
+	{}
+	{}
+	{0em}
+	{\itshape}
 
 
 %	M A K E T I T L E
@@ -402,23 +411,23 @@
 		}
 	\fi
 
-	% copyright
+	% COLOPHON
 	\thispagestyle{empty}
 	\hfill
 	\vfill
-	\makeatletter
-	\noindent\begin{flushleft}\@author,\quad \textit{\@title,} \@subtitle, \@date.
-    \end{flushleft}
-	\makeatother
+	\noindent \textsc{colophon}\\[1em]
+	\noindent This document was typeset using \LaTeX{} and the \texttt{tufte-style-thesis}\sidenote{https://github.com/sylvain-kern/tufte-style-thesis} class. The style is heavily inspired by the works of Edward R. Tufte and Robert Bringhurst. 
+	
+	The main text font is KpFonts, derived from URW Palladio. The sans serif font for chapter titles, section titles, and page numbers is Gillius ADF. The monospace font for source code and code listings is Droid Sans Mono.
 
 
 	% dedication
-	\cleardoublepage
-	\thispagestyle{empty}
-	~\vskip .3\textheight
-	\begin{flushright}
-	\large\itshape\@shoutouts
-	\end{flushright}
+	%\cleardoublepage
+	%\thispagestyle{empty}
+	%~\vskip .3\textheight
+	%\begin{flushright}
+	%\large\itshape\@shoutouts
+	%\end{flushright}
 
 	\setstretch{1.12}
 	\makeatother
@@ -428,23 +437,6 @@
 	\thispagestyle{empty}
 }
 \makeatother
-
-%	COLOPHON
-\AtEndDocument{
-	\cleardoublepage
-	\pagestyle{empty}
-	\footnotesize\raggedleft
-	\hfill
-	\vfill
-	\noindent This document was typeset using \LaTeX{} and the \texttt{tufte-style-thesis} class.
-
-	The main text font is KpFonts, derived from URW Palladio.
-
-	The sans serif font for chapter titles, section titles, and page numbers is Gillius ADF, created by Hirwen Harendal.
-
-	The monospace font for source code and code listings is Droid Sans Mono, created by Steve Matteson.
-
-}
 
 %	F I G U R E S  A N D  S T U F F
 %
@@ -537,6 +529,41 @@
 		\caption{#3\label{#4}}%
 	\end{figure*}%
 }
+\newcommand{\algsidecaption}[1]{%
+	\refstepcounter{algorithm}%
+	% Reset the marginnote vertical adjust: the tcolorbox begin-hook sets it to
+	% -1.4\vscale (\vscale is undefined), which breaks \marginnote when an
+	% algorithm sits inside a proof/tcolorbox environment.
+	\renewcommand{\marginnotevadjust}{0pt}%
+	\marginnote{%
+		\setstretch{1.0}\RaggedRight\footnotesize\noindent
+		{\bfseries \algorithmname\ \thealgorithm.}\ %
+		#1%
+	}%
+}
+\providecommand{\algorithmname}{Algorithm}
+\makeatletter
+\AtBeginDocument{%
+  \@ifpackageloaded{float}{%
+    \newcommand\fs@algmargin{%
+      \def\@fs@cfont{\bfseries}%
+      \let\@fs@capt\@gobbletwo% caption lives in the margin, not the body
+      \def\@fs@pre{\hrule height.8pt depth0pt \kern4pt}%
+      \def\@fs@mid{}%
+      \def\@fs@post{\kern4pt\hrule\relax}%
+      \let\@fs@iftopcapt\iftrue%
+    }%
+  }{}%
+}
+\AtBeginDocument{%
+  \@ifpackageloaded{algorithm}{%
+    \floatstyle{algmargin}%
+    \restylefloat{algorithm}%
+    \counterwithin{algorithm}{chapter}%
+  }{}%
+}
+\makeatother
+
 %	table macros
 \newcolumntype{Y}{>{\centering\arraybackslash}X} % tabularx column type
 \newenvironment{texttable}[2]{%
@@ -640,7 +667,7 @@
 	\end{quote}
 }
 %	toc depth
-\AtBeginDocument{\setcounter{tocdepth}{1}}
+\AtBeginDocument{\setcounter{tocdepth}{0}}
 
 %	B I B L I O G R A P H I C
 %	      R E F E R E N C E S  %this is black magic to me but it seems 2b working
@@ -669,6 +696,7 @@
 %
 \AtBeginDocument{
 	\setlist{topsep=0pt, itemsep=0pt, noitemsep}
+	\setlist[description]{font=\normalfont\itshape}
 }
 % 	diamond bullets
 \renewcommand{\labelitemi}{$\vcenter{\hbox{\small$\diamond$}}$}
@@ -682,11 +710,13 @@
 \definecolor{codegray}{rgb}{0.4,0.4,0.4}
 \definecolor{string}{HTML}{2b4f2b}
 %   boxes
+% Match the `mybox' tcolorbox look: white fill, black frame, gently rounded
+% corners (tcolorbox default arc is ~1mm), thin rule.
 \mdfdefinestyle{code_box}{%
-    roundcorner= 2pt,
+    roundcorner= 1mm,
 	backgroundcolor=white,
-    linecolor = lightgray,
-    linewidth = .5pt,
+    linecolor = black,
+    linewidth = 1pt,
     topline = true,
     bottomline = true,
     leftline = true,

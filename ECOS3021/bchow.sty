@@ -1,49 +1,64 @@
 \usepackage[many]{tcolorbox}
 \usepackage{subfiles}
 \usepackage[symbols]{kpfonts-otf}                      % Font
+\usepackage{fontawesome5}
 \usepackage{cmbright}
 \usepackage{zref, zref-clever}
-\usepackage{amsmath,amsthm,amsfonts}         % Math Presets
+\usepackage{amsmath,amsthm,amsfonts}                   % Math Presets
 \usepackage{nicematrix}
 \NiceMatrixOptions{renew-matrix,renew-dots}
-\usepackage{array,tabularray}                 % Table Presets
+\usepackage{array,tabularray}                          % Table Presets
 \UseTblrLibrary{amsmath, booktabs, siunitx}
-\usepackage{wrapfig,float,caption,subcaption} % Figure Presets
+\usepackage{wrapfig,float,caption,subcaption}          % Figure Presets
 \usepackage{setspace,xspace,multicol,parskip}          % Text Presets
 \usepackage{tikz}                                      % Tikz Presets
-\usetikzlibrary{arrows.meta, angles, bending, positioning}
+\usetikzlibrary{automata, bending, positioning, arrows.meta, calc, graphs, fit, backgrounds, shapes.geometric}
 \tikzset{>=stealth}
 \usepackage{pgfplots}                                  % Plotting Presets
 \pgfplotsset{compat=1.18}
 \usepgfplotslibrary{dateplot}
 
 \usepackage{mleftright}                                % Parentheses
-\usepackage{forest}                          % Code
+\usepackage{minted, listings, forest}                  % Code
+
 
 % ----------------------------------------------------------------------
 %           User Created Environments 
 % ----------------------------------------------------------------------
 
 \tcbset{
-	  bluestylecolor/.style={enhanced, breakable, colback=myblue!15, coltitle=myblue, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1pt}{0pt}{myblue}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners,
-	  bluestyleline/.style={enhanced, breakable, colback=white, coltitle=myblue, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip,  fonttitle=\bfseries, borderline west={1pt}{0pt}{myblue}},
-	  redstylecolor/.style={enhanced, breakable, colback=myred!15, coltitle=myred, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1pt}{0pt}{myred}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners,
-	  redstyleline/.style={enhanced, breakable, colback=white, coltitle=myred, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1pt}{0pt}{myred}},
-	  greenstylecolor/.style={enhanced, breakable, colback=mygreen!15, coltitle=mygreen, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1pt}{0pt}{mygreen}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners,
-	  greenstyleline/.style={enhanced, breakable, colback=white, coltitle=mygreen, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1pt}{0pt}{mygreen}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners,
-	  goldstylecolor/.style={enhanced, breakable, colback=mygold!15, coltitle=mygold, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1pt}{0pt}{mygold}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners,
-	  goldstyleline/.style={enhanced, breakable, colback=white, coltitle=mygold, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1pt}{0pt}{mygold}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners,
+	  bluestylecolor/.style={enhanced, breakable, colback=myblue!15, coltitle=myblue, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1.6pt}{0pt}{myblue}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners, halign=left,
+	  bluestyleline/.style={enhanced, breakable, colback=white, coltitle=myblue, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip,  fonttitle=\bfseries, borderline west={1.6pt}{0pt}{myblue}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners, halign=left,
+	  redstylecolor/.style={enhanced, breakable, colback=myred!15, coltitle=myred, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1.6pt}{0pt}{myred}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners, halign=left,
+	  redstyleline/.style={enhanced, breakable, colback=white, coltitle=myred, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1.6pt}{0pt}{myred}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners, halign=left,
+	  greenstylecolor/.style={enhanced, breakable, colback=mygreen!15, coltitle=mygreen, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1.6pt}{0pt}{mygreen}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners, halign=left,
+	  greenstyleline/.style={enhanced, breakable, colback=white, coltitle=mygreen, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1.6pt}{0pt}{mygreen}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners, halign=left,
+	  goldstylecolor/.style={enhanced, breakable, colback=mygold!15, coltitle=mygold, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1.6pt}{0pt}{mygold}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners, halign=left,
+	  goldstyleline/.style={enhanced, breakable, colback=white, coltitle=mygold, frame hidden, boxrule=0pt, boxsep=0pt, detach title, before upper=\tcbtitle\par\smallskip, fonttitle=\bfseries, borderline west={1.6pt}{0pt}{mygold}}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners, halign=left,
 }
 
-\newtcbtheorem[number within=chapter]{definition}{Definition}{greenstylecolor,label type=definition}{def}
-\newtcbtheorem[use counter from=definition]{theorem}{Theorem}{goldstyleline,label type=theorem}{tho}
-\newtcbtheorem[use counter from=definition]{lemma}{Lemma}{redstyleline,label type=lemma}{lem}
-\newtcbtheorem[use counter from=definition]{remark}{Remark}{bluestyleline,label type=remark}{rem}
-\newtcbtheorem[use counter from=definition]{corollary}{Corollary}{greenstyleline,label type=corollary}{col}
-\newtcbtheorem[use counter from=definition]{example}{Example}{bluestylecolor,label type=example}{exa}
-\newtcbtheorem[use counter from=definition]{proposition}{Proposition}{redstylecolor,label type=proposition}{pro}
-\newtcbtheorem[use counter from=definition]{axiom}{Axiom}{goldstylecolor,label type=axiom}{axm}
+\newtcbtheorem[number within=chapter]{theorem}{Theorem}{goldstyleline,label type=theorem}{tho}
+\newtcbtheorem[number within=tcb@cnt@theorem]{remark}{Remark}{redstyleline,label type=remark}{rem}
+\newtcbtheorem[number within=tcb@cnt@theorem]{definition}{Definition}{greenstyleline,label type=definition}{def}
+\newtcbtheorem[number within=tcb@cnt@theorem]{lemma}{Lemma}{redstyleline,label type=lemma}{lem}
+\newtcbtheorem[number within=tcb@cnt@theorem]{fact}{Fact}{bluestyleline,label type=fact}{fact}
+\newtcbtheorem[number within=tcb@cnt@theorem]{corollary}{Corollary}{greenstyleline,label type=corollary}{col}
+\newtcbtheorem[number within=tcb@cnt@theorem]{claim}{Claim}{bluestyleline,label type=claim}{clm}
+\newtcbtheorem[number within=tcb@cnt@theorem]{proposition}{Proposition}{redstyleline,label type=proposition}{pro}
+\newtcbtheorem[number within=tcb@cnt@theorem]{axiom}{Axiom}{goldstyleline,label type=axiom}{axm}
 
+\zcRefTypeSetup{fact}{
+    Name-sg = Fact,
+	name-sg = fact,
+    Name-pl = Facts, 
+	name-pl = facts,
+}
+\zcRefTypeSetup{claim}{
+    Name-sg = Claim,
+	name-sg = claim,
+    Name-pl = Claims, 
+	name-pl = claims,
+}
 
 \AddToHook{env/definition/after}{\colorlet{myblack}{mygreen}}
 \AddToHook{env/theorem/after}{\colorlet{myblack}{mygold}}
@@ -51,31 +66,35 @@
 \AddToHook{env/corollary/after}{\colorlet{myblack}{mygreen}}
 \AddToHook{env/proposition/after}{\colorlet{myblack}{myred}}
 
-\tcolorboxenvironment{proof}{
-    enhanced, breakable, colback=white, frame hidden, boxrule=0pt, borderline west={1pt}{0pt}{myblack}, before skip=10pt, after skip=10pt, left=10pt, right=10pt, sharp corners
-}
-
-% Boxes
-\newtcolorbox{questionbox}[1]{enhanced, breakable, colback=white, colbacktitle=myblue, colframe=myblue, title=#1,sharpish corners, fonttitle=\bfseries, boxrule=0pt, attach boxed title to top left={yshift=-2mm}}
+% Question and boxes
+\setlist[enumerate,1]{label=\addfontfeatures{Numbers=Lowercase}\arabic*.,ref=\arabic*}
+\newlist{question}{enumerate}{3}
+\setlist[question,1]{label=\textbf{\blue{\addfontfeatures{Numbers=Lowercase}Problem \arabic*.}},leftmargin=*,ref=\arabic*,wide,style=nextline}
+\setlist[question,2]{label=\addfontfeatures{Numbers=Lowercase}\arabic*.}
+\setlist[question,3]{label=(\alph*)}
 \newtcolorbox{explanationbox}{enhanced, breakable, borderline west={2pt}{0pt}{myblue}, colback=myblue!5, boxrule=0pt,frame hidden}
-\newtcolorbox{mybox}{colback=white, colframe=mygold, sharp corners, halign=flush center,fontupper=\sffamily}
-\tcbset{highlight math style={enhanced, colframe=mygold, colback=white, boxsep=0pt}}
+\newtcolorbox{mybox}{colback=white, colframe=black, rounded corners, boxrule=1pt}
+\tcbset{highlight math style={enhanced, colframe=black, colback=white, rounded corners, boxrule=1pt, boxsep=0pt}}
 
 % Algorithm environment
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
 \renewcommand{\algorithmicrequire}{\textbf{Input:}}
 \renewcommand{\algorithmicensure}{\textbf{Output:}}
-\algblockdefx[DEF]{Def}{EndDef}[2]{\textbf{def} #1(#2)}{\vspace{-\baselineskip}}
+
+\makeatletter
+\AddToHook{env/algorithmic/begin}{\def\@currentcounter{ALG@line}}
+\makeatother
+\zcsetup{countertype = {ALG@line = line}}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
 
 % ----------------------------------------------------------------------
 %           User Macros: Add Below 
 % ----------------------------------------------------------------------
-
-%\newcommand{\ball}[1][red]{\text{\textcolor{#1}{\footnotesize\faBaseballBall}}\xspace}
-%\newcommand{\balla}[1][red]{\text{\textcolor{#1}{\footnotesize\faBaseballBall}}\xspace}
-%\newcommand{\ballb}[1][blue]{\text{\textcolor{#1}{\footnotesize\faBasketballBall}}\xspace}
-%\newcommand{\bin}[1][brown]{\text{\textcolor{#1}{\faBoxOpen}}}
 
 % Color
 \newcommand{\red}[1]{\textcolor{myred}{#1}}
@@ -87,7 +106,7 @@
 
 % Shortcuts
 \newcommand{\eps}{\ensuremath{\varepsilon}\xspace}
-\newcommand{\Algo}{\ensuremath{\textcolor{orange!90!black}{A}}\xspace} % Algorithm A
+\newcommand{\Algo}{\ensuremath{\textcolor{mygold}{A}}\xspace} % Algorithm A
 \newcommand{\Tester}{\ensuremath{\mathcal{T}}\xspace} % Testing algorithm T
 \newcommand{\Learner}{\ensuremath{\mathcal{L}}\xspace} % Learning algorithm L
 \newcommand{\property}{\ensuremath{\mathcal{P}}\xspace} % Property P
@@ -125,14 +144,14 @@
 \providecommand{\poly}{\operatorname*{poly}}
 
 % Influence
-\newcommand{\totinf}[1][f]{{\mathbf{Inf}[#1]}}
-\newcommand{\infl}[2][f]{{\mathbf{Inf}_{#1}(#2)}}
-\newcommand{\infldeg}[3][f]{{\mathbf{Inf}_{#1}^{#2}(#3)}}
+\newcommand{\totinf}[1][f]{{\symbf{Inf}[#1]}}
+\newcommand{\infl}[2][f]{{\symbf{Inf}_{#1}(#2)}}
+\newcommand{\infldeg}[3][f]{{\symbf{Inf}_{#1}^{#2}(#3)}}
 
 % Sets and indicators
 \newcommand{\setOfSuchThat}[2]{ \left\{\; #1 \;\colon\; #2\; \right\} } 			% sets such as "{ elems | condition }"
-\newcommand{\indicSet}[1]{\mathbf{1}{#1}}                                              % indicator function
-\newcommand{\indic}[1]{\indicSet{\mleft\{#1\mright\}}}                                             % indicator function
+\newcommand{\indicSet}[1]{\symbf{1}_{#1}}                                              % indicator function
+\newcommand{\indic}[1]{\indicSet{\mleft\{#1\mright\}}}                                 % indicator function
 \newcommand{\disjunion}{\amalg}%\coprod, \dotcup...
 
 % Distance
@@ -157,18 +176,18 @@
   }}
 
 % Probability
-\newcommand{\proba}{\operatorname{P}}
-\newcommand{\probaOf}[1]{\proba\mleft( #1 \mright)}
-\newcommand{\probaCond}[2]{\proba\mleft(#1 \mid #2\, \mright)}
-\newcommand{\probaDistrOf}[2]{\proba_{#1}\mleft\{ #2 \mright\}}
-\newcommand{\probaDistrOfCond}[3]{\proba_{#1}\mleft( #2 \mid #3 \mright)}
+\newcommand{\proba}{\mathbb{P}}
+\newcommand{\probaOf}[1]{\proba\mleft[ #1 \mright]}
+\newcommand{\probaCond}[2]{\proba\mleft[#1 \mid #2\, \mright]}
+\newcommand{\probaDistrOf}[2]{\proba_{#1}\mleft[ #2 \mright]}
+\newcommand{\probaDistrOfCond}[3]{\proba_{#1}\mleft[ #2 \mid #3 \mright]}
 
 % Support of a distribution/function
 \newcommand{\supp}[1]{\operatorname{supp}\mleft(#1\mright)}
 
 % Expectation & variance
-\newcommand{\expect}[1]{\mathbb{E}\mleft(#1\mright)}
-\newcommand{\expectCond}[2]{\mathbb{E}\mleft(#1 \mid #2\mright)}
+\newcommand{\expect}[1]{\mathbb{E}\mleft[#1\mright]}
+\newcommand{\expectCond}[2]{\mathbb{E}\mleft[#1 \mid #2\mright]}
 \newcommand{\expectDistrOf}[2]{\mathbb{E}_{#1}\mleft[ #2 \mright]}
 \newcommand{\shortexpect}{\mathbb{E}}
 \newcommand{\var}{\operatorname{Var}}
@@ -198,7 +217,7 @@
 \newcommand{\dotprod}[2]{ \left\langle #1,\xspace #2 \right\rangle } 			% <a,b>
 \newcommand{\ip}[2]{\dotprod{#1}{#2}} 			% shortcut
 
-\newcommand{\vect}[1]{\mathbf{#1}} 			% shortcut
+\newcommand{\vect}[1]{\symbf{#1}} 			% shortcut
 
 % Ceiling and floor
 \newcommand{\clg}[1]{\left\lceil #1 \right\rceil}
@@ -218,6 +237,23 @@
 \newcommand{\Pdfsamp}{\expandafter\capitalisewords\expandafter{\pdfsamp}}
 \newcommand{\Cdfsamp}{\expandafter\capitalisewords\expandafter{\cdfsamp}}
 
+% Channel/mechanism
+\newcommand{\mech}{W}
+
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\hY}{{\hat{Y}}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\transp}{\intercal}
+
 % L_p norms
 \newcommand{\lp}[1][1]{\ell_{#1}}
 
@@ -236,12 +272,14 @@
 
 \newcommand{\eg}{\textit{e.g.},\xspace}
 \newcommand{\ie}{\textit{i.e.},\xspace}
+\newcommand{\Paren}[1]{\mleft(#1\mright)}
+\newcommand{\Brace}[1]{\left[#1\right]}
 
 \newcommand{\ns}{{\textcolor{myred}{n}}} % Number of samples
-\newcommand{\ab}{\textcolor{cyan!80!black}{k}} % alphabet (domain) size
-\newcommand{\numbits}{{\textcolor{orange}{\ell}}}
+\newcommand{\ab}{\textcolor{mycyan}{k}} % alphabet (domain) size
+\newcommand{\numbits}{{\textcolor{mygold}{\ell}}}
 \newcommand{\dims}{{\textcolor{cyan!70!blue!100}{d}}}
 \newcommand{\pbits}{{\textcolor{pink}{s}}}
-\newcommand{\priv}{{\textcolor{orange}{\varrho}}}
-\newcommand{\dst}{{\textcolor{ForestGreen!80!black}{\eps}}}
+\newcommand{\priv}{{\textcolor{mygold}{\varrho}}}
+\newcommand{\dst}{{\textcolor{mygreen}{\eps}}}
 \newcommand{\errprob}{{\textcolor{brown}{\delta}}}

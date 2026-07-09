@@ -10,7 +10,7 @@
 
 %font
 \setmainfont{KpLight}[SmallCapsFeatures={Letters=SmallCaps},Numbers=Lowercase]
-\setsansfont{Gillius ADF}
+\setsansfont{Gillius ADF}[Scale=MatchLowercase]
 \setmonofont{DroidSansMono}
 \setmathfont{KpMath-Light.otf}[math-style=ISO,bold-style=TeX,StylisticSet={1,2,3,4},CharacterVariant={2,3,6}]
 
@@ -50,8 +50,8 @@ library(lme4)
 library(lmerTest)
 library(showtext)
 font_add("KpRoman", 
-regular="C:\\texlive\\2025\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Light.otf", italic="C:\\texlive\\2025\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Italic.otf",
-bold="C:\\texlive\\2025\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Bold.otf")
+regular="C:\\texlive\\2026\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Light.otf", italic="C:\\texlive\\2026\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Italic.otf",
+bold="C:\\texlive\\2026\\texmf-dist\\fonts\\opentype\\public\\kpfonts-otf\\KpRoman-Bold.otf")
 knitr::opts_chunk$set(
 comment = '', fig.dim=c(4,3), message = FALSE, echo = TRUE, tidy=TRUE, cache=TRUE, cache.path = 'cache/Notes/',fig.align='center', fig.path = 'figure/Notes_', echo = TRUE, fig.showtext = TRUE
 )
@@ -120,11 +120,11 @@ with \( \epsilon \) being a \gold{random noise} satisfying
 	\item \( \expect{\epsilon} = 0 \)
 	\item \( \var(\epsilon) = \sigma^2 \)  
 \end{enumerate}
-This model is called the \gold{\textbf{simple linear regression model}}, or SLR. Finally in addition the assumptions above, if we assume
+This model is called the \gold{\emph{simple linear regression model}}, or SLR. Finally in addition the assumptions above, if we assume
 \begin{enumerate}[resume]
 	\item \( \epsilon = \gaussian{0}{\sigma^{2}} \),
 \end{enumerate}
-then we have a \blue{\textbf{normal}} \gold{\textbf{SLR}}
+then we have a \blue{\emph{normal}} \gold{\emph{SLR}}
 \subsection{Sample}
 \begin{itemize}
 	\item For SLR, we have 3 parameters of interest \( \beta_0, \beta_1 \) and \( \sigma^2 \).
@@ -146,7 +146,7 @@ then we have a \blue{\textbf{normal}} \gold{\textbf{SLR}}
 		\item Prediction problems
 		\item Checking model assumptions and quality of models.
 	\end{enumerate}
-	\item As we condition on \( X \), we can treat \( x_i \) to be \gold{\textbf{fixed}} (\ie deterministic).
+	\item As we condition on \( X \), we can treat \( x_i \) to be \gold{\emph{fixed}} (\ie deterministic).
 	\begin{itemize}
 		\item Only \( \epsilon_i \) and \( y_i \) are random variables in the model. For example, with the normal SLR, we have \(  \epsilon_i \sim \gaussian{0}{\sigma^{2}} \) and \( y_i \sim \gaussian{\beta_0 + \beta_{1x_i}}{\sigma^2} \)   
 	\end{itemize}
@@ -193,7 +193,7 @@ p + coord_trans(x ="log", y="log") + labs(title = "log scale") + theme(text = el
 		&= \argmin_{b_0,b_1} \sum_{i=1}^{n} \mleft( y_i - b_0 - b_1 x_i \mright)^2
 	\end{align*}
 	\item Solution for this optimization problem is done using calculus
-	\item We differentiate \( Q \) with respect to these two parameters and set the first derivative to zero to obtain the \gold{\textbf{normal equations}}
+	\item We differentiate \( Q \) with respect to these two parameters and set the first derivative to zero to obtain the \gold{\emph{normal equations}}
 	\begin{align*}
 		\frac{\partial Q}{\partial b_0} &= -2 \sum_{i=1}^{n} (y_i - b_0 - b_1 x_i) = 0,\\
 		\frac{\partial Q}{\partial b_1} &= -2 \sum_{i=1}^{n} (y_i - b_0 - b_1 x_i) = 0
@@ -219,7 +219,7 @@ As a result, \red{\( \hat{\beta}_1 \) is positive (negative) if and only if \( r
 Remember \( r_{xy} \) measures the strength and direction of the linear relationship between \( X \) and \( Y \), so
 \begin{itemize}
 	\item \( \hat{\beta}_1 \) is also a measure of the linear relationship between two variables \( X \) and \( Y \).
-	\item \( r_{xy} = 0 \) means \( X \) and \( Y \) does not mean \( X \) and \( Y \) do not have any relationship, it just means \( X \) and \( Y \) \green{do \textbf{not} have linear relationship}.
+	\item \( r_{xy} = 0 \) means \( X \) and \( Y \) does not mean \( X \) and \( Y \) do not have any relationship, it just means \( X \) and \( Y \) \green{do \emph{not} have linear relationship}.
 	\item Hence, it is \blue{essential} to plot the data before fitting the SLR. 
 \end{itemize}
 \begin{figure}[H]
@@ -501,7 +501,7 @@ How to do model selection? The first idea is to \blue{compare the SSE after fitt
 	\end{itemize}
 	\item Since \( \SSE(H_0) = \SSE(H_1) + \SSR(H_1) \), the SSE of model under \( H_1 \) is never bigger than SSE of model under \( H_0 \).
 	\begin{itemize}
-		\item It can be proved that SSE of a bigger model \gold{\textbf{always}} is never bigger than that of any model contained in it.	
+		\item It can be proved that SSE of a bigger model \gold{\emph{always}} is never bigger than that of any model contained in it.	
 	\end{itemize}
 	\item Nevertheless, the model under \( H_1 \) is \gold{more complex} tha the model under \( H_0 \) (\ie more parameters), so to favor \( H_1 \), we need the \( \SSE(H_1) \) to be \blue{significantly smaller} than \( \SSE(H_0) \).
 		\item Hence instead of comparing two SSEs, we want the ratio
@@ -595,27 +595,27 @@ All of the above also hold for testing \( \beta_0 = 0 \) vs \( \beta_0 \neq 0 \)
 
 \section{Prediction}
 \subsection{Prediction problem}
-Problem: given a set of new covariate value, say \( x = x_0 \), we want to \blue{\textbf{predict the value of the response and an associated interval estimate around this.}}
+Problem: given a set of new covariate value, say \( x = x_0 \), we want to \blue{\emph{predict the value of the response and an associated interval estimate around this.}}
 \subsection{Two types of prediction}
 \begin{itemize}
-	\item \red{\textbf{On the regression line}}: we want to predict the mean response \( \shortexpect[y \mid x_0] \) (\ie the conditional expectation of \( y \) given \( X = x_0 \))
+	\item \red{\emph{On the regression line}}: we want to predict the mean response \( \shortexpect[y \mid x_0] \) (\ie the conditional expectation of \( y \) given \( X = x_0 \))
 	\[
 		y_0 = \shortexpect[y \mid x_0] = \beta_0 + \beta_1 x_0
 	\]
 	\begin{enumerate}[1.]
-		\item There is only \gold{\textbf{one}} source of variability due to the fact we have to estimate \( \beta_0 \) and \( \beta_1 \). 
+		\item There is only \gold{\emph{one}} source of variability due to the fact we have to estimate \( \beta_0 \) and \( \beta_1 \). 
 		\item Condition on \( x_0,y_0 \) is a \blue{fixed} quantity (non random).
 	\end{enumerate}
-	\item \green{\textbf{Off the regression line}}: we want to predict a actual observation of the response at the point \( x_0 \). Denote this new response to be \( y_0^\ast \).
+	\item \green{\emph{Off the regression line}}: we want to predict a actual observation of the response at the point \( x_0 \). Denote this new response to be \( y_0^\ast \).
 	\[
 		y_0^\ast = \beta_0 + \beta_1 x_0 + \epsilon_0
 	\]
-	For off the regression line predictions, there are \gold{\textbf{two}} sources of variation:
+	For off the regression line predictions, there are \gold{\emph{two}} sources of variation:
 	\begin{enumerate}
 		\item Variation due to the fact that we have to estimate \( \beta_0 \) and \( \beta_1 \).
 		\item Variation due to the random noise term \( \epsilon_0 \).
 	\end{enumerate}
-	So conditioning on \( x_0, y_0^\ast \) is still a \blue{\textbf{random}} variable.
+	So conditioning on \( x_0, y_0^\ast \) is still a \blue{\emph{random}} variable.
 \end{itemize}
 
 \subsection{Confidence interval for the mean response}
@@ -719,7 +719,7 @@ exp(pi)
 @
 
 \section{Quality of the fitted model}
-We can reject \( H_0\colon \beta_1 = 0 \) in favor of \( H_1\colon \beta_1 \neq 0 \) (by the \( t \) or \( F \) test) \gold{\textbf{but still have a model with a poor fit of the data}}.
+We can reject \( H_0\colon \beta_1 = 0 \) in favor of \( H_1\colon \beta_1 \neq 0 \) (by the \( t \) or \( F \) test) \gold{\emph{but still have a model with a poor fit of the data}}.
 
 A large sample size may detect very trivial relationship, so statistical significance is not the end of the story!
 
@@ -743,7 +743,7 @@ r^2
 @
 
 \subsection{Coefficient of determination \texorpdfstring{\( R^2 \)}{R\textsuperscript{2}}}
-However, \gold{\textbf{having a high \( R^2 \) does not mean the linear model is correct}}. It just means the linear model is useful for prediction. On the other hand, a low \( R^2 \) means the linear model is not useful.
+However, \gold{\emph{having a high \( R^2 \) does not mean the linear model is correct}}. It just means the linear model is useful for prediction. On the other hand, a low \( R^2 \) means the linear model is not useful.
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.7\textwidth]{r^2.png}
@@ -788,10 +788,9 @@ qplot(sample = e) +
   stat_qq_line(color = "#224099") + theme_bw() +
   theme(text = element_text(family = "KpRoman"))
 @
-\newpage
 \begin{figure*}
-	\includegraphics[width=0.45\pagewidth]{Notes_sleep9-1.pdf}
-	\includegraphics[width=0.45\pagewidth]{Notes_sleep9-2.pdf}
+	\includegraphics[width=0.43\pagewidth]{Notes_sleep9-1.pdf}
+	\includegraphics[width=0.43\pagewidth]{Notes_sleep9-2.pdf}
 \end{figure*}
 
 \subsection{Other possible residual plots}
@@ -908,7 +907,7 @@ The assumptions in the matrix form are
 \end{itemize}
 If we have normal MLR, then
 \begin{itemize}[resume]
-	\item \( \epsilon \) follows a \gold{multivariate normal distribution} \( \epsilon \sim N_n(\textbf{0},\sigma^2 \symbf{I}_n). \) 
+	\item \( \epsilon \) follows a \gold{multivariate normal distribution} \( \epsilon \sim N_n(\emph{0},\sigma^2 \symbf{I}_n). \) 
 \end{itemize}
 Similar to what we do in the simple linear model, we assume \( \symbf{X} \) to be deterministic, and (\ie not random). As a result,
 \begin{gather*}
@@ -1023,7 +1022,7 @@ where the \( n \times n \) matrix \( \symbf{H} = \symbf{X}(\symbf{X}^{\top} \sym
 	\[
 		\symbf{e} = \symbf{y} - \symbf{X}  \symbf{\hat{\beta}} = \symbf{y} -  \symbf{\hat{t}} = \symbf{y} - \symbf{Hy} = (\symbf{I}_n - \symbf{H})\symbf{y}
 	\]
-	\item From the normal equations, we have \( \symbf{x}^{\top} \symbf{e} = \textbf{0} \) which implies
+	\item From the normal equations, we have \( \symbf{x}^{\top} \symbf{e} = \emph{0} \) which implies
 	\[
 		\sum_{i=1}^{n} e_i = 0, \sum_{i=1}^{n} e_i x_{ij} = 0,\ j=1,\dotsc,p-1
 	\]
@@ -1037,7 +1036,7 @@ Similar to SLR, we have the following decomposition of the total variability for
 Note that \( y_i - \hat{y}_i = e_i \), so 
 \begin{align*}
 	\sum_{i=1}^{n} (y_i - \hat{y}_i)(\hat{y}_i - \overbar{y}) &= \sum_{i=1}^{n} e_i (\hat{y}_i - \overbar{y}) = \sum_{i=1}^{n} e_i \hat{y}_i - \overbar{y} \sum_{i=1}^{n} e_i \\
-	&= \symbf{e}^{\top} \hat{\symbf{y}} - \hat{y}e^{\top} \symbf{1} = \symbf{e}^{\top} \symbf{X\hat{\beta}} - \overbar{y} \symbf{e}^{\top} \textbf{1} = 0
+	&= \symbf{e}^{\top} \hat{\symbf{y}} - \hat{y}e^{\top} \symbf{1} = \symbf{e}^{\top} \symbf{X\hat{\beta}} - \overbar{y} \symbf{e}^{\top} \emph{1} = 0
 \end{align*}
 \[
 	\SST = \SSE + \SSR
@@ -1063,7 +1062,7 @@ As a result, we have the following partition of variability for MLR:
 \subsection{Extra (sequential) sum of squares}
 Because we have more than one covariate in MLR, we usually further decompose SSR into smaller parts to measure the contribution of each covariate.
 
-\gold{\textbf{Extra (sequential) sum of squares (ESS or Seq. SS)}} measures the increase of SSR when one or several new covariates are added to the model.
+\gold{\emph{Extra (sequential) sum of squares (ESS or Seq. SS)}} measures the increase of SSR when one or several new covariates are added to the model.
 
 Assume we consider \( p-1 \) potential covariates \( X_1 \dotsc, X_{p-1} \)
 \begin{itemize}
@@ -1075,7 +1074,7 @@ Hence, by the above partitioning of total variability, we have
 	\SST &= \SSR(X_1) + \SSE(X_1) \\
 		 &= \SSR(X_1,X_2) + \SSE(X_1, X_2),
 \end{align*}
-where inside the parentheses for each SSR and SSE is the list of covariates in the model. Therefore, the \blue{\textbf{extra sum of squares of \( X_2 \) given \( X_1 \) is already included in the model}}, denoted as \( \SSR(X_2 \mid X_1) \) is
+where inside the parentheses for each SSR and SSE is the list of covariates in the model. Therefore, the \blue{\emph{extra sum of squares of \( X_2 \) given \( X_1 \) is already included in the model}}, denoted as \( \SSR(X_2 \mid X_1) \) is
 \begin{align*}
 	\SSR(X_2 \mid X_1) &= \SSR(X_1,X_2) - \SSR(X_1) \\
 					   &= \SSE(X_1) - \SSR(X_1,X_2).
@@ -1098,7 +1097,7 @@ and so forth. As a result, for a model with \( (p-1) \) covariates \( X_1, \dots
 	\begin{itemize}
 		\item \( \SSR(X_1), \SSR(X_2 \mid X_1), \dotsc, \SSR(X_{p-1} \mid X_1,\dotsc,X_{p-1}) \) has 1 df and \( \SSR(X_3,X_2 \mid X_1) \) has 2 df 
 	\end{itemize}
-	\item Finally, the \gold{\textbf{mean of squares}} is obtained by dividing the sum of squares with the corresponding df:
+	\item Finally, the \gold{\emph{mean of squares}} is obtained by dividing the sum of squares with the corresponding df:
 	\begin{align*}
 		\MSR(X_1 \mid X_2) &= \frac{\SSR(X_1 \mid X_2)}{1},\\
 		\MSR(X_2,X_3 \mid X_1) &= \frac{\SSR(X_2,X_3 \mid X_1)}{2},\\
@@ -1163,7 +1162,7 @@ sigmahat
 summary(m1)
 @
 \section{Model Inference}
-Similar to the case of simple linear regression, we will need to assume \gold{\textbf{normal}} MLR to do any inference on the coefficients. In this case, the estimate \(  \symbf{\hat{\beta}} \) is jointly normal with vector mean and variance-covariance matrix as derived in \zcref{sec:2.2.3}.
+Similar to the case of simple linear regression, we will need to assume \gold{\emph{normal}} MLR to do any inference on the coefficients. In this case, the estimate \(  \symbf{\hat{\beta}} \) is jointly normal with vector mean and variance-covariance matrix as derived in \zcref{sec:2.2.3}.
 \[
 	 \symbf{\hat{\beta}} \sim \multinormal{p}{\hat{\beta}}{\sigma^{2}\symbf{V}}
 \]
@@ -1177,7 +1176,7 @@ Now, we replace \( \sigma^{2} \) by the estimates \( \hat{\sigma}^{2} \), so we 
 \[
 	\se(\hat{\beta}_j) = \hat{\sigma} \sqrt{v_{j+1,j+1}}
 \]
-and hence the \gold{\textbf{t-statistics}}
+and hence the \gold{\emph{t-statistics}}
 \[
 	T_j = \frac{\hat{\beta}_j - \beta_j}{\se(\hat{\beta}_j)} \sim t_{\blue{n-p}}
 \]
@@ -1210,12 +1209,12 @@ Compute p-value:
 \end{table}
 Reject \( H_0 \) if p-value \( < \alpha \) (significance level).
 
-An important detail about all the previous inference for a single coefficient is that \gold{\textbf{it is under the condition that the model has already contained all the other predictors}}.
+An important detail about all the previous inference for a single coefficient is that \gold{\emph{it is under the condition that the model has already contained all the other predictors}}.
 \begin{itemize}
 	\item The covariance-variance matrix of \(  \symbf{\hat{\beta}} \) is computed given we have \( p-1 \) predictors in the model.
 	\item As a result, if the number of covariates change, the inference of the same coefficient can change drastically.
 \end{itemize}
-For example, confidence interval for \( \beta_1 \) in the model \( y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \epsilon_i \) is \blue{\textbf{not}} the same as confidence interval for \( \beta_1 \) in the model \( y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_3 x_{i3} + \epsilon_i \).
+For example, confidence interval for \( \beta_1 \) in the model \( y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \epsilon_i \) is \blue{\emph{not}} the same as confidence interval for \( \beta_1 \) in the model \( y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_3 x_{i3} + \epsilon_i \).
 
 This detail can be seen clearer if we view the testing from model selection perspective. For example, given we have the MLR model
 \[
@@ -1234,12 +1233,12 @@ summary(m1)
 \subsection{Further hypothesis testing for MLR}
 In MLR, since we have more than one covariate, we are usually interested in further testing that usually involve more than one coefficient. The next tests that we will consider include:
 \begin{itemize}
-	\item Whether \gold{\textbf{all}} slopes are zero. This is usually called the overall/ubiquitous test for significance of MLR.
+	\item Whether \gold{\emph{all}} slopes are zero. This is usually called the overall/ubiquitous test for significance of MLR.
 	\begin{align*}
 		H_0\colon& \beta_1 = \beta_2 = \dotsb = \beta_{p-1} = 0 \quad \text{vs.} \\
 		H_1\colon& \text{at least one of}\ \beta_1, \dotsc, \beta_{p-1} \ \text{is not}\ 0
 	\end{align*}
-	\item Whether \blue{\textbf{some}} slopes are zero.
+	\item Whether \blue{\emph{some}} slopes are zero.
 	\begin{align*}
 		H_0\colon& \beta_i = \beta_j = \dotsb = \beta_k = 0 \quad \text{vs.} \\
 		H_1\colon& \text{at least one of}\ \beta_i, \dotsc, \beta_k \ \text{is not}\ 0
@@ -1257,7 +1256,7 @@ First, we translate it to the testing of the two models:
 	H_0\colon& y_i = \beta_0 + \epsilon_i \quad \text{vs.} \\
 	H_1\colon& y_i = \beta_0 + \beta_1 x_{i,1} + \dotsb + \beta_{i,p-1} + \epsilon_i \quad i = 1,\dotsc,n
 \end{align*}
-The model under \( H_0 \) is called the \blue{\textbf{reduced model}}, while the model under \( H_1 \) is called the \gold{\textbf{full model}}.
+The model under \( H_0 \) is called the \blue{\emph{reduced model}}, while the model under \( H_1 \) is called the \gold{\emph{full model}}.
 
 Second, we fit the model under both \( H_0 \) and \( H_1 \) and compute the sum of squared errors and its degree of freedom.
 \begin{itemize}
@@ -1317,7 +1316,7 @@ For example, for the fuel consumption data, we want to test at least one coeffic
 \end{align*}
 We will follow the same testing procedure from model selection perspective as before.
 
-First, under \( H_0 \), the \blue{\textbf{reduced}} model is
+First, under \( H_0 \), the \blue{\emph{reduced}} model is
 \[
 	y_i = \beta_0 + \beta_2 x_{i2} + \epsilon_i, i = 1,\dotsc,n,
 \]
@@ -1325,7 +1324,7 @@ which is a SLR model with only one predictor being \texttt{hp}. We can estimate 
 \begin{itemize}
 	\item The degrees of freedom \( df(H_0) = n-2 \), since we have 2 coefficients to estimate.
 \end{itemize}
-Next, under \( H_1 \), we have the \gold{\textbf{full}} model
+Next, under \( H_1 \), we have the \gold{\emph{full}} model
 \[
 	y_i = \beta_0 + \beta_1 x_{i1} \beta_2 x_{i2} + \beta_3 x_{i3} \epsilon_i, i = 1,\dotsc,n,
 \]
@@ -1372,7 +1371,7 @@ Similarly, the denominator of the F-statistic is \( \MSE(X_1,X_2,X_3) \). Hence,
 \[
 	F = \frac{\MSR(X_1,X_3 \mid X_2)}{\MSE(X_1,X_2,X_3)}
 \]
-With this form of the F-statistic, we can conduct the test by \blue{\textbf{fitting the full model only}}, but include the subset of variables being \gold{\textbf{last}}. Then just look at the sequential ANOVA table.
+With this form of the F-statistic, we can conduct the test by \blue{\emph{fitting the full model only}}, but include the subset of variables being \gold{\emph{last}}. Then just look at the sequential ANOVA table.
 <<fuel11>>=
 m2 <- lm(mpg ~ hp + drat + disp, data = mtcars)
 anova(m2)
@@ -1418,7 +1417,7 @@ Under \( H_0 \), it has an \( F \)-distribution with 1 and \( n-k \) df, where \
 
 \section{Prediction}
 \subsection{Prediction problem}
-Given a new predictor observation, say \( \symbf{x}^{\top}_0 = (x_{01}, \dotsc, x_{0p-1}) \), we want to \blue{\textbf{predict the value of the response and an associated interval estimate around this}}.
+Given a new predictor observation, say \( \symbf{x}^{\top}_0 = (x_{01}, \dotsc, x_{0p-1}) \), we want to \blue{\emph{predict the value of the response and an associated interval estimate around this}}.
 
 Similar to SLR, we have two kinds of predictions for MLR:
 \begin{enumerate}
@@ -1444,7 +1443,7 @@ Similar to SLR, we have two kinds of predictions for MLR:
 		\var(\hat{y}_0) = \var(\symbf{\tilde{x}}^{\top}_0  \symbf{\hat{\beta}}) = \symbf{\tilde{x}}^{\top}_0 \var(\symbf{\hat{\beta}}) \symbf{\tilde{x}}_0 = \sigma^{2}\symbf{\tilde{x}}^{\top}_0 \symbf{V} \symbf{\tilde{x}}_0
 	\]
 	so \( \hat{y}_0 \sim \gaussian{y_0}{\sigma^{2}} \symbf{\tilde{x}}^{\top}_0 \symbf{V} \symbf{\tilde{x}}^{\top}_0) \) and \( \symbf{V} = (\symbf{X}^{\top} \symbf{X})^{-1} \) 
-	\item Now if we replace \( \sigma^{2} \) by \( \hat{\sigma}^{2} \), then we have again the \gold{\textbf{t-statistic}}
+	\item Now if we replace \( \sigma^{2} \) by \( \hat{\sigma}^{2} \), then we have again the \gold{\emph{t-statistic}}
 	\[
 		t = \frac{\hat{y}_0 - y_0}{\hat{\sigma}\sqrt{\symbf{\tilde{x}}^{\top}_0 \symbf{V} \symbf{\tilde{x}}_0}} \sim t_{n-p}
 	\]
@@ -1551,9 +1550,9 @@ where \( \symbf{H} = \symbf{X}(\symbf{X}^{\top} \symbf{X})^{-1} \symbf{X}^{\top}
 
 Similar to model diagnostics for SLR, diagnostic for MLR is based on the residuals, which depends critically on the hat matrix \( \symbf{H} \).
 \begin{itemize}
-	\item \( \symbf{H} \) is \blue{\textbf{symmetric}}, \ie \( \symbf{H}^{\top} = \symbf{H} \). As a result, the matrix \( \symbf{I}_n - \symbf{H} \) is also symmetric.
+	\item \( \symbf{H} \) is \blue{\emph{symmetric}}, \ie \( \symbf{H}^{\top} = \symbf{H} \). As a result, the matrix \( \symbf{I}_n - \symbf{H} \) is also symmetric.
 	\item Next \( \symbf{H}\symbf{X} = \symbf{X} \). As a result, \( (\symbf{I}_n - \symbf{H})\symbf{X} = \symbf{X} - \symbf{X} = 0 \).
-	\item Third, \( \symbf{H}^{2} = \symbf{H} \), so we say \( \symbf{H} \) is \blue{\textbf{idempotent}}. As a result, the matrix \( \symbf{I}_n - \symbf{H} \) is also idempotent, since
+	\item Third, \( \symbf{H}^{2} = \symbf{H} \), so we say \( \symbf{H} \) is \blue{\emph{idempotent}}. As a result, the matrix \( \symbf{I}_n - \symbf{H} \) is also idempotent, since
 	\begin{align*}
 		(\symbf{I}_n - \symbf{H})(\symbf{I}_n - \symbf{H}) &= \symbf{I}_n \symbf{I}_n - \symbf{H}\symbf{I}_n - \symbf{I}_n \symbf{H} + \symbf{HH}\\
 		&= \symbf{I}_n - \symbf{H} - \symbf{H} + \symbf{H} = \symbf{I}_n - \symbf{H}.
@@ -1565,7 +1564,7 @@ Similar to model diagnostics for SLR, diagnostic for MLR is based on the residua
 \begin{itemize}
 	\item First, let's compute its expectation:
 	\[
-		\expect{\symbf{e}} = \shortexpect\{(\symbf{I}_n - \symbf{H})\symbf{y}\} = (\symbf{I}_n - \symbf{H})\expect{\symbf{y}} = (\symbf{I}_n - \symbf{H})\symbf{X}\symbf{\beta} = \textbf{0}.
+		\expect{\symbf{e}} = \shortexpect\{(\symbf{I}_n - \symbf{H})\symbf{y}\} = (\symbf{I}_n - \symbf{H})\expect{\symbf{y}} = (\symbf{I}_n - \symbf{H})\symbf{X}\symbf{\beta} = \emph{0}.
 	\]
 	\item Second, let's compute the variance-covariance matrix.
 	\begin{align*}
@@ -1577,20 +1576,20 @@ Similar to model diagnostics for SLR, diagnostic for MLR is based on the residua
 		&\text{\ie} \var(e_i) = \sigma^{2}(1-h_{ii}),\ \cov(e_i,e_j) = -\sigma^{2}h_{ij}.
 	\end{align*}
 \end{itemize}
-These computation tell us that (1) each residual term \( e_i \) has a smaller variance than the true error \( \epsilon_i \), and (2) these residuals are \blue{\textbf{correlated}}.
+These computation tell us that (1) each residual term \( e_i \) has a smaller variance than the true error \( \epsilon_i \), and (2) these residuals are \blue{\emph{correlated}}.
 
 \subsection{Residuals plots}
 We can use similar residual plots similar to in the case of simple linear regression for model diagnostics. Specifically,
 \begin{itemize}
-	\item To check constant variance assumption: Use the plot of residual \( e_i \) vs fitted values \( \hat{y}_i \) or the plot of residual vs. each covariate. \gold{\textbf{no news is good news}}.
+	\item To check constant variance assumption: Use the plot of residual \( e_i \) vs fitted values \( \hat{y}_i \) or the plot of residual vs. each covariate. \gold{\emph{no news is good news}}.
 	\item To check normality assumption: Use normal quantile-quantile plot, or normality test. See \zcref{sec:1.6.2} for the relevant plots
 \end{itemize}
 
 \section{Leverage, Outlier and Influential Observations}
 \begin{itemize}
-	\item An \gold{\textbf{outlier}} is an observation that appears to contradict the postulated model used to describe the data.
-	\item A \blue{\textbf{high leverage observation}} is one that is far from the center of the predictor space.
-	\item An \red{\textbf{influential observation}} is one that exerts substantial influence of the fitted model; \ie when removed, significant changes occur in the fitted model result.
+	\item An \gold{\emph{outlier}} is an observation that appears to contradict the postulated model used to describe the data.
+	\item A \blue{\emph{high leverage observation}} is one that is far from the center of the predictor space.
+	\item An \red{\emph{influential observation}} is one that exerts substantial influence of the fitted model; \ie when removed, significant changes occur in the fitted model result.
 \end{itemize}
 Note that one does not necessarily imply another.
 
@@ -1611,7 +1610,7 @@ Note that we have
 \]
 in other words, the average leverage is \( \frac{p}{n} \).
 \begin{itemize}
-	\item As a rule of thumb, the \( i \)th observation is said to have a \blue{\textbf{high leverage}} if their corresponding leverage \( h_{ii} > 2h \) or \( h_{ii} > 3h \).
+	\item As a rule of thumb, the \( i \)th observation is said to have a \blue{\emph{high leverage}} if their corresponding leverage \( h_{ii} > 2h \) or \( h_{ii} > 3h \).
 	\item \( h_{ii} = \symbf{x}^{\top}_i (\symbf{X}^{\top}\symbf{X})^{-1} \symbf{x}_i \); in SLR, \( h_{ii} = n^{-1} + (x_i - x)^{2}/S_{xx} \). The further a point is from the center of the predictor space, the higher leverage it has.
 \end{itemize}
 
@@ -1622,21 +1621,21 @@ An outlier is an observation that is far from the postulated model. Hence, a nat
 \]
 so the variance of each residual \( e_i \) depends on the scale \( \sigma^{2} \).
 
-Therefore, to determine whether an observation is an outlier, we typically look at one of the following types of \blue{\textbf{standardized}} residuals.
+Therefore, to determine whether an observation is an outlier, we typically look at one of the following types of \blue{\emph{standardized}} residuals.
 
 \subsection{Different types of residuals}
-\gold{\textbf{Standardized residuals}}: We replace \( \sigma^{2} \) by \( \hat{\sigma}^{2} \) and standardize
+\gold{\emph{Standardized residuals}}: We replace \( \sigma^{2} \) by \( \hat{\sigma}^{2} \) and standardize
 \[
 	r_i = \frac{e_i}{\hat{\sigma}\sqrt{1-h_{ii}}}
 \]
 The main problems with this kind of residual is that since \( e_i \) and \( \hat{\sigma} \) are dependent, the distribution of \( r_i \) is difficult to calculate.
 
-To overcome this problem, we consider \blue{\textbf{the regression with the \( i \)th observation deleted (leave one-out cross validation)}}.
+To overcome this problem, we consider \blue{\emph{the regression with the \( i \)th observation deleted (leave one-out cross validation)}}.
 \begin{itemize}
 	\item Take the \( i \)th observation \( (\symbf{x}^{\top}_i, y_i) \) out of the dataset.
 	\item Fit the model on \( (n-1) \) remaining observations and obtain the residual standard error \( \hat{\sigma}_{(i)} \).
 \end{itemize}
-Finally, we obtain the \gold{\textbf{externally studentized residuals}}
+Finally, we obtain the \gold{\emph{externally studentized residuals}}
 \[
 	t_i = \frac{e_i}{\hat{\sigma}_{(i)} \sqrt{1-h_{ii}}} \sim t_{n-1-p}
 \]
@@ -1653,7 +1652,7 @@ In practice, we typically obtain studentized residuals for all \( n \) observati
 
 Hence, to be more conservative, when deciding whether an observation is an outlier, we should use a more conservative threshold for \( \lvert t_i \rvert \).
 
-A simple way is to use something called \blue{\textbf{Bonferroni}} correction, when we claim the \( i \)th observation is an outlier if
+A simple way is to use something called \blue{\emph{Bonferroni}} correction, when we claim the \( i \)th observation is an outlier if
 \[
 	\lvert t_i \rvert > t_{\gold{1-\alpha/2n},n-1-p}.
 \]
@@ -1699,14 +1698,14 @@ where \( r_i \) is the corresponding studentized residual.
 In the red part of the above formulas, the denominator is just the standard error of the numerator.
 \begin{itemize}
 	\item Both DFFITS and Cook's distance simultaneously takes both leverage (\( h_{ii} \)) and outlier (\( t_i \) or \( r_i \)) measures into account.
-	\item Hence, influential is associated with \blue{\textbf{at least}} one of the two: either high leverage or outlier.
+	\item Hence, influential is associated with \blue{\emph{at least}} one of the two: either high leverage or outlier.
 	\item Similar to DFBETAS, a good approach for determining whether an observation is influential is to plot all the DFFITS\( _i \) or \( D_i \) then inspect these large values.
 \end{itemize}
 
 \section{Multicollinearity in MLR}
 \begin{itemize}
-	\item A distinct characteristic of MLR compared to SLR is that they have more than one predictor. As such, the \gold{\textbf{intercorrelation between predictors}} play important roles in the estimated coefficients as well as inference of the MLR.
-	\item Such intercorrelation is known as \blue{\textbf{multicollinearity}} (multi: many; collinear: linear dependence).
+	\item A distinct characteristic of MLR compared to SLR is that they have more than one predictor. As such, the \gold{\emph{intercorrelation between predictors}} play important roles in the estimated coefficients as well as inference of the MLR.
+	\item Such intercorrelation is known as \blue{\emph{multicollinearity}} (multi: many; collinear: linear dependence).
 	\item We will study three cases:
 	\begin{enumerate}
 		\item When all predictors are uncorrelated.
@@ -1745,8 +1744,8 @@ The second (extreme) case is when one or some predictors are perfectly correlate
 	\[
 		\symbf{X}^{\top} \symbf{Xb} = \symbf{X}^{\top} \symbf{y}
 	\]
-	and \( \rank(\symbf{X}^{\top}\symbf{X}) = \rank(\symbf{X}) \). Hence, in this case, the matrix \( \symbf{X}^{\top}\symbf{X} \) is also not full-ranked, and we will have \gold{\textbf{infinite number of solutions for \( \symbf{b} \)}}
-	\item Though we have infinitely number of solutions for \( \symbf{b} \), all solutions give the \blue{\textbf{same  fitted values (and residuals)}}.
+	and \( \rank(\symbf{X}^{\top}\symbf{X}) = \rank(\symbf{X}) \). Hence, in this case, the matrix \( \symbf{X}^{\top}\symbf{X} \) is also not full-ranked, and we will have \gold{\emph{infinite number of solutions for \( \symbf{b} \)}}
+	\item Though we have infinitely number of solutions for \( \symbf{b} \), all solutions give the \blue{\emph{same  fitted values (and residuals)}}.
 	\item Therefore, while there is no interpretation for \( \symbf{b} \), the model can still provide a good fit for the data.
 \end{itemize}
 
@@ -1788,10 +1787,10 @@ Since \( X_1 \) and \( X_2 \) are highly correlated, the model including both \(
 		\toprule
 		\text{Model} & \hat{\beta}_1 & \se(\hat{\beta}_1) & t_1 & \hat{\beta}_2 & \se(\hat{\beta}_2) & t_2   \\
 		\midrule
-		y \sim X_1             & 0.86 & 0.13         & \red{\textbf{6.66*}} \\
-		y \sim X_2	           &      &              &                         & 0.86  & 0.11          & \red{\textbf{7.78*}} \\
-		y \sim X_1 + X_2	   & 0.22 & \red{0.30}   & \blue{\textbf{0.73}}    & 0.66  & \purple{0.29} & \red{\textbf{2.26*}} \\
-		y \sim X_1 + X_2 + X_3 & 4.34 & \green{3.01} & \blue{\textbf{1.44}}    & -2.86 & \green{2.58}  & \blue{-\textbf{1.37}} \\
+		y \sim X_1             & 0.86 & 0.13         & \red{\emph{6.66*}} \\
+		y \sim X_2	           &      &              &                         & 0.86  & 0.11          & \red{\emph{7.78*}} \\
+		y \sim X_1 + X_2	   & 0.22 & \red{0.30}   & \blue{\emph{0.73}}    & 0.66  & \purple{0.29} & \red{\emph{2.26*}} \\
+		y \sim X_1 + X_2 + X_3 & 4.34 & \green{3.01} & \blue{\emph{1.44}}    & -2.86 & \green{2.58}  & \blue{-\emph{1.37}} \\
 		\bottomrule
 		*: \text{t-test of}\ \beta_1 = 0 \ \text{or}\ \beta_2 = 0 \ \text{are significant at}\ \alpha = 0.05 \\
 	\end{tblr}
@@ -1810,7 +1809,7 @@ Under \( H_0 \), the model is \( y \sim X_3 \), so \( \SSE(H_0) = 485.34 \) and 
 \[
 	F = \frac{(485.34-98.40)/(18-16)}{98.40/16} = 31.46
 \]
-with \( p \)-value = 0.00. Hence we reject \( H_0 \) and conclude at least \red{\textbf{at least one of the \( \beta_1 \) and \( \beta_2 \) is non-zero}}.
+with \( p \)-value = 0.00. Hence we reject \( H_0 \) and conclude at least \red{\emph{at least one of the \( \beta_1 \) and \( \beta_2 \) is non-zero}}.
 
 Q: Are the results of \( F \)-test and \( t \)-tests contradictory?
 
@@ -1838,7 +1837,7 @@ First, we consider the following models with the following forms:
 \[
 	y_i = \beta_0 + \beta_1 x_i + \beta_2 x^{2}_i + \dotsb + \beta_{p-1} x_i^{p-1} + \epsilon_i,\ i = 1,\dotsc,n
 \]
-There is only one outcome \( Y \) and one predictor \( X \); however, unlike the simple linear regression, the regression model is a \red{\textbf{polynomial}} of degree \( p-1 \) with respect to \( X \).
+There is only one outcome \( Y \) and one predictor \( X \); however, unlike the simple linear regression, the regression model is a \red{\emph{polynomial}} of degree \( p-1 \) with respect to \( X \).
 
 Fitting that model is essentially the same as fitting a MLR model with \( p-1 \) predictors and design matrix
 \[
@@ -1889,7 +1888,7 @@ The polynomial terms are highly correlated.
 		\end{bmatrix}
 	\]
 \end{itemize}
-	A common step to reduce multicollinearity in polynomial regression is to \blue{\textbf{centre}} the data before taking higher degree.
+	A common step to reduce multicollinearity in polynomial regression is to \blue{\emph{centre}} the data before taking higher degree.
 	\begin{table}[H]
 		\centering
 		\begin{tblr}{
@@ -1924,7 +1923,7 @@ The polynomial terms are highly correlated.
 	\]
 \begin{itemize}
 	\item Centering the data reduces multicollinearity, but not removes it completely.
-	\item A way to remove multicollinearity completely is to use of \blue{\textbf{orthogonal polynomials}}
+	\item A way to remove multicollinearity completely is to use of \blue{\emph{orthogonal polynomials}}
 	\begin{itemize}
 		\item In R, the set of orthogonal polynomials for a vector \( x \) up to degree \( k \) can be created by the function \inlinecode{R}|poly(x, k)|.
 	\end{itemize}
@@ -1933,7 +1932,7 @@ The polynomial terms are highly correlated.
 		\item The fitted values and hence ANOVA analysis do not depend on what kinds of polynomials are used.
 	\end{itemize}
 \end{itemize}
-Another important aspect of polynomial regression is \red{\textbf{hierarchy}}:
+Another important aspect of polynomial regression is \red{\emph{hierarchy}}:
 \begin{itemize}
 	\item First, it is essential that a higher order term should only be added sequentially. For example, do NOT add the cubic term \( (X^{3}) \) unless the quadratic term \( (X)^{2} \) is already in the model.
 	
@@ -1949,7 +1948,7 @@ Another important aspect of polynomial regression is \red{\textbf{hierarchy}}:
 	\[
 		y_i = \beta_0 + \beta_1 x_i +\beta_2 x^{2}_i + \beta_3 x^{3}_i + \epsilon_i,
 	\]
-	and \( \beta_3 \) is significant, \blue{\textbf{never drop the linear \( (x_i) \) and the quadratic term \( (x^{2}_i) \) regardless of whether \( \beta_1 \) nor \( \beta_2 \) is significant or not}}.
+	and \( \beta_3 \) is significant, \blue{\emph{never drop the linear \( (x_i) \) and the quadratic term \( (x^{2}_i) \) regardless of whether \( \beta_1 \) nor \( \beta_2 \) is significant or not}}.
 
 	Otherwise, continue to test whether \( \beta_2 \) is significant. If it is, never drop the linear term \( x_i \) regardless of whether \( \beta_1 \) is significant.
 \end{itemize}
@@ -2040,10 +2039,10 @@ cbind(raw=fitted.values(m2), op = fitted.values(m2_op))
 	\item Binary: yes/no, male/female, before/after, control/treatment
 	\item Multiclass: type A/B/C, republican/democratic/neither
 \end{itemize}
-General principle: A qualitative variable with \( C \) classes can be represented by \( C-1 \) \red{\textbf{indicator variables}} (dummy variable), each taking the value 0 and 1.
+General principle: A qualitative variable with \( C \) classes can be represented by \( C-1 \) \red{\emph{indicator variables}} (dummy variable), each taking the value 0 and 1.
 
 \subsection{An example of binary predictor}
-First consider mtcars dataset. Regression of \( Y = \) miles per gallon (mpg) \( X_1 = \) versus weight (wt) and \blue{\textbf{engine shape (V-shaped or straight)}}
+First consider mtcars dataset. Regression of \( Y = \) miles per gallon (mpg) \( X_1 = \) versus weight (wt) and \blue{\emph{engine shape (V-shaped or straight)}}
 \begin{itemize}
 	\item Since engine shape is a qualitative predictor with \( C = 2 \) classes, we only need 1 indicator variable to represent it, say
 	\[
@@ -2082,7 +2081,7 @@ and form the design matrix with \( X_1, X_2 \) and \( X_3 \)
 		1 & x_{n1} & 0 & 1  \\
 	\end{bmatrix}
 \]
-Since we have \( X_3 = 1-X_4 \) so this design matrix has \red{\textbf{perfect multicollinearity}}, because column 1 (intercept) = column 3 + column 4. Hence, it is essential that we create only 1 indicator variable for each quantitative variable.
+Since we have \( X_3 = 1-X_4 \) so this design matrix has \red{\emph{perfect multicollinearity}}, because column 1 (intercept) = column 3 + column 4. Hence, it is essential that we create only 1 indicator variable for each quantitative variable.
 
 Let's take a closer look at the regression function:
 \[
@@ -2096,7 +2095,7 @@ while if \( X_2 \) = 1, then we have
 \[
 	\expectCond{Y}{X_1,X_2 = 1} = (\beta_0 + \beta_2) + \beta_1 X_1
 \]
-so the two regression functions have the same slope \( \beta_1 \) but different intercepts. The coefficient \( \beta_2 \) represents \blue{\textbf{the difference in slopes}} at all level of \( x_1 \) (weight).
+so the two regression functions have the same slope \( \beta_1 \) but different intercepts. The coefficient \( \beta_2 \) represents \blue{\emph{the difference in slopes}} at all level of \( x_1 \) (weight).
 <<fuel21, echo=FALSE>>=
 mtcars <- mtcars |> mutate(vs = factor(vs)) 
 m1 <- lm(mpg ~ wt + vs, data = mtcars)
@@ -2223,7 +2222,7 @@ and the regression function is
 \[
 	y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \beta_3 x_{i3} + \beta_4 x_{i4} + \epsilon_i
 \]
-The class of the qualitative predictor corresponding to all indicator being 0 is called as the \blue{\textbf{base}} or \blue{\textbf{reference}} level. For example, it is \( M_4 \) in that example, so \( \beta_2,\beta_3,\beta_4 \) corresponds to the differences in the intercept of the other types with the base level.
+The class of the qualitative predictor corresponding to all indicator being 0 is called as the \blue{\emph{base}} or \blue{\emph{reference}} level. For example, it is \( M_4 \) in that example, so \( \beta_2,\beta_3,\beta_4 \) corresponds to the differences in the intercept of the other types with the base level.
 \begin{figure*}[H]
 	\centering
 	\includegraphics{multi-class qualitative predictor.png}
@@ -2422,7 +2421,7 @@ summary(m1) |> broom::tidy()
 
 \subsection{Estimable linear combination}
 \begin{itemize}
-	\item Although different constraints lead to different estimates of \( \symbf{\beta} \), there exists a class of linear combinations of \( \symbf{\beta} \) that are uniquely determined, which we call them to be \green{\textbf{estimable}}
+	\item Although different constraints lead to different estimates of \( \symbf{\beta} \), there exists a class of linear combinations of \( \symbf{\beta} \) that are uniquely determined, which we call them to be \green{\emph{estimable}}
 	\item We will use the following result without proving it.
 \end{itemize}
 \begin{mybox}
@@ -2510,7 +2509,7 @@ anova(lm(Taps ~ Dose, data = caffeine)) |> broom::tidy()
 \subsection{Estimating contrasts}
 Recall, any contrast has the form \( c = \sum_{i} c_i \alpha_i \) with \( \sum_{i} c_i = 0 \); this implies \( \sum_{i} c_i \mu_i = \sum_{i} c_i \alpha_i + \mu \mleft( \sum_{i} c_i \mright) = \sum_{i} c_i \mu_i \).
 
-Since contrasts are estimable, an \blue{\textbf{unbiased}} estimator for it is \( \hat{c} = \sum_{i} c_i \hat{\alpha}_i \) regardless of the constraints we impose to obtain \( \hat{\alpha}_i \).
+Since contrasts are estimable, an \blue{\emph{unbiased}} estimator for it is \( \hat{c} = \sum_{i} c_i \hat{\alpha}_i \) regardless of the constraints we impose to obtain \( \hat{\alpha}_i \).
 \begin{itemize}
 	\item Under sum constraint: \( \sum_{i=1}^{t} n_i \hat{\alpha}_i = 0 \)
 	\[
@@ -2606,7 +2605,7 @@ theme_classic() +
 
 \section{Block designs}
 \begin{itemize}
-	\item In an experiment, a \textbf{block} is a group of experimental units (EU) such that EUs in the same block are more homogeneous with each other than EUs in different blocks.
+	\item In an experiment, a \emph{block} is a group of experimental units (EU) such that EUs in the same block are more homogeneous with each other than EUs in different blocks.
 	\item Hence, it is desirable to eliminate possible ``block effects'' that can be confounded with treatment effects.
 \end{itemize}
 An example:
@@ -2616,7 +2615,7 @@ An example:
 \end{itemize}
 \subsection{Randomised complete block design (RCBD)}
 \begin{itemize}
-	\item Randomisation is carried out \red{\textbf{within}} each block.
+	\item Randomisation is carried out \red{\emph{within}} each block.
 	\item The design is complete if all the factor levels are assigned to the experimental units within each block.
 \end{itemize}
 \begin{table}[H]
@@ -2720,7 +2719,7 @@ With these constraints, we can get unique estimates for parameters \( \symbf{\be
 for \( i, \geq 2 \).
 
 \subsection{Estimable linear combination}
-Regardless of the constraints, \green{\textbf{estimable linear combination}} of \( \symbf{\beta} \) are linear combination of the row vectors of \( \symbf{X} \).
+Regardless of the constraints, \green{\emph{estimable linear combination}} of \( \symbf{\beta} \) are linear combination of the row vectors of \( \symbf{X} \).
 \begin{mybox}
 	In the main effect model, a linear combination is estimable if it has the form \(  c \mu + \sum_{i=1}^{a} c_i \alpha_i +\sum_{j=1}^{b} d_j \beta_j \) with \( c = \sum_{i=1}^{a} = \sum_{j=1}^{b} \)
 \end{mybox}
@@ -2762,7 +2761,7 @@ Regardless of the constraints, \green{\textbf{estimable linear combination}} of 
 
 \( \SSE = \SST - \SSF_A - \SSF_B = \sum_{i=1}^{a} \sum_{j=1}^{b} (y_{ij} - y_{\bullet\bullet})^{2} - \SSF_A - \SSF_B \) 
 
-Due to the \purple{balance design}, these sum of squares are \blue{\textbf{NOT}} dependent upon the order of A and B in the model.
+Due to the \purple{balance design}, these sum of squares are \blue{\emph{NOT}} dependent upon the order of A and B in the model.
 
 \subsection{Estimable parameters}
 For estimable parameters, the standard error of the corresponding estimator is obtained in a similar way as in the one-way ANOVA model using the law of variance and covariance.
@@ -2787,7 +2786,7 @@ so the standard error is \( \sqrt{2}\hat{\sigma} / \sqrt{b} \) where \( \hat{\si
 \section{Factorial designs}
 \subsection{Randomised complete factorial designs}
 \begin{itemize}
-	\item A complete factorial experiment include \green{\textbf{all possible factor-level combinations}} in the design.
+	\item A complete factorial experiment include \green{\emph{all possible factor-level combinations}} in the design.
 	\item All the factor-level combinations are \blue{randomly assigned} to experiment units.
 	\begin{itemize}
 		\item Pros: useful for evaluating joint factor effects (interactions),
@@ -2897,10 +2896,10 @@ Let's assume \( a = 3,b = 2 \) and \( k = 2 \). Then the matrix form is
 	%\\[10pt]
 \]
 \begin{itemize}
-	\item \textbf{X} can be partitioned into 4 parts,
+	\item \emph{X} can be partitioned into 4 parts,
 	\[
 		\symbf{X} = \begin{bmatrix}
-			\textbf{1} & \symbf{X}_A & \symbf{X}_B & \symbf{X}_{AB} \\
+			\emph{1} & \symbf{X}_A & \symbf{X}_B & \symbf{X}_{AB} \\
 		\end{bmatrix},
 	\]
 	each column of the first three parts can be written as a linear combination of the columns in the last part.
@@ -2924,7 +2923,7 @@ Let's assume \( a = 3,b = 2 \) and \( k = 2 \). Then the matrix form is
 \subsection{Estimable linear combinations}
 Recall a linear combination of \( \symbf{\beta} \) is estimable if and only if \purple{it equals a linear combination of row vectors of \( \symbf{X} \)}.
 \begin{itemize}
-	\item There is \blue{\textbf{NO}} estimable combination that only involves \( \alpha \)'s or \( \beta \)'s alone.
+	\item There is \blue{\emph{NO}} estimable combination that only involves \( \alpha \)'s or \( \beta \)'s alone.
 	\begin{itemize}
 		\item No main effect, \eg \( \alpha_1 - \alpha_2 \) is estimable.
 	\end{itemize}
@@ -2967,7 +2966,7 @@ and the estimate for the interaction effect is
 	\end{tblr}
 \end{table}
 
-Due to the \purple{balance design}, these sum of squares are \blue{\textbf{NOT}} dependent upon the order of A and B.
+Due to the \purple{balance design}, these sum of squares are \blue{\emph{NOT}} dependent upon the order of A and B.
 
 \subsection{Testing interaction}
 We first want to test whether all the interactions are significant:
@@ -3084,8 +3083,8 @@ tapply(dat$dress, list(dat$sex,dat$breed), mean)
 \section{Nested design}
 \subsection{Nested factors}
 \begin{itemize}
-	\item In the previous block designs and factorial designs, every level of A appears in every level of B. This is an example of what we called \blue{\textbf{crossed factors}}
-	\item Another common design is the \gold{\textbf{nested design}}, where every level of one factor (B) is combined with (``nested inside'') \textit{only one level} of another factor (A) in the design.
+	\item In the previous block designs and factorial designs, every level of A appears in every level of B. This is an example of what we called \blue{\emph{crossed factors}}
+	\item Another common design is the \gold{\emph{nested design}}, where every level of one factor (B) is combined with (``nested inside'') \textit{only one level} of another factor (A) in the design.
 	\begin{itemize}
 		\item {\small The levels of B have a different meaning in one level of A than in another}
 	\end{itemize}
@@ -3271,7 +3270,7 @@ Note that the main effects \( \alpha_i - \alpha_{i^\prime} \) is not estimable.
 		\item Such factor is often called to have a \red{fixed effect} on the response.
 		\item The above linear model mostly focuses on analysing possible difference of \purple{mean} responses among those specific levels.
 	\end{itemize}
-	\item In contrast, a factor is called to have a \blue{random effect} if the levels are meant to be \green{\textbf{representative}} of a general population of possible levels.
+	\item In contrast, a factor is called to have a \blue{random effect} if the levels are meant to be \green{\emph{representative}} of a general population of possible levels.
 \end{itemize}
 
 \subsection{Example 1}
@@ -3324,7 +3323,7 @@ ggplot(interview_dat, aes(Officer, Score, group = Officer, fill=Officer)) +
 		\item These levels are random samples from a population and the number of levels can be increasing.
 	\end{itemize}
 	\item The outcomes \blue{between} different clusters are considered independent, but the outcomes \red{within} the same cluster are \gold{not independent}.
-	\item Furthermore, while there seems to be an overall increasing trend between the reaction time versus Days, the trend is \textbf{\green{not homogenous}} among clusters.
+	\item Furthermore, while there seems to be an overall increasing trend between the reaction time versus Days, the trend is \emph{\green{not homogenous}} among clusters.
 \end{itemize}
 \newpage
 <<sleepstudy1, echo=FALSE, fig.dim=c(5,4)>>=
@@ -3374,7 +3373,7 @@ where for the \( i \)th factor-level combination/cluster,
 	\item \( \symbf{X} \) is a \( n \times p \) design matrix of fixed effects, and \( \symbf{\beta} \) is a \( p \times 1 \) vector of \blue{fixed} parameters (shared among all levels).
 	\item \( \symbf{Z} \) is a \( n \times q \) design matrix of random effects, and \( \symbf{u} \) is a \( q \times 1 \) \gold{random} vector of all the level-specific coefficients.
 	\item \( \symbf{\epsilon} \) is a \( n \times 1 \) vector of random noises
-	\item The distribution assumption implies \( \symbf{u} \overset{\text{iid}}{\sim} \multinormal{q}{\textbf{0}}{\symbf{G}} \), \( \epsilon \sim \multinormal{q}{\textbf{0}}{\symbf{R}} \), with \( \symbf{G} \) and \( \symbf{R} \) being \( q \times q \) and \( n \times n \) covariance matrices, and \( \symbf{u} \) and \( \symbf{\epsilon} \) are independent.
+	\item The distribution assumption implies \( \symbf{u} \overset{\text{iid}}{\sim} \multinormal{q}{\emph{0}}{\symbf{G}} \), \( \epsilon \sim \multinormal{q}{\emph{0}}{\symbf{R}} \), with \( \symbf{G} \) and \( \symbf{R} \) being \( q \times q \) and \( n \times n \) covariance matrices, and \( \symbf{u} \) and \( \symbf{\epsilon} \) are independent.
 	\item As a result,
 	\[
 		\expect{\symbf{y}} = \symbf{X \beta},\ \var(\symbf{y}) = \var(\symbf{Zu} + \symbf{\epsilon}) = \symbf{ZG} \symbf{Z}^{\top} + \symbf{R} \coloneqq \symbf{V}
@@ -3382,7 +3381,7 @@ where for the \( i \)th factor-level combination/cluster,
 	\item By the property of the multivariate normal distribution, this model is equivalent to a \gold{hierarchical linear model}
 	\begin{align*}
 		\symbf{y} \mid \symbf{u} &\sim \gaussian{\symbf{X \beta} + \symbf{Zu}}{\symbf{R}} \\
-		\symbf{u} &\sim \gaussian{\textbf{0}}{\symbf{G}}.
+		\symbf{u} &\sim \gaussian{\emph{0}}{\symbf{G}}.
 	\end{align*}
 \end{itemize}
 
@@ -3430,10 +3429,10 @@ Note there are only three parameters in this model \( \mu,\sigma^{2}_a \) and \(
 The covariance \( \var(y) \) has a \texttt{block diagonal} with a symmetric compound block.
 \[
 	\symbf{V} = \begin{bmatrix}
-		\symbf{\Sigma} & \textbf{0} & \cdots & \textbf{0}  \\
-		\textbf{0} & \symbf{\Sigma} & \cdots & \textbf{0}  \\
+		\symbf{\Sigma} & \emph{0} & \cdots & \emph{0}  \\
+		\emph{0} & \symbf{\Sigma} & \cdots & \emph{0}  \\
 		\vdots & \vdots & \ddots & \vdots  \\
-		\textbf{0} & \textbf{0} & \cdots & \symbf{\Sigma}  \\
+		\emph{0} & \emph{0} & \cdots & \symbf{\Sigma}  \\
 	\end{bmatrix}
 	= \sigma^{2}_{a} \symbf{Z}\symbf{Z}^{\top} + \sigma^{2} \symbf{I}_{20},
 	\symbf{\Sigma} = \begin{bmatrix}
@@ -3509,8 +3508,8 @@ In the matrix form \( \symbf{y} = \symbf{X}\symbf{\beta} + \symbf{Z}\symbf{u} + 
 We assume \( b_j \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_b} \) and \( c_{ij} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}_{ab}} \) and \green{\( b_j \) and \( c_{ij} \) are independent with each other}. As a result, the covariance matrix \( \symbf{G} \) of random-effect \( \symbf{u} \) has a \red{block diagonal} structure.
 \[
 	\symbf{G} = \begin{bmatrix}
-		\sigma^{2}_b \symbf{I}_3 & \textbf{0}_{2\times4}  \\
-		\textbf{0}_{4\times2} & \sigma^{2}_{ab} \symbf{I}_6  \\
+		\sigma^{2}_b \symbf{I}_3 & \emph{0}_{2\times4}  \\
+		\emph{0}_{4\times2} & \sigma^{2}_{ab} \symbf{I}_6  \\
 	\end{bmatrix}
 \]
 We also assume \( \epsilon_{ijk} \overset{\text{iid}}{\sim} \gaussian{0}{\sigma^{2}} \), \ie \( \symbf{R} = \var(\epsilon) = \sigma^{2}\symbf{I}_8 \).
@@ -3588,7 +3587,7 @@ The model become \( y_{it} = \beta_0 + \beta_1 t + u_{i1} + u_{i2}t + e_{it} \)
 	\item Hence, we need to form the likelihood based on the \blue{marginal distribution} of \( \symbf{y} \) , i.e the one that is marginalling the random effect \( \symbf{u} \).
 \end{itemize}
 
-\subsection{Estimating \texorpdfstring{\( \symbf{\beta} \)}{beta} when \texorpdfstring{\( \symbf{V} \)}{\textbf{V}} is known}
+\subsection{Estimating \texorpdfstring{\( \symbf{\beta} \)}{beta} when \texorpdfstring{\( \symbf{V} \)}{\emph{V}} is known}
 Based on the previous model, we have \( \symbf{y} \sim \gaussian{\symbf{X}\symbf{\beta}}{\symbf{V}} \), so the marginal log-likelihood is
 \[
 	\ell(\symbf{\beta},\symbf{G},\symbf{R}) = -\frac{1}{2} \mleft\{ \log\abs{\symbf{V}} + (\symbf{y} - \symbf{X}\symbf{\beta})^{\top} \symbf{V}^{-1} (\symbf{y}-\symbf{X}\symbf{\beta}) \mright\} + c
@@ -3629,7 +3628,7 @@ i.e \( \symbf{X}^{\top} \symbf{V}^{-1} \symbf{X} \hat{\symbf{\beta}} = \symbf{X}
 	\item \red{Restricted maximum likelihood estimation (REML)}: Instead of maximising the log likelihood for \( \symbf{y} \) data , we maximize the log likelihood of \( \symbf{Ky} \), where \( \symbf{K} \) is a full-rank matrix such that \( \blue{\symbf{KX} = 0} \).
 	\begin{itemize}
 		\item Hence \( \expect{\symbf{Ky}} = \expect{\symbf{Ky\beta}} = 0 \) and \( \var(\symbf{Ky}) = \symbf{KVK}^{\top} \).
-		\item \( \symbf{Ky} \sim \gaussian{\textbf{0}}{\symbf{KVK}^{\top}} \) and the log-likelihood function based on \( \symbf{Ky} \) would not depend on \( \symbf{\beta} \).
+		\item \( \symbf{Ky} \sim \gaussian{\emph{0}}{\symbf{KVK}^{\top}} \) and the log-likelihood function based on \( \symbf{Ky} \) would not depend on \( \symbf{\beta} \).
 	\end{itemize}
 \end{itemize}
 \[
@@ -3831,7 +3830,7 @@ c(logLik(fit_sleep_randomintercept), logLik(fit_sleep_randomslope), logLik(fit_s
 Recall the hierarchical form of the LMM,
 \begin{align*}
 	\symbf{y} \mid \symbf{u} &\sim \gaussian{\symbf{X \beta} + \symbf{Zu}}{\symbf{R}} \\
-	\symbf{u} &\sim \gaussian{\textbf{0}}{\symbf{G}}.
+	\symbf{u} &\sim \gaussian{\emph{0}}{\symbf{G}}.
 \end{align*}
 It can be proved that the conditional distribution
 \[

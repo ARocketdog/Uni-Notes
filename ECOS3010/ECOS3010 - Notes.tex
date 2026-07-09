@@ -13,7 +13,7 @@
 %font
 \setmainfont{KpLight}[SmallCapsFeatures={Letters=SmallCaps},Numbers=Lowercase]
 \setsansfont{Gillius ADF}
-\setmonofont{DroidSansMono}
+\setmonofont{DroidSansMono}[Scale=MatchLowercase]
 \setmathfont{KpMath-Light.otf}[math-style=ISO,bold-style=TeX,StylisticSet={1,2,3,4},CharacterVariant={2,3,6}]
 
 \renewcommand{\familydefault}{\rmdefault}
@@ -96,7 +96,7 @@ Based on the course materials by A/Prof Stella Huangfu
 	\end{itemize}
 	\begin{itemize}
 		\item Three assumptions about an individual's utility
-		\begin{enumerate}[label=\textbf{\arabic*.}]
+		\begin{enumerate}[label=\emph{\arabic*.}]
 			\item Utility is increasing with the consumption.
 		\begin{marginfigure}
 			\centering
@@ -188,7 +188,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item No record-keeping or credit.
 	\end{itemize}
 	\item Each individual's consumption: \( c_1 = y, c_2 = 0. \) (Goods are non-storable!)
-	\item Utility is low: both the future generations and the initial old are \textbf{worse off} than \textbf{almost} any other feasible consumption bundle.
+	\item Utility is low: both the future generations and the initial old are \emph{worse off} than \emph{almost} any other feasible consumption bundle.
 	\end{itemize}
 	\begin{marginfigure}
 		\centering
@@ -202,14 +202,14 @@ Based on the course materials by A/Prof Stella Huangfu
 \section{Decentralised Solutions: a Monetary Equilibrium}
 	\begin{itemize}
 		\item How can the economy achieve a better allocation than the autarkic allocation?
-		\item One way to allow some trading opportunities is to introduce \textbf{money}.
+		\item One way to allow some trading opportunities is to introduce \emph{money}.
 		\item Fiat money:
 		\begin{itemize}
 			\item produced by the government (almost) costlessly; \item cannot be counterfeited;
 			\item portable;
 			\item storable.
 		\end{itemize}
-		\item \textbf{A monetary equilibrium} is a competitive equilibrium in which there is a \textbf{valued} supply of fiat money.\@ that is, the fiat money can be traded for consumption good.
+		\item \emph{A monetary equilibrium} is a competitive equilibrium in which there is a \emph{valued} supply of fiat money.\@ that is, the fiat money can be traded for consumption good.
 		\item For fiat money to have value, 2 conditions must be satisfied.
 		\begin{itemize}
 			\item supply of money must be limited.
@@ -329,7 +329,7 @@ Based on the course materials by A/Prof Stella Huangfu
 	\end{itemize}
 \section{A Growing Economy}
 	\begin{itemize}
-		\item So far we have learned that the introduction of money opens up trade opportunities and monetary equilibrium coincides with the golden rule allocation. We have assumed \textbf{a constant money supply} and \textbf{a constant population}.
+		\item So far we have learned that the introduction of money opens up trade opportunities and monetary equilibrium coincides with the golden rule allocation. We have assumed \emph{a constant money supply} and \emph{a constant population}.
 		\item Suppose that \( N_t = nN_{t-1} \) where \( n > 1 \). How does a growing population affect the golden rule allocation and the monetary equilibrium?
 		\item Golden rule allocation: the planner maximises an individual's utility subject to the resource constraint
 		\[
@@ -417,7 +417,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\[
 			M_t - M_{t-1} = M_t - \frac{M_t}{z} = \left( 1-\frac{1}{z} \right) M_t
 		\]
-		\item New money is introduced into the economy by means of \textit{lump-sum} transfers to each \textbf{old} individual in every period \( t \) worth \( a_t \) units of consumption goods.
+		\item New money is introduced into the economy by means of \textit{lump-sum} transfers to each \emph{old} individual in every period \( t \) worth \( a_t \) units of consumption goods.
 		\item To find the value of \( a_t \) in aggregate the government budget constraint is:
 		\[
 			N_{t-1}a_t = \left( 1-\frac{1}{z} \right) v_t M_t
@@ -447,7 +447,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\[
 		v_t M_t = N_t (y-c_{1,t}) \rightarrow v_t = \frac{N_t (y-c_{1,t})}{M_t}
 		\]
-		\item As usual, we focus on stationary allocations. \textbf{Assume for now that the population is constant.}
+		\item As usual, we focus on stationary allocations. \emph{Assume for now that the population is constant.}
 		\item The value of money is then
 		\[
 			v_t = \frac{N (y-c_1)}{M_t}.
@@ -460,7 +460,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\[
 			\frac{p_{t+1}}{p_t} = \frac{\frac{1}{v_{t+1}}}{\frac{1}{v_t}} = \frac{v_t}{v_{t+1}} = z.
 		\]
-		\item When money supply is growing at a rate z, the price level increases at a rate \( z \). \textbf{Quantity Theory of Money!}
+		\item When money supply is growing at a rate z, the price level increases at a rate \( z \). \emph{Quantity Theory of Money!}
 		\item An individual's budget constraint simplifies to
 		\[
 			c_1 + zc_2 \leq y + za
@@ -491,7 +491,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\[
 			a = \frac{\left( 1 - \frac{1}{z}\right) v_t M_t}{N} = \frac{\left( 1 - \frac{1}{z}\right) \frac{N (y-c_1)}{M_t} M_t}{N} = \left( 1 - \frac{1}{z} \right) (y - c_1^*).
 		\]
-		\item In a monetary equilibrium, \( (c_1^*,c_2^*) \) maximises an individual utility subject to the lifetime budget constraint is \textbf{satisfied} in every period.
+		\item In a monetary equilibrium, \( (c_1^*,c_2^*) \) maximises an individual utility subject to the lifetime budget constraint is \emph{satisfied} in every period.
 		\item An example: if \( u(c_1,c_2) = c_1c_2, \) an individual
 		\[
 			\max_{c_1,c_2} c_1c_2 \quad \text{ subject to } c_1 + zc_2 \leq y + za
@@ -628,12 +628,12 @@ Based on the course materials by A/Prof Stella Huangfu
 	\begin{itemize}
 		\item So far, we have shown that when money supply grows at a rate \( z \) with \( z > 1 \), the allocation in a monetary equilibrium generally differs from the golden rule allocation.
 		\item Inflation reduces individuals incentives to hold money and adversely affects transactions using money. As a result, inflation may reduce output and welfare.
-		\item In our model, the optimal growth rate of money supply is \textbf{always} \( z = 1 \), no matter the population is constant or growing. That is, \textbf{a constant money supply is the best policy}.
+		\item In our model, the optimal growth rate of money supply is \emph{always} \( z = 1 \), no matter the population is constant or growing. That is, \emph{a constant money supply is the best policy}.
 	\end{itemize}
 \section{A Growing Money Supply: New Money to Finance Government Purchases}
 \subsection{A Monetary Equilibrium}
 	\begin{itemize}
-		\item Government needs to create revenue to finance various types of expenditures. The use of money creation as a revenue device is called \textbf{``seigniorage''}
+		\item Government needs to create revenue to finance various types of expenditures. The use of money creation as a revenue device is called \emph{``seigniorage''}
 		\item We focus on stationary allocations and a constant population.
 		\item Suppose that money supply grows at a constant rate \( z: M_t = zM_{t-1} \)
 		\begin{itemize}
@@ -662,7 +662,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			\[
 				c_1 + \frac{v_t}{v_{t+1}} c_2 \leq y.
 			\]
-			\item Notice that in this model, \textbf{individuals do not receive government transfers}.
+			\item Notice that in this model, \emph{individuals do not receive government transfers}.
 		\end{itemize}
 		\item Money's rate of return \( \frac{v_{t+1}}{v_t} \):
 		\begin{itemize}
@@ -740,7 +740,7 @@ Based on the course materials by A/Prof Stella Huangfu
 	\begin{itemize}
 		\item Creating new money is one way to finance government purchases \( \rightarrow \) effectively an inflation tax. As we have shown, inflation leads to the monetary equilibrium allocation at point \( B \), which is inferior to the golden rule allocation at point \( A \).
 		\item Given the need for the government to raise revenue, are there other ways to raise revenue and make the golden rule allocation attainable?
-		\item Consider a \textbf{lump-sum tax}. Suppose that the government collects a  tax of \( \tau \) goods from each old individual in every period.
+		\item Consider a \emph{lump-sum tax}. Suppose that the government collects a  tax of \( \tau \) goods from each old individual in every period.
 		\item Monetary equilibrium:
 		\begin{itemize}
 			\item first-period budget constraint
@@ -853,7 +853,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			G = \left( 1-\frac{1}{z} \right) v_t M_t = \left( 1-\frac{1}{z} \right) N(y - c_1),
 		\]
 		may or may not increase as \( z \) increases. The exact relationship between the seigniorage revenue \( G \) and the growth rate of money supply \( z \) depends on the utility function of individuals and anything else that affects the demand for money.
-		\item The general shape of \( G \) as a function of \( z \) \textbf{resembles} the Laffer curve:
+		\item The general shape of \( G \) as a function of \( z \) \emph{resembles} the Laffer curve:
 			\begin{itemize}
 				\item at low growth rates of money supply, a higher growth rate leads to a higher level of seigniorage;
 				\item at high growth rates of money supply, a higher growth rate leads to a lower level of seigniorage;
@@ -882,7 +882,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item Cross country evidence on the relationship between inflation and output.
 		\item We develop a theory to rationalise the empirical observations?
 		\begin{itemize}
-			\item \textbf{Unanticipated} changes in money supply. In previous sections, we consider \textbf{anticipated} increases in money supply.
+			\item \emph{Unanticipated} changes in money supply. In previous sections, we consider \emph{anticipated} increases in money supply.
 			\item How do unanticipated fluctuations in money supply affect output?
 			\item Can the government exploit such a relationship?
 		\end{itemize}
@@ -897,12 +897,12 @@ Based on the course materials by A/Prof Stella Huangfu
 	\end{itemize}
 \subsection{Cross-country Comparisons}
 	\begin{itemize}
-		\item The Phillips curve is a \textbf{time series} correlation between inflation and unemployment in different periods of the same country.
-		\item If we compare across countries, inflation rates are on average higher in countries with lower average real GDP growth rates. Note: its a \textbf{cross-section} comparison here.
+		\item The Phillips curve is a \emph{time series} correlation between inflation and unemployment in different periods of the same country.
+		\item If we compare across countries, inflation rates are on average higher in countries with lower average real GDP growth rates. Note: its a \emph{cross-section} comparison here.
 		\item How can there exist seemingly contradictory correlations
 		\begin{itemize}
-			\item Time series of the same country: \textbf{-ve} correlation between inflation and unemployment, that is, \textbf{+ve} correlation between inflation and output.
-			Cross-country comparisons: \textbf{-ve} correlation between inflation and output.
+			\item Time series of the same country: \emph{-ve} correlation between inflation and unemployment, that is, \emph{+ve} correlation between inflation and output.
+			Cross-country comparisons: \emph{-ve} correlation between inflation and output.
 		\end{itemize}
 	\end{itemize}
 \section{The Lucas Model}
@@ -921,7 +921,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			\item Money supply grows at a rate \( z_t \) in period \( t , M_t = z_t M_{t-1} \). The new money is distributed to each old person as a lump-sum transfer in
 				every period t worth at units of the consumption good.
 		\end{itemize}
-		\item Money supply grows at a rate \( z_t \) in period \( t \), \( M_t = z_t M_{t-1} \). The new money is distributed to each \textbf{old} person as a lump-sum transfer in every period t worth at units of the consumption good.
+		\item Money supply grows at a rate \( z_t \) in period \( t \), \( M_t = z_t M_{t-1} \). The new money is distributed to each \emph{old} person as a lump-sum transfer in every period t worth at units of the consumption good.
 		\[
 			a_t = \left( 1 - \frac{1}{z_t} \right) \frac{v_t M_t}{N}
 		\]
@@ -942,7 +942,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item A reinterpretation of an individual's problem.
 		\begin{itemize}
 			\item \( y \): individuals are endowed when young with y units of time (instead of goods): think of \( y \) as 24 hours;
-			\item \( c_1 \): consumption of \textbf{leisure} (instead of consumption of goods); \( y - c_1 \) is spent working;
+			\item \( c_1 \): consumption of \emph{leisure} (instead of consumption of goods); \( y - c_1 \) is spent working;
 			\item \( c_2 \): consumption of goods;
 			\item \( I = y - c_1 \): labour supply by the individual when young; \( l_t^i = l(p_t^i) \): the choice of labour by an individual born in period \( t \) for a given price of goods, \( p_t^i \) on island \( i \);
 			\item production function: 1 unit of \( l \) can be used to produce 1 unit of the consumption goods
@@ -964,7 +964,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item In our model, the young are endowed with time and the old are endowed with nothing.
 		\item In period \( t \), a young individual on island \( i \)
 		\begin{itemize}
-			\item chooses between \textbf{working} \( l_t^i \) and \textbf{leisure} \( c_{1,t}^i \)
+			\item chooses between \emph{working} \( l_t^i \) and \emph{leisure} \( c_{1,t}^i \)
 			\[
 				c_{1,t}^i + l_t^i \leq y,
 			\]
@@ -991,7 +991,7 @@ Based on the course materials by A/Prof Stella Huangfu
 				\item Substitution effect: work more because working is more profitable.
 				\item Income effect: work less because the higher return from labour means higher income and less need to work.
 			\end{itemize}
-			\item We are assuming that the substitution effect of an increase in price \textbf{dominates} the income effect.
+			\item We are assuming that the substitution effect of an increase in price \emph{dominates} the income effect.
 		\end{itemize}
 	\end{itemize}
 \subsection{Nonrandom Inflation}
@@ -1013,7 +1013,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\end{gather}
 		Claim: \( p_t^A > p_t^B \) -- the price level is higher on the island with less young individual.\\
 		Why? By contradiction. If \( p_t^A \leq p_t^B \) then the rate of return to labour is lower on island A which implies that \( l_t^A \leq l_t^B \). However, from \zref{E:3.1} and \zref{E:3.2}, \( l_t^A \leq l_t^B \) implies that \( p_t^A > p_t^B \), which is a contradiction to the assumption of \( p_t^A \leq p_t^B \). So it is only possible that \( p_t^A > p_t^B \).
-		\item We find that the price of goods is high on the island with relatively \textbf{less} young individuals and is low on the island with relatively \textbf{more} young individuals.
+		\item We find that the price of goods is high on the island with relatively \emph{less} young individuals and is low on the island with relatively \emph{more} young individuals.
 		\begin{itemize}
 			\item Intuition: when there are less young people, there are less people supplying labour to produce the good. With the same number of old individuals, the demand for goods is relatively high on the island with less young individuals. Therefore, the price is high on the island with less young individuals.
 			\item Further implication: since we know that \( p_t^A > p_t^B \) (and \textit{all else equal}), the rate of return to labour is high on island \( A \), young individuals work more on island \( A \) with less young individuals. That is, \( l_t^A > l_t^B \).
@@ -1038,13 +1038,13 @@ Based on the course materials by A/Prof Stella Huangfu
 			\frac{v_{t+1}^{\,j}}{v_t^i} = \frac{p_t^i}{p_{t+1}^{\,j}} = \frac{\frac{M_t/2}{N^i l_t^i}}{\frac{M_{t+1} / 2}{N^j l_{t+1}^{\,j}}} = \frac{N^j l_{t+1}^{\,j}}{N^i l_t^i} \frac{M_t}{M_{t+1}}
 		\]
 		is not affected by the level of money supply. Therefore, a permanent increase in money supply does not affect employment and output in this economy.
-		\item Money is \textbf{neutral} in this economy: a permanent change in \( M \) does not affect the real economic variables.
+		\item Money is \emph{neutral} in this economy: a permanent change in \( M \) does not affect the real economic variables.
 		\item What if there is a permanent increase in \( z \)? Now the rate of return to labour is
 		\[
 		\frac{v_{t+1}^{\,j}}{v_t^i} = \frac{p_t^i}{p_{t+1}^{\,j}} = \frac{\frac{M_t/2}{N^i l_t^i}}{\frac{M_{t+1} / 2}{N^j l_{t+1}^{\,j}}} = \frac{N^j l_{t+1}^{\,j}}{N^i l_t^i} \frac{M_t}{M_{t+1}} = \frac{N^j l_{t+1}^{\,j}}{N^i l_t^i} \frac{1}{z}
 		\]
 		An increase in \( z \) lowers the rate of return to labour, which discourages working because the money earned from labour is now taxed by the government through inflation. Lower \( l_t^i \) leads to lower output.
-		\item Money is \textbf{not superneutral} in this economy: a permanent change in \( z \) affects the real economic variables.
+		\item Money is \emph{not superneutral} in this economy: a permanent change in \( z \) affects the real economic variables.
 		\item We can construct a graph plotting output as a function of \( z \).
 	\end{itemize}
 	\begin{figure}[H]
@@ -1066,7 +1066,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			&= 2M_{t-1} &\quad&\text{with probability }1-\theta \quad(z_t = 2)
 		\end{alignat*}
 		The realisation of \( z_t \) is kept secrete from the young until the end of period \( t \).\\
-		Can the young still infer the current money supply? \textbf{Maybe not}.
+		Can the young still infer the current money supply? \emph{Maybe not}.
 		\item As before, we will focus on how the young's labour supply decisions depend on monetary policy.
 		\item Again, using the equation that determines the price level on island \( i \),
 		\[
@@ -1155,7 +1155,7 @@ Based on the course materials by A/Prof Stella Huangfu
 				\item When monetary policy changes from random to nonrandom, the labour supply decisions by the young change as well.
 			\end{itemize}
 		\end{itemize}
-		\item A correlation between variables that is the result of equilibrium interactions of an economy can be called a \textbf{reduced-form} correlation.
+		\item A correlation between variables that is the result of equilibrium interactions of an economy can be called a \emph{reduced-form} correlation.
 		\begin{itemize}
 			\item In our example, it is the correlation between inflation and output.
 		\end{itemize}
@@ -1251,7 +1251,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			e_t = \frac{v_t^a}{v_t^b} = \frac{\frac{N_t^a \left( y^a - c_{1,t}^a \right)}{M_t^a}}{\frac{N_t^b \left( y^b - c_{1,t}^b \right)}{M_t^b}} = \frac{N_t^a \left( y^a - c_{1,t}^a \right)}{N_t^b \left( y^b - c_{1,t}^b \right)} \frac{M_t^b}{M_t^a}
 		\]
 		The exchange rate \( e_t \) depends on the relative values of the demand for money and the supply of money in the two countries.
-		\item Growth rates of population: \( (n^a, n^b) \)  and growth rates of money supply: \( (z^a, z^b) \) -- we consider \textbf{constant growth rates of money supply} in this section. Suppose that we focus on stationary allocations. We have
+		\item Growth rates of population: \( (n^a, n^b) \)  and growth rates of money supply: \( (z^a, z^b) \) -- we consider \emph{constant growth rates of money supply} in this section. Suppose that we focus on stationary allocations. We have
 		\begin{gather*}
 			\frac{v_{t+1}^a}{v_t^a} = \frac{\frac{N_{t+1}^a \left( y^a - c_1^a \right)}{M_{t+1}^a}}{\frac{N_t^a \left( y^a - c_1^a \right)}{M_t^a}} = \frac{N_{t+1}^a}{N_t^a}\frac{M_t^a}{M_{t+1}^a} = \frac{n^a}{z^a}, \\
 			\frac{v_{t+1}^b}{v_t^b} = \frac{\frac{N_{t+1}^b \left( y^b - c_1^b \right)}{M_{t+1}^b}}{\frac{N_t^b \left( y^b - c_1^b \right)}{M_t^b}} = \frac{N_{t+1}^b}{N_t^b}\frac{M_t^b}{M_{t+1}^b} = \frac{n^b}{z^b}.
@@ -1268,12 +1268,12 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item Population growth: the greater the growth rate of country \( a \)'s population relative to country \( b \)'s, the greater the growth rate of the exchange rate.
 		\begin{itemize}
 			\item Greater growth of population in one country \( \rightarrow \) higher demand for the country's money \( \rightarrow \) the value of the country's money increases \( \rightarrow \) the country's money appreciates over time.
-			\item In general, any factor that contributes to increase in the \textbf{demand} for a country's money will drive up the value of the country's money.
+			\item In general, any factor that contributes to increase in the \emph{demand} for a country's money will drive up the value of the country's money.
 		\end{itemize}
 		\item Money growth: the greater the growth rate of country \( a \)'s money supply relative to country \( b \)'s, the lower the growth rate of the exchange rate.
 		\begin{itemize}
 			\item Greater growth of money in one country \( \rightarrow \) higher demand for the country's money \( \rightarrow \) the value of the country's money decreases \( \rightarrow \) the country's money depreciates over time.
-			\item In general, any factor that contributes to increase in the \textbf{supply} for a country's money will drive up the value of the country's money.
+			\item In general, any factor that contributes to increase in the \emph{supply} for a country's money will drive up the value of the country's money.
 		\end{itemize}
 		\item A special case is \( e_{t+1} = e_t \) -- fixed exchange rate.
 	\end{itemize}
@@ -1322,7 +1322,7 @@ Based on the course materials by A/Prof Stella Huangfu
 	\end{itemize}
 \subsection{Exchange Rate Fluctuations}
 	\begin{itemize}
-		\item \textbf{In the absence of the government determination of the exchange rate}, the exchange rate in a unified world economy can be whatever people believe it to be. The exchange rate could fluctuate because these beliefs fluctuate. Exchange rate fluctuations need not be tied to changes in real economic conditions.
+		\item \emph{In the absence of the government determination of the exchange rate}, the exchange rate in a unified world economy can be whatever people believe it to be. The exchange rate could fluctuate because these beliefs fluctuate. Exchange rate fluctuations need not be tied to changes in real economic conditions.
 		\item Before 1971, the U.S. dollar is pegged to gold at 35 dollars per ounce of gold (the Bretton Woods System). In 1971, the U.S. abandoned the effort to control exchange rates. Afterwards, the world has seen tremendous volatility in exchange rates.
 	\end{itemize}
 	\begin{figure}[H]\centering
@@ -1421,12 +1421,12 @@ Based on the course materials by A/Prof Stella Huangfu
 	\end{itemize}
 \subsection{Cooperative Stabilisation}
 	\begin{itemize}
-		\item If we take a cue from the monetary organisation of national economies, what determines the exchange rate between two different bills in a \textbf{single} national economy?
+		\item If we take a cue from the monetary organisation of national economies, what determines the exchange rate between two different bills in a \emph{single} national economy?
 		\begin{itemize}
 			\item The government tells us the exchange rate by printing the denomination on each bill.
 			\item The government also stands ready to exchange the bills at that rate.
 		\end{itemize}
-		\item For the \textbf{world} economy, if the two governments stand ready to exchange their currencies at some given rate, can they determine the exchange rate?
+		\item For the \emph{world} economy, if the two governments stand ready to exchange their currencies at some given rate, can they determine the exchange rate?
 		We rarely see countries cooperatively fix the exchange rate.
 		\begin{itemize}
 			\item European Economic Community (now the European Union) had tremendous difficulties in maintaining fixed exchange rates.
@@ -1482,7 +1482,7 @@ Based on the course materials by A/Prof Stella Huangfu
 \subsection{Cooperative Stabilisation}
 	\begin{itemize}
 		\item Now suppose that every member of the initial old of both countries decides to cut their balances of country \( a \) money in half. Each member of the initial old turns in \$2 to the monetary authority of country \( a \) to acquire \pounds1.
-		\item \textbf{Cooperative stabilisation}: if monetary authority of country \( b \) agrees to cooperate by printing the amount of its currency demanded. At the end of currency exchange, the stock of dollars is \$400 and the stock of pounds is \pounds800.
+		\item \emph{Cooperative stabilisation}: if monetary authority of country \( b \) agrees to cooperate by printing the amount of its currency demanded. At the end of currency exchange, the stock of dollars is \$400 and the stock of pounds is \pounds800.
 		\begin{itemize}
 			\item The value of country \( b \) money is
 			\begin{align*}
@@ -1508,12 +1508,12 @@ Based on the course materials by A/Prof Stella Huangfu
 			\item An increase in one country's money supply reduces the value of both currencies.
 			\item This is mainly because without foreign currency controls, two currencies are perfect substitutes.
 		\end{itemize}
-		\item If one country's government wants to inflate to collect seigniorage, \textbf{both} countries's citizens are taxed. If both governments wish to inflate to collect seigniorage, a large inflation of the world's money stock will result.
+		\item If one country's government wants to inflate to collect seigniorage, \emph{both} countries's citizens are taxed. If both governments wish to inflate to collect seigniorage, a large inflation of the world's money stock will result.
 		\item This inflation can be prevented if governments are willing to agree to limit their own growth rates of money supply. This can be difficult if some countries rely on seigniorage far more than others.
 	\end{itemize}
 \subsection{Unilateral Defence of the Exchange Rate}
 	\begin{itemize}
-		\item \textbf{Unilateral defense}: if country \( b \) refuses to print money to accommodate the demand for its currency, country \( a \) has to attempt a unilateral defense of the exchange rate. To do this, country \( a \) government must raise tax revenue to provide all of the country \( b \) currency demanded.
+		\item \emph{Unilateral defense}: if country \( b \) refuses to print money to accommodate the demand for its currency, country \( a \) has to attempt a unilateral defense of the exchange rate. To do this, country \( a \) government must raise tax revenue to provide all of the country \( b \) currency demanded.
 		\begin{itemize}
 			\item Total amount of pounds needed by country \( a \) government:
 			\[
@@ -1666,7 +1666,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			\item at time \( t+1 \), \( xk_t \) units of consumption goods can be produced with \( k_t \) units of capital; x is a constant;
 			\item capital fully depreciates after production.
 		\end{itemize}
-		\item Back to our basic OLG model, \textbf{suppose that there is no money}. Instead, technology allows the young to save in the form of capital. The old can use capital to produce consumption goods. In addition,
+		\item Back to our basic OLG model, \emph{suppose that there is no money}. Instead, technology allows the young to save in the form of capital. The old can use capital to produce consumption goods. In addition,
 		\begin{itemize}
 			\item each inital old is endowed with \( k_0 \) units of capital;
 			\item population is growing at a constant rate, \( n, N_t = nN_{t-1} \).
@@ -1732,7 +1732,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			\item lenders: endowed with y units of goods when young and nothing when old.
 		\end{itemize}
 		\item In each generation, half of the people are borrowers and the rest half are lenders.
-		\item To begin with, suppose that private debt is the only asset in the economy. \textbf{There is neither money nor capital.}
+		\item To begin with, suppose that private debt is the only asset in the economy. \emph{There is neither money nor capital.}
 		\item For a lender,
 		\begin{itemize}
 			\item the first-period budget constraint is
@@ -1845,7 +1845,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			\item The marginal product of capital is \( x \).
 			\item The rate of return on loans is \( r^* \).
 		\end{itemize}
-		\item How should \textbf{lenders} choose between capital and private loans?
+		\item How should \emph{lenders} choose between capital and private loans?
 		\begin{itemize}
 			\item What would happen if \( x > r^* \) ?
 			\item What would happen if \( x < r^* \) ?
@@ -1859,8 +1859,8 @@ Based on the course materials by A/Prof Stella Huangfu
 		\[
 			f'(k) = r
 		\]
-		\item Suppose that there are many assets available to individuals. Without any uncertainty about returns and any government restrictions (\textbf{perfect substitutes}), the rate of return on these assets must be identical for people to hold all available assets simultaneously.
-		\item We refer to this as the principle of ``\textbf{rate-of-return equality}''.
+		\item Suppose that there are many assets available to individuals. Without any uncertainty about returns and any government restrictions (\emph{perfect substitutes}), the rate of return on these assets must be identical for people to hold all available assets simultaneously.
+		\item We refer to this as the principle of ``\emph{rate-of-return equality}''.
 	\end{itemize}
 \section{Coexistence of Money and Other Assets}
 	\begin{itemize}
@@ -1869,7 +1869,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			\frac{n}{z} = r = z
 		\]
 		Here \(n\) is the growth rate of population and \(z\) is the growth rate of money supply; so \(n/z\) is the rate of return on money.
-		\item \textbf{If all assets are perfect substitutes}, then rate-of-return equality holds for all assets to coexist. In this case, how does money interact with other assets?
+		\item \emph{If all assets are perfect substitutes}, then rate-of-return equality holds for all assets to coexist. In this case, how does money interact with other assets?
 	\end{itemize}
 \subsection{The Tobin Effect}
 	\begin{itemize}
@@ -1893,12 +1893,12 @@ Based on the course materials by A/Prof Stella Huangfu
 	\end{marginfigure}
 	\begin{itemize}
 		\item When \( z \) increases, \( n/z \) decreases and \( k^* \) increases.
-		\item The substitution of capital for money in reaction to an increase in inflation, described by Tobin (1965), is called the ``\textbf{Tobin effect}''.
+		\item The substitution of capital for money in reaction to an increase in inflation, described by Tobin (1965), is called the ``\emph{Tobin effect}''.
 		\item Does the Tobin effect suggest that an increase in \( z \) could help to increase output? In our model, the output in period \( t \) is
 		\[
 			GDP_t = N_ty + N_{t-1}f(k_{t-1}).
 		\]
-		If we live in a world \textbf{where money and capital are perfect substitutes, an increase in} \(z\) \textbf{would raise }\(k\) \textbf{and hence output}. Should the policy maker use \(z\) as a tool to raise output?
+		If we live in a world \emph{where money and capital are perfect substitutes, an increase in} \(z\) \emph{would raise }\(k\) \emph{and hence output}. Should the policy maker use \(z\) as a tool to raise output?
 		\begin{itemize}
 			\item Output \( \neq \) Welfare.
 			\item The Tobin effect is not large in the real world.
@@ -1935,12 +1935,12 @@ Based on the course materials by A/Prof Stella Huangfu
 	\end{figure}
 \section{When Money and Other Assets are not Perfect Substitutes}
 	\begin{itemize}
-		\item In the real world, fiat money and other assets \textbf{are not perfect substitutes}. In particular, the rate of return on money is generally lower than the rate of return on other assets. What are the effects of anticipated inflation on interest rate, capital and output?
+		\item In the real world, fiat money and other assets \emph{are not perfect substitutes}. In particular, the rate of return on money is generally lower than the rate of return on other assets. What are the effects of anticipated inflation on interest rate, capital and output?
 		\item This raises an obvious question: why would money still be valued? We postpone this question for later sections. For now, consider a simple argument: legal restriction. Each young is required by law to acquire money worth a fixed number of goods \( q^* \)
 		\item Nominal interest rate and real interest rate.
 		\begin{itemize}
-			\item \textbf{Nominal} interest rates: the number of \textbf{dollars} paid in interest for each dollar lent.
-			\item \textbf{Real} interest rates: the number of \textbf{goods} paid in interest for each good lent.
+			\item \emph{Nominal} interest rates: the number of \emph{dollars} paid in interest for each dollar lent.
+			\item \emph{Real} interest rates: the number of \emph{goods} paid in interest for each good lent.
 			\item Nominal interest rates are the ones cited by financial intermediaries and the press.
 			\item In times of inflation, nominal intrest rates do not reflect the real rate of return.
 			\item Let \( R_t \) and \( r_t \) denoate the nominal interest rate and the real interest rate. Let \( p_t \) denote the price of a good.
@@ -1957,12 +1957,12 @@ Based on the course materials by A/Prof Stella Huangfu
 		\begin{center}
 			net nominal interest rate = net real interest rate + net inflation rate.
 		\end{center}
-		\item \textbf{Anticipated inflation and the nominal interest rate:} the predicted full adjustment of the nominal interest rate to anticipated inflation is called the ``\textit{Fisher effect}'' - named after Irving Fisher
+		\item \emph{Anticipated inflation and the nominal interest rate:} the predicted full adjustment of the nominal interest rate to anticipated inflation is called the ``\textit{Fisher effect}'' - named after Irving Fisher
 		\item Consider a model with moneym capital and private debt. Suppose that the marginal product of capital is \( x \). The rate-of-return equality implies that
 		\[
 			x = r_t = R_t\frac{p_t}{p_{t+1}}
 		\]
-		Note that here money is held by people \textbf{because of the legal restriction. The rate-of-return equality applies to capital and private debt}. As the rate of return on money is \( p_t/p_{t+1} = n/z \), we have
+		Note that here money is held by people \emph{because of the legal restriction. The rate-of-return equality applies to capital and private debt}. As the rate of return on money is \( p_t/p_{t+1} = n/z \), we have
 		\[
 			x = R_t\frac{n}{z} \quad \text{or} \quad R_t=x\frac{z}{n}
 		\]
@@ -1977,7 +1977,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			The real interest rate is always a constant \( x \) by the rate-of-return equality. An increases in inflation will only affect the nominal interest ratem but not the real interest rate. The key assumption is a constant marginal product of capital.
 			\item What if capital exhibits a diminishing marginal product?
 		\end{itemize}
-		\item \textbf{Anticipated inflation and the real interest rate:} an exception to the Fisher effect could occur \textbf{if money, private debt, and capital are subsitutes and capital has a diminshing marginal product.}
+		\item \emph{Anticipated inflation and the real interest rate:} an exception to the Fisher effect could occur \emph{if money, private debt, and capital are subsitutes and capital has a diminshing marginal product.}
 		In this case,
 		\begin{itemize}
 			\item an increase in the inflation rate leads to an increase in capital - the Tobin effect;
@@ -1989,7 +1989,7 @@ Based on the course materials by A/Prof Stella Huangfu
 	\begin{itemize}
 		\item So far, we have assumed that all assets pay a rate of return that is known with complete certainty. What would happen to rate-of-return equality if instead one asset has a random rate of return?
 		\begin{itemize}
-			\item For example: there is some positive probability that a loan will not be repaid by the borrower. If the marginal product of capital is a constant \( x \), then capital and private debt are \textbf{not} perfect substitutes.
+			\item For example: there is some positive probability that a loan will not be repaid by the borrower. If the marginal product of capital is a constant \( x \), then capital and private debt are \emph{not} perfect substitutes.
 		\end{itemize}
 		\item If people do not care about risk (are ``risk neutral''), then the rate-of-return equality still holds on average. Suppose that an asset pays return \( r_1,r_2,\dots, r_n \) with probabilities \( \pi_1,\pi_2,\dots,\pi_n, \)respectively. The expected rate of return on this asset can be calculated as
 		\[
@@ -2040,7 +2040,7 @@ Based on the course materials by A/Prof Stella Huangfu
 \section{A Model of Illiquidity}
 	\begin{itemize}
 	\item We develop a model based on Freeman (1985) to capture the essential distinctions between liquid and illiquid assets. The model is consistent with the following observations:
-		\begin{enumerate}[label=\textbf{\arabic*.}]
+		\begin{enumerate}[label=\emph{\arabic*.}]
 			\item money and capital are both valued;
 			\item the rate of return of capital exceeds that of money;
 			\item money is exchanged more often than capital.
@@ -2098,7 +2098,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\end{align*}
 		\item The frontier of the budget set would be a plane in a three-dimensional space. The optimal \( c_{1,t}^*,c_{2,t+1}^*,c_{3,t+2}^* \) combination would be located where an indifference curve is tangent to this plane.
 		\item Some observations from the model:
-		\begin{enumerate}[label=\textbf{\arabic*.}]
+		\begin{enumerate}[label=\emph{\arabic*.}]
 			\item money and capital are both valued -- money is used to finance the second-period consumption while capital is used to finance the third-period consumption;
 			\item the rate of return of capital exceeds that of money -- the rate of return on capital is \( X \), which is greater that the rate of return of money \( n^2 \);
 			\begin{itemize}
@@ -2150,7 +2150,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item In terms of welfare, all future generations benefit. Only the initial middle-aged are worse off (money loses value as people abandon it).
 	\end{itemize}
 \section{Summary}
-	This section focuses on models where money and other assets are \textbf{not} perfect substitutes.
+	This section focuses on models where money and other assets are \emph{not} perfect substitutes.
 	\begin{itemize}
 		\item In the model of illiquidity, money serves as the liquid asset and capital serves as the illiquid asset. Money earns a lower rate of return, but is exchanged more frequently.
 		\item If some people can issue private IOUs, financial intermediaries naturally emerge to take advantage of the rate-of-return differences in money and capital. These intermediaries provide a service by correcting the mismatch of maturities between liquid money and illiquid capital.
@@ -2187,7 +2187,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			\item Early consumer: with 0.5 probability, the young becomes a type 1, who consumes in the second period of life.
 			\item Late consumer: with 0.5 probability, the young becomes a type 2, who consumes in the third period of life.
 		\end{itemize}
-		\item No one knows his type when young. Everyone learns his type in the second period of life. \textbf{An individual's type is not observed by anyone else, including banks.}
+		\item No one knows his type when young. Everyone learns his type in the second period of life. \emph{An individual's type is not observed by anyone else, including banks.}
 		\item Individuals have access to two assets: storage and capital
 		\begin{itemize}
 			\item Storage: the gross rate of return is 1 over one period.
@@ -2204,15 +2204,15 @@ Based on the course materials by A/Prof Stella Huangfu
 			\begin{tabular}{|l|l|l|}
 			\hline
 			Effective rates of return on: & One Period 							  & Two Periods      \\ \hline
-			Storage                       & \textbf{1} 							  & 1                \\ \hline
-			Capital                       &  \( v^k-\theta \) (early liquidation) & \textbf{\( X \)} \\ \hline
+			Storage                       & \emph{1} 							  & 1                \\ \hline
+			Capital                       &  \( v^k-\theta \) (early liquidation) & \emph{\( X \)} \\ \hline
 			\end{tabular}
 		\end{table}
 		\item This structure of returns ensures that \( v^k-\theta <1 \)
-		\item \textbf{Individuals do not know their type at the time he chooses his asset.} How should individuals select assets to save for future consumption?
+		\item \emph{Individuals do not know their type at the time he chooses his asset.} How should individuals select assets to save for future consumption?
 		\begin{itemize}
-			\item Storage: offers a \textbf{better} one-period return, but \textbf{worse} two-periods return.
-			\item Capital: offers a \textbf{worse} one-period return, but \textbf{better} two-periods return.
+			\item Storage: offers a \emph{better} one-period return, but \emph{worse} two-periods return.
+			\item Capital: offers a \emph{worse} one-period return, but \emph{better} two-periods return.
 		\end{itemize}
 		\item Suppose that there exist banks. Banks know that in each generation, half of its people will be of each type. If all individuals deposit their endowments at the bank, the bank can invest half of its deposits \( Ny/2 \) in storage and half in capital. A bank can offer the rate of return on deposits
 		\begin{itemize}
@@ -2229,10 +2229,10 @@ Based on the course materials by A/Prof Stella Huangfu
 	\end{itemize}
 \section{Bank Runs}
 	\begin{itemize}
-		\item Suppose you are a type-2 consumer and now you hear a \textbf{rumor} that every other type 2 is going to pretend to be type 1 in order to withdraw his deposits from the bank. Would you rush to the bank and try to withdraw early?
+		\item Suppose you are a type-2 consumer and now you hear a \emph{rumor} that every other type 2 is going to pretend to be type 1 in order to withdraw his deposits from the bank. Would you rush to the bank and try to withdraw early?
 		\begin{itemize}
 			\item The bank has \( Ny/2 \) in storage which allows the bank to payoff \( N/2 \) people. Each withdraws \( y \) units of goods.
-			\item If you do not withdraw and a large number of type 2 withdraw early, the bank has to sell some of its capital to meet the demand. For every 1 unit of capital sold, the bank receives \( v^k-\theta \) goods. Therefore, the total capital stock \( Nt/2 \) can be sold to pay off \( Ny \left( v^k-\theta \right)/2 \). Given that \( v^k-\theta<1 \), \textbf{the bank cannot pay off all type 2 people.} An honest type 2 may get nothing if everyone else withdraws early and he does not!
+			\item If you do not withdraw and a large number of type 2 withdraw early, the bank has to sell some of its capital to meet the demand. For every 1 unit of capital sold, the bank receives \( v^k-\theta \) goods. Therefore, the total capital stock \( Nt/2 \) can be sold to pay off \( Ny \left( v^k-\theta \right)/2 \). Given that \( v^k-\theta<1 \), \emph{the bank cannot pay off all type 2 people.} An honest type 2 may get nothing if everyone else withdraws early and he does not!
 			\item If every type 2 believes that all others will rush to the bank to withdraw early, he will also rush to the bank to withdraw early.
 			\item In this way, the bank would not be able to meet all its obligations and a bank run occurs.
 		\end{itemize}
@@ -2250,7 +2250,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			\item If the bank follows such a policy, it will never be required to sell its capital at a loss.
 			\item It follows that if a bank has the right to suspend withdrawals, it may never actually need to do so because depositors will no longer panic.
 			\item An example: during the bank panics of 1893 and 1907, banks in the U.S. restricted convertibility of deposits into currency.
-			\item This policy may not work well if the number of type 1 people is \textbf{random}.
+			\item This policy may not work well if the number of type 1 people is \emph{random}.
 		\end{itemize}
 	\end{itemize}
 \subsection{Government Deposit Insurance}
@@ -2259,7 +2259,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item Government deposit insurance: the government can help prevent bank runs by guaranteeing type 2 people that they will receive their promised return even if the bank becomes insolvent.
 		\begin{itemize}
 			\item How can the government back up its guarantee? By taxing the endowment of the currently young generation.
-			\item \textbf{If the government guarantee is believed by all people}, no type 2 would want to withdraw early. There will be no bank runs. In this case, the government will never have to use its power of taxation.
+			\item \emph{If the government guarantee is believed by all people}, no type 2 would want to withdraw early. There will be no bank runs. In this case, the government will never have to use its power of taxation.
 			\item The government guarantee prevents bank runs costlessly.
 			\item The government may need to tax people to provide deposit insurance if
 			\begin{itemize}
@@ -2367,7 +2367,7 @@ Based on the course materials by A/Prof Stella Huangfu
 			\item Depositors will care about only return.
 			\item Therefore, banks have an incentive to offer high return to attract depositors.
 			\item High return is generally associated with high risk.
-			\item A \textbf{moral hazard} problem of insurance.
+			\item A \emph{moral hazard} problem of insurance.
 		\end{itemize}
 	\end{itemize}
 \section{Importance of Capital Requirement}
@@ -2377,7 +2377,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\begin{itemize}
 			\item Capital requirement provides a cushion to absorb asset losses before depositors or the insurer of the deposits suffers any losses.
 		\end{itemize}
-		\item For example, the US government increased the core capital requirements from 3 percent of total assets to \textbf{8} percent in 1989;
+		\item For example, the US government increased the core capital requirements from 3 percent of total assets to \emph{8} percent in 1989;
 	\end{itemize}
 \section{Summary}
 	In this section, we
@@ -2403,7 +2403,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item There are two islands: island 1 and island 2.
 		\item On each island, \( N \) (a large number) of two-period lived individuals are born in each period. In the first period, each island has \( N \) initial old who live only in the first period.
 		\item Each individual is endowed with \( y \) units of a perishable consumption good when young and nothing when old.
-		\item Each individual wants to consume \textbf{only when old}.
+		\item Each individual wants to consume \emph{only when old}.
 		\item When born, each individual faces a risk that he will spend the second period of life on the other island. Each young is notified whether he will be relocated or not at the beginning the second period of life. For a young individual,
 		\begin{itemize}
 			\item With probability \( \pi \), he will be relocated to the foreign island.
@@ -2540,7 +2540,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\end{alignat*}
 		\item Key features of the model with banks:
 		\begin{itemize}
-			\item important assumption -- banks \textbf{can costlessly} distinguish a mover from a non-mover;
+			\item important assumption -- banks \emph{can costlessly} distinguish a mover from a non-mover;
 			\item bank contract -- deposit contract distinguish between movers and non-movers;
 			\item role of banks -- banks provide liquidity insurance for depositors.
 		\end{itemize}
@@ -2604,9 +2604,9 @@ Based on the course materials by A/Prof Stella Huangfu
 			\[
 				\frac{1}{z} = x
 			\]
-			which is also labelled as the \textbf{Friedman rule}.
+			which is also labelled as the \emph{Friedman rule}.
 		\end{itemize}
-		\item In general, the choice of the monetary policy that achieves full risk sharing \textbf{is not} the policy that achieves the most effcient allocation: it benefits the initial old.
+		\item In general, the choice of the monetary policy that achieves full risk sharing \emph{is not} the policy that achieves the most effcient allocation: it benefits the initial old.
 		\item The monetary policy that maximizes welfare for all future generations is the one that keeps the money supply constant. The intuition follows from the OLG model of money.
 		\begin{itemize}
 			\item But the allocation associated with constant money supply may not achieve full risk sharing.
@@ -2632,7 +2632,7 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item Comparing an economy with a certain \( \pi \) and an economy with a random \( \pi \), we know that
 		\begin{itemize}
 			\item The bank will hold a larger amount of money in the uncertain environment. The reserve-to-deposit ratio is higher when \( \pi \) is random.
-			\item Since capital offers a higher rate of return, the bank \textbf{will not choose} the amount of money to insure against the worst possible shock.
+			\item Since capital offers a higher rate of return, the bank \emph{will not choose} the amount of money to insure against the worst possible shock.
 			\item The marginal condition balances the value of the insurance against uncertain demand with the opportunity cost of holding low-return money instead of high-return capital.
 			\item With some probability, the bank's money holding could be too small to meet the realized liquidity demand. In case that the worst possible shock (highest demand for liquidity) is realised, the bank may not have enough cash reserve to meet the demand.
 		\end{itemize}

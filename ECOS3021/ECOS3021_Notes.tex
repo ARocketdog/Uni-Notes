@@ -11,7 +11,7 @@
 
 %font
 \setmainfont{KpLight}[SmallCapsFeatures={Letters=SmallCaps},Numbers=Lowercase]
-\setsansfont{Gillius ADF}
+\setsansfont{Gillius ADF}[Scale=MatchLowercase]
 \setmonofont{DroidSansMono}
 \setmathfont{KpMath-Light.otf}[math-style=ISO,bold-style=TeX,StylisticSet={1,2,3,4},CharacterVariant={2,3,6}]
 
@@ -28,7 +28,7 @@
 \frontmatter
 
 \chapter{Abstract}
-Lecture Notes for \textsc{ecos3021}, taken in Semester 2, 2022. Tutorials are in a separate document.
+Lecture Notes for ECOS2021, taken in Semester 2, 2022. Tutorials are in a separate document.
 
 \chapter{Acknowledgements}
 Based on the lectures by Dr James Graham
@@ -204,9 +204,9 @@ Based on the lectures by Dr James Graham
 	\begin{itemize}
 		\item Several methods for ``valuing'' or ``pricing'' an asset:
 		\begin{itemize}
-			\item \textbf{\textcolor{myblue}{Discounted Cashflow Valuation}}: present value of the expected cash flows of an asset
-			\item \textbf{Relative Valuation}: estimate value from price/value of similar or comparable assets
-			\item \textbf{Contingent Claim (Option) Valuation}: positive payoff if underlying value is higher than some ``strike price'' (e.g. a startup either starts to make money or its fixed assets are liquidated)
+			\item \emph{\textcolor{myblue}{Discounted Cashflow Valuation}}: present value of the expected cash flows of an asset
+			\item \emph{Relative Valuation}: estimate value from price/value of similar or comparable assets
+			\item \emph{Contingent Claim (Option) Valuation}: positive payoff if underlying value is higher than some ``strike price'' (e.g. a startup either starts to make money or its fixed assets are liquidated)
 		\end{itemize}
 	\end{itemize}
 \subsection{Asset Prices as Discounted Cash Flows}
@@ -247,7 +247,7 @@ Based on the lectures by Dr James Graham
 		\item \textcolor{myblue}{Acyclical:} if deviations from trend for each variable are not correlated
 	\end{itemize}
 \subsection{Time Series (Cyclical) Relations}
-	\begin{enumerate}[label=\textbf{\arabic*.}]
+	\begin{enumerate}[label=\emph{\arabic*.}]
 		\item \textcolor{myblue}{Correlation} (or, co-movement)
 		\begin{itemize}
 			\item Measure the degree of\textcolor{myblue}{contemporaneous} synchronisation between any two variables
@@ -263,7 +263,7 @@ Based on the lectures by Dr James Graham
 		\end{itemize}
 	\end{enumerate}
 \subsection{Time Series Properties}
-	\begin{enumerate}[label=\textbf{\arabic*.}, resume]
+	\begin{enumerate}[label=\emph{\arabic*.}, resume]
 		\item \textcolor{myblue}{Variability} (a.k.a. volatility)
 		\begin{itemize}
 			\item Measures the amplitude of deviations from a trend or mean
@@ -292,7 +292,7 @@ Based on the lectures by Dr James Graham
 		\item Compute summary statistics from detrended data (i.e. cyclical components)
 	\end{itemize}
 	Summary Statistics
-	\begin{enumerate}[label=\textbf{\arabic*.}]
+	\begin{enumerate}[label=\emph{\arabic*.}]
 		\item For individual variables/time series, computeq:
 		\begin{itemize}
 			\item Mean (e.g. mean growth rate)
@@ -329,13 +329,13 @@ Based on the lectures by Dr James Graham
 		\item Inspired by Robert Lucas (1977), Kydland and Prescott (1982) aimed to study growth and fluctuations in a single model framework asking the following question:
 		\item ``Can business cycle fluctuations occur as a natural consequence of the \textcolor{myblue}{competitive economy} where agents make \textcolor{myblue}{optimal inter-temporal resource allocation decisions} in response to\textcolor{myblue}{stochastic shifts} in technology and preferences?''
 		\begin{itemize}
-			\item If the answer is \textbf{No} (as most economists at the time believed):
+			\item If the answer is \emph{No} (as most economists at the time believed):
 			\begin{itemize}
 				\item Market co-ordination failure
 				\item Large welfare losses from market outcomes
 				\item Role for active macroeconomic stabilization policy (e.g. Keynesian stimulus)
 			\end{itemize}
-			\item If answer is \textbf{Yes} (as RBC economists believed):
+			\item If answer is \emph{Yes} (as RBC economists believed):
 			\begin{itemize}
 				\item Business cycles are ``efficient''
 				\item Negligible welfare costs from market outcomes
@@ -360,7 +360,7 @@ Based on the lectures by Dr James Graham
 		\end{itemize}
 	\end{itemize}
 \section{Intra-Temporal Households in the RBC Model}
-	\textbf{Choice between Work and Leisure}
+\subsection{Choice between Work and Leisure}
 	\begin{itemize}
 		\item Households must decide how much to work (in order to earn income) and how much leisure to enjoy.
 		\item The more a household works, the more income they have to spend, but the less leisure time they can enjoy (there are only so many hours in a day!)
@@ -526,7 +526,7 @@ Based on the lectures by Dr James Graham
 	\end{itemize}
 \chapter{Inter-Temporal Choice and the Business Cycle}\label{sec:3}
 \section{Simple Inter-Temporal Households in the RBC Model}\label{sec:3.1}
-	\textbf{Choice between Consumption and Saving}
+\subsection{Choice between Consumption and Saving}
 	\begin{itemize}
 		\item Households must decide how much to consume today, how much to save, and how much to consume tomorrow
 		\item Because savings earn interest (\textcolor{myblue}{returns}), the more resources that are saved today, the more resources are available for consumption in the future
@@ -893,8 +893,7 @@ Based on the lectures by Dr James Graham
 			E_t(r_t)^{} \approx E_t(r_t^n) - E_t^{}(\pi_{t+1}) = r_t^n - E_t^{}(\pi_{t+1}^{})
 		\]
 	\end{itemize}
-	\begin{figure}
-		\centering\sidecaption{Return of Money in Selected Countries\label{fig:4.2}}
+	\begin{figure*}
 		\begin{tikzpicture}[baseline, scale=0.8]
 			\begin{axis}[
 				title = {US},
@@ -1043,7 +1042,8 @@ Based on the lectures by Dr James Graham
 				\addplot [black, no markers] coordinates {(1960-01-01,0) (2022-04-01,0)};
 			\end{axis}
 		\end{tikzpicture}
-	\end{figure}
+		\caption{Return of Money in Selected Countries\label{fig:4.2}}
+	\end{figure*}
 \section{Money and Inflation}
 \subsection{The Rate of Return on Money}
 	\begin{itemize}
@@ -1055,7 +1055,7 @@ Based on the lectures by Dr James Graham
 				r_{m,t}^{} - r_{m,t}^n - E_t^{}(\pi_{t+1}^{})
 			\end{align*}
 		\end{itemize}
-			\item \textbf{The return on money falls as expected inflation rises}
+			\item \emph{The return on money falls as expected inflation rises}
 			\item So why do people hold money when its return is much lower than other assets?
 		\begin{itemize}
 			\item Convenience: money has a role as a \textcolor{myblue}{medium of exchange} (i.e. used for trading goods and services)
@@ -1093,7 +1093,8 @@ Based on the lectures by Dr James Graham
 		\end{itemize}
 	\end{itemize}
 	\begin{figure}[H]
-	\centering\sidecaption{Inflation and Money Growth (USA)\label{fig:4.3}}
+	\centering
+	\sidecaption{Inflation and Money Growth (USA)\label{fig:4.3}}
 	\begin{tikzpicture}
 		\begin{axis}[
 			axis on top,
@@ -1160,14 +1161,14 @@ Based on the lectures by Dr James Graham
 		\]
 		\item The Quantity Theory then states:
 		\begin{itemize}
-			\item Assumption (1) \( \Delta \ln Y_t \) is independent of \( \Delta \ln P_t, \Delta \ln M_t, \Delta \ln V_t \) (i.e. neo-classical assumption of \textbf{\textcolor{myblue}{monetary neutrality}})
+			\item Assumption (1) \( \Delta \ln Y_t \) is independent of \( \Delta \ln P_t, \Delta \ln M_t, \Delta \ln V_t \) (i.e. neo-classical assumption of \emph{\textcolor{myblue}{monetary neutrality}})
 			\item Assumption (2) \( \Delta \ln V_t = 0 \)
 		\[
 			\Rightarrow \Delta \ln P_t = \Delta \ln M_t - \Delta \ln Y_t
 		\]
 		\end{itemize}		
 	\end{itemize}
-	\begin{enumerate}[label=\textbf{\arabic*.}]
+	\begin{enumerate}[label=\emph{\arabic*.}]
 		\item Why assume \( Y \) is independent of \( M,P,V \)?
 		\begin{itemize}
 			\item Neo-Classical theory argues only real factors matter for Y (e.g. technology)
@@ -1185,7 +1186,7 @@ Based on the lectures by Dr James Graham
 	\begin{itemize}
 		\item This might be true if financial institutions and technologies change slowly over time
 	\end{itemize}
-	\begin{enumerate}[label=\textbf{\arabic*.}]
+	\begin{enumerate}[label=\emph{\arabic*.}]
 		\item \( Y \) is independent of \( M,P,V \)? \textcolor{myred}{NO!}
 		\begin{itemize}
 			\item Much evidence shows that \( Y \) is clearly not independent of \( M \)
@@ -1193,7 +1194,7 @@ Based on the lectures by Dr James Graham
 			\begin{itemize}
 				\item E.g.: Great Depression of the 1930s; large disinflations of the 1980s/1990s
 			\end{itemize}
-			\item Why? Temporary \textbf{nominal price rigidities} mean M affects Y in short run
+			\item Why? Temporary \emph{nominal price rigidities} mean M affects Y in short run
 			\begin{itemize}
 				\item If P is \textcolor{myblue}{sticky} in the short run, then variation in M will affect Y
 			\end{itemize}
@@ -1202,8 +1203,8 @@ Based on the lectures by Dr James Graham
 			Y = V \times \underbrace{\frac{M}{P}}_{\substack{\text{Real Money} \\ \text{Supply}}}
 		\]
 	\end{enumerate}
-	\begin{figure}
-		\centering\sidecaption{Growth rate in the US \& Australia\label{fig:4.4}}
+	\begin{figure*}
+		\centering
 		\begin{tikzpicture}[baseline, scale=0.8]
 			\begin{axis}[
 				title = {US},
@@ -1279,7 +1280,8 @@ Based on the lectures by Dr James Graham
 				\addplot [black, no markers] coordinates {(1960-01-01,0) (2022-04-01,0)};
 			\end{axis}
 		\end{tikzpicture}
-	\end{figure}
+	\caption{Growth rate in the US \& Australia\label{fig:4.4}}
+	\end{figure*}
 	\begin{enumerate}[resume]
 		\item Stable velocity of money? \textcolor{myred}{NO!}
 		\begin{itemize}
@@ -1337,7 +1339,7 @@ Based on the lectures by Dr James Graham
 \subsection{Demand and Supply for Money}
 	\begin{itemize}
 		\item We can represent the \textcolor{myblue}{consumption-money optimality condition} as a money demand equation in \( (M_1/P_1,r^n) \)- space
-		\item Suppose the central bank supplies money \textbf{inelastically} with respect to the interest rate
+		\item Suppose the central bank supplies money \emph{inelastically} with respect to the interest rate
 	\end{itemize}
 	\begin{marginfigure}
 		\begin{tikzpicture}[scale=0.4]
@@ -1357,7 +1359,7 @@ Based on the lectures by Dr James Graham
 			\item What happens to consumption \( (C_1, C_2) \)?
 		\end{itemize}
 		\item Note: These assumptions only hold in the \textcolor{myblue}{short run!}
-		\item With sticky prices (i.e. P constant), an increase in the money supply \textbf{decreases} the nominal interest rate
+		\item With sticky prices (i.e. P constant), an increase in the money supply \emph{decreases} the nominal interest rate
 	\end{itemize}
 	\begin{marginfigure}
 		\begin{tikzpicture}[scale=0.4]
@@ -1402,7 +1404,7 @@ Based on the lectures by Dr James Graham
 			\frac{B_2}{P_1} &= Y_1 - C_1 - \frac{M_1}{P_1} \\
 			&= Y_1 - C_1 - \omega C_1 \left( 1 + \frac{1}{r^n} \right)
 		\end{align*}
-		\item Which shows that real bond demand is \textbf{increasing} in the nominal interest rate rn
+		\item Which shows that real bond demand is \emph{increasing} in the nominal interest rate rn
 		\item So households \textcolor{myblue}{adjust their asset portfolio} according to the return on bonds
 		\item Changes in monetary policy affect real \textcolor{myblue}{asset portfolio allocation decisions}
 		\item Household composition of assets varies with the relative return on the assets available
@@ -1434,7 +1436,7 @@ Based on the lectures by Dr James Graham
 \section{Risk Aversion and the Precautionary Savings Motive}
 	\begin{itemize}
 		\item \textcolor{myblue}{Risk aversion:} a tendency to prefer economic outcomes with low uncertainty to those with more uncertainty
-		\item \textcolor{myblue}{Precautionary Savings:} an increase in income uncertainty that leaves expected income unchanged reduces current consumption. But savings increase as a form of self \textbf{\textcolor{myblue}{insurance}} against low income states of the world.
+		\item \textcolor{myblue}{Precautionary Savings:} an increase in income uncertainty that leaves expected income unchanged reduces current consumption. But savings increase as a form of self \emph{\textcolor{myblue}{insurance}} against low income states of the world.
 		\item \textcolor{myblue}{Risk aversion} is a consequence of diminishing marginal utility
 		\begin{itemize}
 			\item For utility function \( u(\cdot) \), then \( u^\prime > 0 \) and \( u^{\prime\prime} < 0 \)
@@ -1445,10 +1447,10 @@ Based on the lectures by Dr James Graham
 		\item \textcolor{myblue}{Precautionary Savings} is a result of marginal utility declining at a decreasing rate:
 		\begin{itemize}
 			\item For utility function \( u(\cdot) \), then \( u{\prime\prime\prime} > 0 \)
-			\item This feature of utility functions/preferences is sometimes called \textbf{prudence}
+			\item This feature of utility functions/preferences is sometimes called \emph{prudence}
 		\end{itemize}
-		\item In this case, an increase in income uncertainty (holding expected income constant) raises expected \textbf{marginal utility}
-		\item This means that the value of \textbf{additional} consumption is higher, which means that households save more in order to consume more in the periods of heightened uncertainty
+		\item In this case, an increase in income uncertainty (holding expected income constant) raises expected \emph{marginal utility}
+		\item This means that the value of \emph{additional} consumption is higher, which means that households save more in order to consume more in the periods of heightened uncertainty
 		\item These additional savings in the face of greater uncertainty are called \textcolor{myblue}{precautionary savings}
 	\end{itemize}
 \section{The Precautionary Savings motive: An Illustrative Model}
@@ -1464,7 +1466,7 @@ Based on the lectures by Dr James Graham
 			u'(C_1) &= u'(C_2) \\
 			\Rightarrow C_1 &= C_2 = \overline{Y}
 		\end{align*}
-		\item Label these consumption choices \( C_1^c \) and \( C_2^c \) for the choices under \textbf{certainty}
+		\item Label these consumption choices \( C_1^c \) and \( C_2^c \) for the choices under \emph{certainty}
 		\item It will be helpful to plot marginal utility as a function of consumption in period 2
 		\item First, plot marginal utility at our consumption choice under certainty \( C_2^c \)
 		\item Note that because \( u^{\prime\prime} < 0 \) and \( u^{\prime\prime\prime} > 0 \), marginal utility is decreasing and convex (i.e. curved out from the origin)
@@ -1478,7 +1480,7 @@ Based on the lectures by Dr James Graham
 		\end{tikzpicture}
 	\end{figure}
 	\begin{itemize}
-		\item Now suppose there are different \textbf{states} of the world
+		\item Now suppose there are different \emph{states} of the world
 		\item These states affect income in period 2, with a chance of a good outcome and a chance of a bad outcome
 		\[	
 			Y_2= 
@@ -1491,7 +1493,7 @@ Based on the lectures by Dr James Graham
 		\[
 			u'(C_1) = E(u'(C_2))
 		\]
-		\item Where \( E(u'(C_2)) \) is the expectation over \textbf{marginal utility} of consumption in period 2
+		\item Where \( E(u'(C_2)) \) is the expectation over \emph{marginal utility} of consumption in period 2
 		\item Note that we can compute this as:
 		\begin{align*}
 			E(u'(C_2)) &= 0.5 \times u'(C_2(good)) + 0.5 \times u'(C_2(bad)) \\
@@ -1566,9 +1568,9 @@ Based on the lectures by Dr James Graham
 	\begin{itemize}
 		\item Point \textcolor{myblue}{(A)} corresponds to marginal utility of the certain consumption \( C_2^c \)
 		\item This is the optimal consumption choice for the certainty case: \( u'(C_1^c) = u'(C_2^c) \)
-		\item Point \textcolor{myblue}{(B)} is the \textbf{expected marginal utility} over consumption in the uncertain case: \( E(u'(C_2)) \)
+		\item Point \textcolor{myblue}{(B)} is the \emph{expected marginal utility} over consumption in the uncertain case: \( E(u'(C_2)) \)
 		\item Note that \( E(u'(C_2)) > u'(C_2^c) = u'(C_1^c) \)
-		\item This means that consumption is \textbf{too low} in period 2 (i.e. marginal utility is too high)
+		\item This means that consumption is \emph{too low} in period 2 (i.e. marginal utility is too high)
 		\item Therefore, the household should consume less in period 1: \( C_1^u < C_1^c \)
 		\item This allows household to save more and so consume more in period 2: \( C_2^u(s) > C_2^c(s) \)
 	\end{itemize}
@@ -1661,14 +1663,14 @@ Based on the lectures by Dr James Graham
 		\end{tikzpicture}
 	\end{figure}
 	\begin{itemize}
-		\item An increase in uncertainty \textbf{increases} the price of assets
+		\item An increase in uncertainty \emph{increases} the price of assets
 		\item This is intuitive:
 		\begin{itemize}
 			\item Greater uncertainty induces precautionary savings which increases demand for assets
 			\item  Higher asset demand is associated with higher asset 
 		\end{itemize}
 		\item Recall that the asset return: \( R = \frac{1}{P_b} \)
-		\item So higher asset prices are associated with \textbf{lower} asset returns
+		\item So higher asset prices are associated with \emph{lower} asset returns
 		\item Do we observe this empirically?
 	\end{itemize}
 	\begin{figure}[H]
@@ -1771,7 +1773,7 @@ Based on the lectures by Dr James Graham
 		\end{itemize}
 		\item Finds that precautionary savings matter much more for young households' asset decisions
 		\item Finds that life-cycle motives matter much more for older households' asset decisions
-		\item Young households start out with low wealth, need to save to build a \textbf{\textcolor{myblue}{precautionary savings buffer}}
+		\item Young households start out with low wealth, need to save to build a \emph{\textcolor{myblue}{precautionary savings buffer}}
 	\end{itemize}
 \chapter[Introduction to Asset Pricing]{Introduction to Asset Pricing: Concepts, Measurement, and a Simple Model}\label{sec:6}
 \section{Definitions and Measurement}
@@ -1788,13 +1790,13 @@ Based on the lectures by Dr James Graham
 			&= \frac{P_t}{P_{t-1}} \cdot \frac{P_{t-1}}{P_{t-2}} \cdots \frac{P_{t-k+1}}{P_{t-k}} \\
 			&= \frac{P_t}{P_{t-k}}
 		\end{align*}
-		\item These multi-period returns are referred to as \textbf{compounded returns}
+		\item These multi-period returns are referred to as \emph{compounded returns}
 		\item Multi-year returns are often annualised in order to easily compare investments in assets over different horizons
 		\item An annualised gross return \( R_t^{ann} (k) \)  is computed via:
 		\[
 			R_t^{ann} (k) = \left[R_t \cdot R_{t-1} \cdots R_{t-k+1}\right]^{\frac{1}{k}} = \Biggl[\prod_{j=0}^{k-1} R_{t-j}\Biggr]^{\frac{1}{k}}
 		\]
-		\item This formula is known as a \textbf{geometric mean}
+		\item This formula is known as a \emph{geometric mean}
 		\item For quick comparisons -- that are less accurate! -- we sometimes use an arithmetic mean as an approximation to the annualised return:
 		\[
 			R_t^{ann} (k) \approx \frac{1}{k} \sum_{k-1}^{j=0} R_{t-j}
@@ -1833,7 +1835,7 @@ Based on the lectures by Dr James Graham
 		\item We will often want to compare returns across different assets
 		\item Consider the gross return on a benchmark asset \( R_t \)
 		\item And consider the gross return \( R_t^i \) on a comparison asset \( i \)
-		\item The \textbf{excess return} of asset \( i \) over the benchmark is:
+		\item The \emph{excess return} of asset \( i \) over the benchmark is:
 		\[
 			R_t^i - R_t = r_t^i - r_t
 		\]
@@ -1932,7 +1934,7 @@ Based on the lectures by Dr James Graham
 		\[
 			C_{t+1}:\quad \beta u'(C_{t+1}) - \lambda_{t+1} = 0
 		\]
-		\item Where there are \textbf{no expectations} because the decision \( C_{t+1} \) is made \textbf{after} the uncertainty in period \( t+1 \) has been resolved
+		\item Where there are \emph{no expectations} because the decision \( C_{t+1} \) is made \emph{after} the uncertainty in period \( t+1 \) has been resolved
 		\item Tidying up the first order conditions:
 		\begin{alignat}{2}
 			C_t:\quad &&\lambda_t &= u'(C_t) \label{eq:6.3}\\
@@ -2091,8 +2093,8 @@ Based on the lectures by Dr James Graham
 	\end{figure}
 \chapter{Asset Prices, Consumption, and the Business Cycle}\label{sec:7}
 \section{Historical Overview of Finance and Asset Pricing}
-	\begin{enumerate}[label=\textbf{\arabic*.}]
-		\item \textbf{Market Efficiency View:}
+	\begin{enumerate}[label=\emph{\arabic*.}]
+		\item \emph{Market Efficiency View:}
 		\begin{itemize}
 			\item Asks ``Are market asset prices set conditional on all available information?''
 			\item Or ``Can you beat the market return without taking on more than market risk?''
@@ -2101,14 +2103,14 @@ Based on the lectures by Dr James Graham
 				\item \small [An] old economist and younger economist [are] walking down the street, and the younger economist says, `Look, there's a hundred-dollar bill,' and the older one says, `Nonsense, if it was there somebody would have picked it up already.'
 			\end{itemize}
 		\end{itemize}
-		\item \textbf{Portfolio Theory:}
+		\item \emph{Portfolio Theory:}
 		\begin{itemize}
 			\item How should we form asset portfolios? (Markowitz, 1952)
 			\item The variance of the return on an asset portfolio is much smaller than the average of the variances of the returns on the individual assets in the portfolio
 			\item So what is the optimal variance of an asset portfolio?
 			\item Something called the \textcolor{myblue}{Mean-Variance Efficient Frontier} can be constructed for a portfolio
 		\end{itemize}
-		\item \textbf{Capital Asset Pricing Model (CAPM):}
+		\item \emph{Capital Asset Pricing Model (CAPM):}
 		\begin{itemize}
 			\item How much do individual asset prices move with the market? (Sharpe 1964; Litner 1965)
 			\item Want a model of the cross-sectional behaviour of stock returns
@@ -2124,7 +2126,7 @@ Based on the lectures by Dr James Graham
 			\item However, the model does not account for idiosyncratic risk
 			\item And while the model does well with cross-sectional data, it performs poorly with time-series data!
 		\end{itemize}
-		\item \textbf{No-Arbitrage Multi-Risk Theory:}
+		\item \emph{No-Arbitrage Multi-Risk Theory:}
 		\begin{itemize}
 			\item No-arbitrage relationships are the key intuition behind modern asset pricing developments
 			\item Arbitrage Pricing Theory (APT) is due to Ross, Sharpe, and Merton
@@ -2133,12 +2135,12 @@ Based on the lectures by Dr James Graham
 			\item Multiple `betas' and multiple regression models required.
 			\item But the model assumes that \textcolor{myred}{risk} and \textcolor{myred}{risk premiums} are constant
 		\end{itemize}
-		\item \textbf{Market Microstructure:}
+		\item \emph{Market Microstructure:}
 		\begin{itemize}
 			\item Studies how the market itself works
 			\item E.g. the role of information asymmetry, information trading, market networks, liquidity, trading volume, who is a buyer vs. who is a seller, bid-ask spreads, etc.
 		\end{itemize}
-		\item \textbf{Macro-Finance Models:}
+		\item \emph{Macro-Finance Models:}
 		\begin{itemize}
 			\item C-CAPM (Consumption based CAPM) emerged in the 1980s
 			\item Shows how individual attitudes to risk and uncertainty are related to variations in asset prices
@@ -2184,20 +2186,20 @@ Based on the lectures by Dr James Graham
 			\text{Cov}(r_m,\varepsilon_i) &= 0
 		\end{align*}
 	\end{itemize}
-	\begin{enumerate}[label=\textbf{\arabic*.}]
-		\item \textbf{'Alpha'}
+	\begin{enumerate}[label=\emph{\arabic*.}]
+		\item \emph{'Alpha'}
 		\begin{itemize}
 			\item CAPM (but not necessarily the regression formula) predicts that `alpha' should be zero for all assets
 			\item This is because the CAPM states that market risk is the only factor driving excess returns
 			\item In a regression specification, alpha measures an asset's excess return over and above its risk-adjusted reward
 			\item From outside the CAPM perspective, alpha may be picking up other (i.e. non-market) risks that are not captured by the model
 		\end{itemize}
-		\item \textbf{'Beta'}
+		\item \emph{'Beta'}
 		\begin{itemize}
 			\item Beta measures an asset's systematic risk
 			\item Assets with high betas are more sensitive to the market
 		\end{itemize}
-		\item \textbf{'Sigma'}
+		\item \emph{'Sigma'}
 		\begin{itemize}
 			\item Sigma measures the (variance) of non-systematic risk
 			\item Non-systematic risk is uncorrelated with systematic risk
@@ -2226,7 +2228,7 @@ Based on the lectures by Dr James Graham
 		\item Empirical evidence on the performance of CAPM is mixed
 		\item The model does not work well with time series data
 		\item This is because in CAPM investors follow myopic strategies as the investment horizon is short and investment opportunities are assumed to be constant over time
-		\item But in general there are \textbf{two} types of systematic risks:
+		\item But in general there are \emph{two} types of systematic risks:
 		\begin{itemize}
 			\item Static (temporal) - Market Risk
 			\item Dynamic (inter-temporal) - Changes in investment opportunities
@@ -2263,23 +2265,23 @@ Based on the lectures by Dr James Graham
 		\item The reason being that fluctuations in consumption across time determine willingness to save and take risks
 		\item The setup of the model closely follows the model of precautionary savings we studied in \zref{sec:5}
 		\item \( x_{t+1} \) is a random variable
-		\item Uncertainty in \( x_{t+1} \) is due to randomness of the \textbf{state} that occurs tomorrow
+		\item Uncertainty in \( x_{t+1} \) is due to randomness of the \emph{state} that occurs tomorrow
 		\item How do we price or value an asset sold today with this payoff structure?
 		\item To know how to value the asset, we need to know an investor's preferences
 		\item Consider an investor who maximizes expected inter-temporal utility defined over two periods:
 		\[
 			u(c_t) + \beta E_t [u(c_{t+1})]
 		\]
-		\item Where \( \beta \) is the rate at which future utility is discounted (\textbf{not} the CAPM beta!)
+		\item Where \( \beta \) is the rate at which future utility is discounted (\emph{not} the CAPM beta!)
 		\item \( u(\cdot) \) is a general utility function defined over consumption
 		\item And \( E_t \) is the expectations function taken with respect to information available at time \(t\)
 	\end{itemize}
 \subsection{Utility Functions}
 	\begin{itemize}
 		\item The utility function captures the investor's attitude towards risk
-		\item Note that the \textbf{level} of \( u(C) \) does not matter
-		\item Instead, it is \textbf{\textcolor{myblue}{marginal utility}} that matters
-		\item Marginal utility measures `hunger' rather than `happiness', as it describes how much of an \textbf{improvement} an additional unit of consumption would make
+		\item Note that the \emph{level} of \( u(C) \) does not matter
+		\item Instead, it is \emph{\textcolor{myblue}{marginal utility}} that matters
+		\item Marginal utility measures `hunger' rather than `happiness', as it describes how much of an \emph{improvement} an additional unit of consumption would make
 	\end{itemize}
 \subsection{Risk Aversion and Expected Utlity}
 	\begin{itemize}
@@ -2298,7 +2300,7 @@ Based on the lectures by Dr James Graham
 		\[
 			RRA = -\frac{c \times u^{\prime\prime}(c)}{u^\prime(c)}
 		\]
-		\item This measures how much \textbf{curvature} there is in the utility function
+		\item This measures how much \emph{curvature} there is in the utility function
 		\item Which in turn measures how much an investor is willing to take risks
 		\item We will often work with a \textcolor{myblue}{Constant Relative Risk Aversion} (CRRA) utility function:
 		\[
@@ -2371,7 +2373,7 @@ Based on the lectures by Dr James Graham
 		\end{itemize}
 	\end{enumerate}
 \subsection{Asset Pricing Examples}
-	\textbf{Example 1}
+	\emph{Example 1}
 	\begin{itemize}
 		\item An investor's utility function is: \( u(c_t) = \frac{c_t^{1-\gamma}}{1-\gamma} \)
 		\item An asset purchased today has a payoff \( x_{t+1} \) with certainty
@@ -2385,7 +2387,7 @@ Based on the lectures by Dr James Graham
 			&= 1
 		\end{align*}
 	\end{itemize}
-	\textbf{Example 2}
+	\emph{Example 2}
 	\begin{itemize}
 		\item An investor's utility function is: \( u(c_t) = \log(c_t) \). Assume \( \beta = 1 \)
 		\item There are two periods. Period 1 is certain, and the investor consumes \( c_1 = 1 \)
@@ -2434,7 +2436,7 @@ Based on the lectures by Dr James Graham
 			&\approx 1-\ln\beta+\gamma E_t\Delta\ln c_{t+1}
 		\end{align*}
 	\end{itemize}
-	\begin{enumerate}[label=\textbf{\arabic*.}]
+	\begin{enumerate}[label=\emph{\arabic*.}]
 		\item The risk-free rate is higher, all else equal, when:
 		\begin{itemize}
 			\item People are more impatient (i.e. low \( \beta \))
@@ -2487,7 +2489,7 @@ Based on the lectures by Dr James Graham
 			P_t = E_t[m_{t+1}x_{t+1}^j]
 		\]
 		\item Notice that \( m_{t+1} \) is unknown at time \( t \) (and sits with an investor's expectations)
-		\item But the SDF \( m_{t+1} \) is the \textbf{same} for all assets
+		\item But the SDF \( m_{t+1} \) is the \emph{same} for all assets
 		\item What differs is the \textcolor{myblue}{covariance} between the SDF and the asset payoff \( x_{t+1}^i \)
 		\item This asset-specific covariance gives different risk adjustments for each asset
 		\item What matters for asset pricing is co-movement between the random (i.e \textcolor{myblue}{stochastic}) nature of the SDF and individual asser payoffs
@@ -2497,7 +2499,7 @@ Based on the lectures by Dr James Graham
 		\item We can derive a \textcolor{myblue}{`beta'} similar to the `beta' in the CAPM
 		\item Define the excess return on asset \( i \) as: \(R_i^e = R_i - R_f\)
 		\begin{itemize}
-			\item We can always earn the excess return \( R_i^e \) by \textbf{\textit{borrowing}} at rate \( R_f \) and \textbf{\textit{investing}} in asset \( i \) with return \( R_i \)
+			\item We can always earn the excess return \( R_i^e \) by \emph{\textit{borrowing}} at rate \( R_f \) and \emph{\textit{investing}} in asset \( i \) with return \( R_i \)
 			\item Note that he price of the asset paying \( R_i^e \) is zero, since we borrow \( \$x \) and invest \( \$x \) at the same time
 		\end{itemize}
 		\item The asset pricing formula for an asset with return \( R_f \) is: \( 1 = E_t[m_{t+1}R_f] \)
@@ -2530,7 +2532,7 @@ Based on the lectures by Dr James Graham
 		\end{align*}
 	\end{itemize}
 \subsection{Interpretation}
-	\begin{enumerate}[label=\textbf{\arabic*.}]
+	\begin{enumerate}[label=\emph{\arabic*.}]
 		\item When \( Cov[\Delta\ln C_{t+1},R_i^e] > 0 \)
 		\begin{itemize}
 			\item Excess returns are high when consumption growth is high
@@ -2553,21 +2555,21 @@ Based on the lectures by Dr James Graham
 	\end{enumerate}
 \section{C-CAPM: Empirical Issues}
 	There are (at least!) three major `puzzles' about relationship between C-CAPM and data
-	\begin{enumerate}[label=\textbf{\arabic*.}]
-		\item \textbf{The equity premium puzzle}
+	\begin{enumerate}[label=\emph{\arabic*.}]
+		\item \emph{The equity premium puzzle}
 		\begin{itemize}
 			\item Due to Mehra and Prescott (1985)
 			\item The equity premium in the data over the last century \( \approx 6\% \) 
 			\item But C-CAPM calibrated to US business cycle statistics yields an equity premium \( \approx 1\% \) 
-			\item For reasonable levels of risk aversion, the equity premium observed in the data is far \textbf{too high}, it over-compensates for risk
+			\item For reasonable levels of risk aversion, the equity premium observed in the data is far \emph{too high}, it over-compensates for risk
 		\end{itemize}
-		\item \textbf{The risk-free rate puzzle}
+		\item \emph{The risk-free rate puzzle}
 		\begin{itemize}
 			\item Suppose we can match the equity premium with an (implausibly) high level of risk aversion
 			\item Then the implied risk-free rate is also very high
-			\item So why is the risk-free rate observed in the data so \textbf{low}?
+			\item So why is the risk-free rate observed in the data so \emph{low}?
 		\end{itemize}
-		\item \textbf{The volatility puzzle}
+		\item \emph{The volatility puzzle}
 		\begin{itemize}
 			\item Due to Shiller (1981)
 			\item Far too much volatility in stock prices given the (relatively low) volatility in future payoffs
@@ -2575,7 +2577,7 @@ Based on the lectures by Dr James Graham
 	\end{enumerate}
 \section{Extensions of the C-CAPM}
 	\begin{itemize}
-		\item The benchmark C-CAPM cannot solve the \textbf{equity premium puzzle} and the \textbf{risk-free rate puzzle} simultaneously
+		\item The benchmark C-CAPM cannot solve the \emph{equity premium puzzle} and the \emph{risk-free rate puzzle} simultaneously
 		\item This is largely due to the way that \textcolor{myblue}{risk aversion} and \textcolor{myblue}{inter-temporal substitution} are characterised in the model
 		\item There have been many extensions of the C-CAPM model to try and solve these puzzles
 		\item We briefly summarize three of them here:
@@ -2619,9 +2621,9 @@ Based on the lectures by Dr James Graham
 	\begin{itemize}
 		\item The long-run risks model also tries to generate persistent fluctuations in utility over time
 		\item As with habit formation, this generates \textcolor{myblue}{time-varying risk aversion}
-		\item The main mechanism for doing so is with \textbf{recursive} preferences
+		\item The main mechanism for doing so is with \emph{recursive} preferences
 		\item These preferences allows for separation between \textcolor{myblue}{risk aversion} and \textcolor{myblue}{inter-temporal substitution}
-		\item Additionally, these preferences imply that investors may prefer \textbf{early} or \textbf{late} resolution of uncertainty over future consumption
+		\item Additionally, these preferences imply that investors may prefer \emph{early} or \emph{late} resolution of uncertainty over future consumption
 		\begin{itemize}
 			\item When investors prefer early resolution of uncertainty, they must be compensated for long-run risks over consumption
 			\item And so changes in views of long-run risks affect compensation for holding different assets today
@@ -2632,7 +2634,7 @@ Based on the lectures by Dr James Graham
 			U_t = \left((1-\beta)C_t^{1-\rho}+\beta\left[E_t\left(U_{t+1}^{1-\gamma}\right)\right]^{\frac{1-\rho}{1-\gamma}}\right)^{\frac{1}{1-\rho}}
 		\]
 		\item where \( \gamma \) again governs risk aversion, but the \( \rho \) separately governs inter-temporal substitution
-		\item Notice that \textbf{\textcolor{myblue}{expected future utility}}, \( E_t(U_{t+1}^{1-\gamma}) \), affects the value of consumption today
+		\item Notice that \emph{\textcolor{myblue}{expected future utility}}, \( E_t(U_{t+1}^{1-\gamma}) \), affects the value of consumption today
 		\item The SDF for this model is:
 		\[
 			M_{t+1} = \beta\left(\frac{C_{t+1}}{C_t}\right)^{-\rho} \left(\frac{U_{t+1}}{E_t\left(U_{t+1}^{1-\gamma}\right)^{1/(1-\gamma)}}\right)^{\rho-\gamma}
@@ -2646,17 +2648,17 @@ Based on the lectures by Dr James Graham
 \subsection{3. Heterogeneous Agents with Incomplete Markets}
 	\begin{itemize}
 		\item So far, everything we have done involves a \textcolor{myred}{representative agent}: a single entity representing the entire economy
-		\item In this world, individual consumption \textbf{is} aggregate consumption
+		\item In this world, individual consumption \emph{is} aggregate consumption
 		\item And so consumption only fluctuates with market-level risk
 		\item But this has two problems empirically:
 		\begin{enumerate}
 			\item Aggregate consumption is far too smooth over time, hence low risk premium in C-CAPM
 			\item Non-aggregate/idiosyncratic risks seem to be much more important to individual income/consumption
 		\end{enumerate}
-		\item But the C-CAPM does not account for idiosyncratic risk, and \textbf{only prices market risk}
+		\item But the C-CAPM does not account for idiosyncratic risk, and \emph{only prices market risk}
 		\item Instead of a representative agent, assume there are multiple/many agents (i.e. heterogenity)
 		\item These agents cannot diversify away all of their idiosyncratic risks (i.e. incomplete markets)
-		\item Then asset pricing depends on \textbf{individual asset pricing equations}
+		\item Then asset pricing depends on \emph{individual asset pricing equations}
 		\item This opens many avenues for changing the pricing of risk
 		\begin{itemize}
 			\item \textcolor{myblue}{Income equality}: if the distribution of income risk is correlated with market risk, this will increase the compensation required to hold risks (i.e. the risk premium)
@@ -2678,7 +2680,7 @@ Based on the lectures by Dr James Graham
 \chapter{Housing and the Business Cycle I}
 \section{Simple Models of Housing Purchase Decisions}
 	\begin{itemize}
-		\item When modeling housing decisions in the macroeconomy, we need to consider \textbf{three} primary assets associated with the housing market
+		\item When modeling housing decisions in the macroeconomy, we need to consider \emph{three} primary assets associated with the housing market
 		\begin{itemize}
 			\item Owner-occupied housing
 			\item Residential investment property
@@ -2729,7 +2731,7 @@ Based on the lectures by Dr James Graham
 		\]
 		\item So current house prices reflect the discounted stream of future rental flows
 	\end{itemize}
-	\begin{enumerate}[label=\textbf{\arabic*.}]
+	\begin{enumerate}[label=\emph{\arabic*.}]
 		\item Higher interest rates
 		\begin{itemize}
 			\item Can reflect higher opportunity cost of housing investment (i.e. alternative is to investment)
@@ -2795,7 +2797,7 @@ Based on the lectures by Dr James Graham
 		\end{tikzpicture}
 	\end{figure}
 \section{A Model of Homeownership Decisions}
-	\textbf{Housing as an owner-occupied asset/durable good:}
+	\emph{Housing as an owner-occupied asset/durable good:}
 	\begin{itemize}
 		\item Households may be renters or homeowners
 		\begin{itemize}
@@ -3332,11 +3334,11 @@ Based on the lectures by Dr James Graham
 			B_{t+1}:& \quad\lambda_t=\lambda_{t+1}(1+r_{t+1})+\mu_t\\
 			H_{t+1}:& \quad\lambda_tP_t=\beta\frac{1}{H_{t+1}}+\lambda_{t+1}(1-\delta)P_{t+1}+\mu_t\theta_tP_{t+1}
 		\end{align*}
-		\item Combining the first order conditions, and repeating the LTV constraint, we haveq:
+		\item Combining the first order conditions, and repeating the LTV constraint, we have:
 		\begin{align*}
-			1-\mu_t&=\beta(1+r_{t+1}) \marginnote{Consumption Euler Equation}\\
-			P_t&=\frac{\beta}{1-\mu_t\theta_t}\left( \frac{1}{H_{t+1}} + (1-\delta)P_{t+1} \right)\marginnote{Housing Euler Equation}\\
-			B_{t+1}&=\theta_tP_tH_{t+1} \marginnote{LTV Constraint}
+			1-\mu_t&=\beta(1+r_{t+1}) \tag{Consumption Euler Equation}\\
+			P_t&=\frac{\beta}{1-\mu_t\theta_t}\left( \frac{1}{H_{t+1}} + (1-\delta)P_{t+1} \right)\tag{Housing Euler Equation}\\
+			B_{t+1}&=\theta_tP_tH_{t+1} \tag{LTV Constraint}
 		\end{align*}
 		\item Note \( \mu_t \) is the Lagrange multiplier on the borrowing constraint
 		\item It tells us the marginal value of an extra dollar borrowed to finance housing
@@ -3404,22 +3406,22 @@ Based on the lectures by Dr James Graham
 	\begin{itemize}
 		\item Now study the \textcolor{myblue}{dynamics} of the model in response to an expansion of mortgage credit
 		\item We will consider effect of our two shocks:
-		\begin{enumerate}[label=\textbf{\arabic*.}]
+		\begin{enumerate}[label=\emph{\arabic*.}]
 			\item A decrease in the mortgage interest rate
 			\item An increase in the maximum LTV ratio on mortgage borrowing
 		\end{enumerate}
 		\item Recall the FOCs/optimal decisions of the household:
 		\begin{align*}
-			1-\mu_t&=\beta(1+r_{t+1}) \marginnote{Consumption Euler Equation}\\
-			P_t&=\frac{\beta}{1-\mu_t\theta_t}\left( \frac{1}{H_{t+1}} + (1-\delta)P_{t+1} \right) \marginnote{Housing Euler Equation}\\
-			B_{t+1}&=\theta_tP_t\overline{H} \marginnote{LTV Constraint}
+			1-\mu_t&=\beta(1+r_{t+1}) \tag{Consumption Euler Equation}\\
+			P_t&=\frac{\beta}{1-\mu_t\theta_t}\left( \frac{1}{H_{t+1}} + (1-\delta)P_{t+1} \right) \tag{Housing Euler Equation}\\
+			B_{t+1}&=\theta_tP_t\overline{H} \tag{LTV Constraint}
 		\end{align*}
 		\item To begin, suppose ``beliefs'' about future house prices are held fixed: \( P_{t+1} = P \)
 		\item Trace out effect of a decline in \textcolor{myblue}{\( r_{t+1} \)}
 		\begin{align*}
-			1-\underbrace{\textcolor{myblue}{\mu_t}}_\uparrow&=\beta(1+\underbrace{\textcolor{myblue}{r_{t+1}}}_\downarrow) \marginnote{Consumption Euler Equation}\\
-			\underbrace{\textcolor{myblue}{P_t}}_\uparrow&=\frac{\beta}{1-\underbrace{\textcolor{myblue}{\mu_t}}_\uparrow\theta_t}\left( \frac{1}{H_{t+1}} + (1-\delta)P_{t+1} \right) \marginnote{Housing Euler Equation}\\
-			\underbrace{\textcolor{myblue}{B_{t+1}}}_\uparrow1&=\theta_t\underbrace{\textcolor{myblue}{P_t}}_\uparrow H_{t+1} \marginnote{LTV Constraint}
+			1-\underbrace{\textcolor{myblue}{\mu_t}}_\uparrow&=\beta(1+\underbrace{\textcolor{myblue}{r_{t+1}}}_\downarrow) \tag{Consumption Euler Equation}\\
+			\underbrace{\textcolor{myblue}{P_t}}_\uparrow&=\frac{\beta}{1-\underbrace{\textcolor{myblue}{\mu_t}}_\uparrow\theta_t}\left( \frac{1}{H_{t+1}} + (1-\delta)P_{t+1} \right) \tag{Housing Euler Equation}\\
+			\underbrace{\textcolor{myblue}{B_{t+1}}}_\uparrow1&=\theta_t\underbrace{\textcolor{myblue}{P_t}}_\uparrow H_{t+1} \tag{LTV Constraint}
 		\end{align*}
 		\begin{itemize}
 			\item Lower interest rates \( \Rightarrow \) increase marginal utility of extra dollar borrowed
@@ -3428,9 +3430,9 @@ Based on the lectures by Dr James Graham
 		\end{itemize}
 		\item Trace out effect of a rise in \textcolor{myred}{\( \theta_t \)}:
 		\begin{align*}
-			1-\mu_t&=\beta(1+r_{t+1}) \marginnote{Consumption Euler Equation}\\
-			\underbrace{\textcolor{myred}{P_t}}_\uparrow&=\frac{\beta}{1-\mu_t\underbrace{\textcolor{myred}{\theta_t}}_\uparrow}\left( \frac{1}{H_{t+1}} + (1-\delta)P_{t+1} \right) \marginnote{Housing Euler Equation}\\
-			\underbrace{\textcolor{myred}{B_{t+1}}}_\uparrow&=\underbrace{\textcolor{myred}{\theta_t}}_\uparrow\underbrace{\textcolor{myred}{P_t}}_\uparrow\overline{H} \marginnote{LTV Constraint} 
+			1-\mu_t&=\beta(1+r_{t+1}) \tag{Consumption Euler Equation}\\
+			\underbrace{\textcolor{myred}{P_t}}_\uparrow&=\frac{\beta}{1-\mu_t\underbrace{\textcolor{myred}{\theta_t}}_\uparrow}\left( \frac{1}{H_{t+1}} + (1-\delta)P_{t+1} \right) \tag{Housing Euler Equation}\\
+			\underbrace{\textcolor{myred}{B_{t+1}}}_\uparrow&=\underbrace{\textcolor{myred}{\theta_t}}_\uparrow\underbrace{\textcolor{myred}{P_t}}_\uparrow\overline{H} \tag{LTV Constraint} 
 		\end{align*}
 		\begin{itemize}
 			\item Higher LTV borrowing limits \( \Rightarrow \) increase amount that can be borrowed
@@ -3438,7 +3440,7 @@ Based on the lectures by Dr James Graham
 			\item Demand for housing increases in line with borrowing \( \Rightarrow \) with fixed supply, prices rise
 		\end{itemize}
 		\item Now to solve the model in practice (e.g. on a computer!)
-		\item Create \textbf{exogenous} paths (i.e shocks) for \( r_{t+1} \) and \( \theta_t \)
+		\item Create \emph{exogenous} paths (i.e shocks) for \( r_{t+1} \) and \( \theta_t \)
 		\item Assume model is in new steady state at some point in the future (e.g. some period \textit{T})
 		\item Iterating backwards from \textit{T}, take \( P_{t+1} \) as given, then solve for \( P_t,B_{t+1} \):
 		\begin{align*}
@@ -3507,7 +3509,7 @@ Based on the lectures by Dr James Graham
 		\item Characterises trade-off between consumption today and investment for consumption tomorrow
 		\item Note that the price of the asset \textcolor{myblue}{\( P_1 \)} directly affects asset returns \textcolor{myblue}{\( \frac{D_2}{P_1} \)}
 		\item All else equal, higher prices reduce returns which discourages further investment in the asset
-		\item But asset price \textcolor{myred}{\( P_1 \)} has \textbf{indirect} effects through valuation of household wealth
+		\item But asset price \textcolor{myred}{\( P_1 \)} has \emph{indirect} effects through valuation of household wealth
 		\item Recall the period 1 budget constraint is:
 		\[
 			C_1=Y_1 + \underbrace{\textcolor{myred}{P_1A_1}-P_1A_2}_\text{Net change in asset position}
@@ -3554,12 +3556,12 @@ Based on the lectures by Dr James Graham
 		\[
 			U'(c_1) \times (A_1-A_2)
 		\]
-		\item First, consider a \textbf{net seller} of assets: \( A_1 > A_2 \)
+		\item First, consider a \emph{net seller} of assets: \( A_1 > A_2 \)
 		\[
 			\frac{\partial V^{seller}}{\partial P_1} = U'(C_1) \times (A_1 - A_2) > 0
 		\]
 		\item Earn higher returns on assets sold, net gain
-		\item Second, consider a \textbf{net buyer} of assets: \( A_1 < A_2 \)
+		\item Second, consider a \emph{net buyer} of assets: \( A_1 < A_2 \)
 		\[
 			\frac{\partial V^{buyer}}{\partial P_1} = U'(C_1) \times (A_1 - A_2) < 0
 		\]
@@ -3569,7 +3571,7 @@ Based on the lectures by Dr James Graham
 	\begin{itemize}
 		\item Increase in \( P_1 \) tilts budget constraint out
 		\item Can spend down more net asset wealth
-		\item For \textbf{net seller} of assets, consume more in both periods
+		\item For \emph{net seller} of assets, consume more in both periods
 		\item Higher indifference curve \( \Leftrightarrow \) higher utility \( \Leftrightarrow \) higher welfare
 	\end{itemize}
 	\begin{figure}[H]
@@ -3593,7 +3595,7 @@ Based on the lectures by Dr James Graham
 	\begin{itemize}
 		\item Increase in \( P_1 \) tilts budget constraint out
 		\item Investment in net assets is more expensive
-		\item For \textbf{net buyer} of assets, consume less in both periods
+		\item For \emph{net buyer} of assets, consume less in both periods
 		\item Lower indifference curve \( \Leftrightarrow \) lower utility \( \Leftrightarrow \) lower welfare
 	\end{itemize}
 	\begin{figure}[H]
