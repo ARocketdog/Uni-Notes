@@ -593,10 +593,10 @@ Based on the course materials by A/Prof Stella Huangfu
 	\]
 	\item Graphically, we depict the budget constraint and the allocation \( B \) that is chosen in a monetary equilibrium. Allocation \( A \) is the golden rule allocation.
 	\end{itemize}
-	\begin{figure}[H]
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.55]
-			\draw [thick] (0,4.6) node [left]{\( \left[ \frac{n}{z} \right] y + a \)} to (8.4,0) node [below] {\( y + \left[ \frac{z}{n} \right] a \)};
+		\begin{tikzpicture}[scale=0.4]
+			\draw [thick] (0,4.6) node [left,scale=0.8]{\( \left[ \frac{n}{z} \right] y + a \)} to (8.4,0) node [below=5pt,scale=0.8] {\( y + \left[ \frac{z}{n} \right] a \)};
 			\draw [thick] (0,11) node[above]{\(c_2\)} -- (0,0) -- (9,0) node[right]{\(c_1\)};
 			\draw [dashed] (0,1.75) node[left]{\(c_2^*\)} -- (5.2,1.75) -- (5.2,0) node [below] {\(c_1^*\)};
 			\draw [very thick] (0,8.2) node [left] {\(ny\)} -- (6.6,0) node [below] {\(y\)};
@@ -605,7 +605,8 @@ Based on the course materials by A/Prof Stella Huangfu
 			\filldraw [black] (3.4,4) circle (3pt) node [above right] {\( A \)};
 			\filldraw [black] (5.2,1.75) circle (3pt) node [below left] {\( B \)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption{The monetary equilibrium \( B \) and the golden rule allocation \( A \) with a growing population.}
+	\end{marginfigure}
 	\begin{itemize}
 		\item Golden rule allocation: a planner's resource constraint
 		\[
@@ -681,16 +682,17 @@ Based on the course materials by A/Prof Stella Huangfu
 	\]
 	\item Graphically, we depict the budget constraint and add a typical indifference curve.
 	\end{itemize}
-	\begin{figure}[H]
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.55]
+		\begin{tikzpicture}[scale=0.45]
 			\draw [thick] (0,4.6) node [left]{\( \frac{y}{z} \)} to (8.4,0) node [below] {\( y \)};
 			\draw [thick] (0,9) node[above]{\(c_2\)} -- (0,0) -- (9,0) node[right]{\(c_1\)};
 			\draw [dashed] (0,2.3) node[left]{\(c_2^*\)} -- (4.2,2.3) -- (4.2,0) node [below] {\(c_1^*\)};
 			\filldraw [black] (4.2,2.3) circle (3pt);
 			\draw [thick] (8.5,1.2) to [out=-180,in=-90] (0.9,7.6);
 		\end{tikzpicture}
-	\end{figure}
+		\caption{The budget constraint and the allocation chosen in a monetary equilibrium.}
+	\end{marginfigure}
 	\begin{itemize}
 		\item In a monetary equilibrium, the amount of goods that the government can purchase in period \( t \) can be found from
 		\[
@@ -712,20 +714,21 @@ Based on the course materials by A/Prof Stella Huangfu
 		Notice that when the government uses new money to finance its own purchases, \( G \) or \( g \) is in the resource constraint. The government competes with individuals for resources.
 		\item Graphically, we depict the resource constraint and add a typical indifference curve.
 	\end{itemize}
-	\begin{figure}[H]
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.55]
+		\begin{tikzpicture}[scale=0.4]
 			\draw [thick] (0,4.6) node [left]{\( \frac{y}{z} \)} to (8.4,0) node [below] {\( y \)};
 			\draw [thick] (0,11) node[above]{\(c_2\)} -- (0,0) -- (9,0) node[right]{\(c_1\)};
 			\draw [dashed] (0,1.75) node[left]{\(c_2^*\)} -- (5.2,1.75) -- (5.2,0) node [below] {\(c_1^*\)};
-			\draw [very thick] (0,8.2) node [left] {\(y - g\)} -- (6.6,0) node [below] {\(y - g\)};
+			\draw [very thick] (0,8.2) node [left] {\(y - g\)} -- (6.6,0) node [below,scale=0.8] {\(y - g\)};
 			\draw (0,10.3) node [left] {\(y\)} -- (0.3,10.3);
 			\draw [thick] (8.5,0.9) to [out=-180,in=-90] (0.9,9.7);
 			\draw [thick] (8.5,1.5) to [out=-180,in=-90] (1.4,9.7);
 			\filldraw [black] (3.4,4) circle (3pt) node [above right] {\( A \)};
 			\filldraw [black] (5.2,1.75) circle (3pt) node [below left] {\( B \)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption{The monetary equilibrium \( B \) and the golden rule allocation \( A \) with government purchases.}
+	\end{marginfigure}
 	\begin{itemize}
 		\item We compare monetary equilibrium at point \( B \) with the golden rule allocation at point \( A \).
 		\item When the government prints new money to finance its own purchases, the allocation in a monetary equilibrium achieves a lower level of utility than the golden rule allocation.
@@ -820,9 +823,9 @@ Based on the course materials by A/Prof Stella Huangfu
 		\end{itemize}
 		\item Graphically, when \( z \) increases from \( z^1 \) to \( z^2 \), \( c_1 \) increases from \( c_1^1 \) to \( c_1^2 \)
 	\end{itemize}
-	\begin{figure}[H]
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.55]
+		\begin{tikzpicture}[scale=0.45]
 			\draw [thick] (0,4.6) node [left]{\( \frac{y}{z^2} \)} to (8.4,0) node [below] {\( y \)};
 			\draw [thick] (0,7.4) node [left]{\( \frac{y}{z^1} \)} to (8.4,0);
 			\draw [thick] (0,11) node[above]{\(c_2\)} -- (0,0) -- (9,0) node[right]{\(c_1\)};
@@ -834,7 +837,8 @@ Based on the course materials by A/Prof Stella Huangfu
 			\filldraw [black] (5.2,1.75) circle (3pt) node [above] {\( A \)};
 			\draw [dashed] (0,1.75) node [left] {\( c_2^2 \)}-- (5.2,1.75) -- (5.2,0) node [below] {\( c_1^2 \)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption{When \( z \) increases from \( z^1 \) to \( z^2 \), \( c_1 \) increases from \( c_1^1 \) to \( c_1^2 \).}
+	\end{marginfigure}
 	\begin{itemize}
 		\item When \( z \) increases, the inflation rate increases. Higher inflation induces young to trade less goods for money so that \( c_1 \) increases and \( c_2 \) decreases.
 		\item Now, back to our money market clearing condition
@@ -861,9 +865,11 @@ Based on the course materials by A/Prof Stella Huangfu
 			\end{itemize}
 		\item The original Laffer curve describes the relationship between income tax rate and income tax revenue.
 	\end{itemize}
-	\begin{figure}[H] \centering
+	\begin{marginfigure}
+		\centering
 		\begin{tikzpicture}
 			\begin{axis}[
+				width = \linewidth,
 				ylabel = {Real Seigniorage Level},
 				axis on top,
 				no markers,
@@ -874,7 +880,8 @@ Based on the course materials by A/Prof Stella Huangfu
 				\addplot+[black, smooth, no markers, domain=1:12] {20000*((1-(1/x))/(1+x))};
 			\end{axis}
 		\end{tikzpicture}
-	\end{figure}
+		\caption{Seigniorage as a function of \( z \) resembles the Laffer curve.}
+	\end{marginfigure}
 \chapter{Price Surprises}
 \section{Introduction}
 	\begin{itemize}
@@ -1047,16 +1054,17 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item Money is \emph{not superneutral} in this economy: a permanent change in \( z \) affects the real economic variables.
 		\item We can construct a graph plotting output as a function of \( z \).
 	\end{itemize}
-	\begin{figure}[H]
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.55]
+		\begin{tikzpicture}[scale=0.45]
 			\draw [thick] (0,9) node[above]{\(z\)} -- (0,0) -- (9,0) node[right]{\(L\)};
 			\draw (0,6) node [left] {\(2\)} -- (0.3,6);
 			\draw (0,3) node [left] {\(1\)} -- (0.3,3);
 			\filldraw [black] (3,6) circle (3pt);
 			\filldraw [black] (6,3) circle (3pt);
 		\end{tikzpicture}
-	\end{figure}
+		\caption{Output as a function of \( z \).}
+	\end{marginfigure}
 \subsection{Random Inflation}
 	\begin{itemize}
 		\item So far we find that inflation reduces employment and output in our economy.
@@ -1100,17 +1108,9 @@ Based on the course materials by A/Prof Stella Huangfu
 		\begin{itemize}
 			\item If \( N^i = N/3 \) (island with less young individuals), it contributes to a higher \( p_t^i \). If \( N^i = 2N/3 \) (island with more young individuals), it contributes to a lower \( p_t^i \).
 			\item If \( z_t = 1 \), it contributes to a lower \( p_t^i \).\@ If \( z_t = 2 \), it contributes to a higher \( p_t^i \).
-		\end{itemize}
-		\item Two of the four possible prices are unique: \( (p_t^a, p_t^d) \). Each can have occurred in only one particular combination of events.
-		\begin{itemize}
-			\item If observing the low price \( p_t^a \), the young would supply labour \( l_t^a \) (a low level).
-			\item If observing the high price \( p_t^d \), the young would supply labour \( l_t^d \) (a high level).
-		\end{itemize}
-		\item If the young observe \( p_t^b \) or \( p_t^c \), the young cannot infer whether they are on the island with \( N/3 \) young and \( z_t = 1 \) or they are on the island with \( 2N/3 \) young and \( z_t = 2 \). Therefore, the young decide to supply labour \( l^* \).
-		\item If we graph output and inflation on two islands separately,
-		\begin{figure}[H]
+		\begin{marginfigure}
 			\centering
-			\begin{tikzpicture}[scale=0.55]
+			\begin{tikzpicture}[scale=0.4]
 				\draw [thick] (0,9) node[above]{\(z\)} -- (0,0) -- (9,0) node[right]{\(l\)};
 				\draw (0,6) node [left] {\(2\)} -- (0.3,6);
 				\draw (0,3) node [left] {\(1\)} -- (0.3,3);
@@ -1122,11 +1122,20 @@ Based on the course materials by A/Prof Stella Huangfu
 				\node at (4.5,6) {\( c \)};
 				\node at (6.5,6) {\( d \)};
 			\end{tikzpicture}
-		\end{figure}
+			\caption{Output and inflation on the two islands.}
+		\end{marginfigure}
+		\end{itemize}
+		\item Two of the four possible prices are unique: \( (p_t^a, p_t^d) \). Each can have occurred in only one particular combination of events.
+		\begin{itemize}
+			\item If observing the low price \( p_t^a \), the young would supply labour \( l_t^a \) (a low level).
+			\item If observing the high price \( p_t^d \), the young would supply labour \( l_t^d \) (a high level).
+		\end{itemize}
+		\item If the young observe \( p_t^b \) or \( p_t^c \), the young cannot infer whether they are on the island with \( N/3 \) young and \( z_t = 1 \) or they are on the island with \( 2N/3 \) young and \( z_t = 2 \). Therefore, the young decide to supply labour \( l^* \).
+		\item If we graph output and inflation on two islands separately,
 		\item If we graph aggregate output and inflation, we have
-		\begin{figure}[H]
+		\begin{marginfigure}
 			\centering
-			\begin{tikzpicture}[scale=0.55]
+			\begin{tikzpicture}[scale=0.4]
 				\draw [thick] (0,9) node[above]{\(Z\)} -- (0,0) -- (9,0) node[right]{\(L\)};
 				\draw (0,6) node [left] {\(2\)} -- (0.3,6);
 				\draw (0,3) node [left] {\(1\)} -- (0.3,3);
@@ -1135,7 +1144,8 @@ Based on the course materials by A/Prof Stella Huangfu
 				\filldraw [black] (3,3) circle (3pt);
 				\filldraw [black] (6,6) circle (3pt);
 			\end{tikzpicture}
-		\end{figure}
+			\caption{Aggregate output and inflation.}
+		\end{marginfigure}
 	\end{itemize}
 \subsection{The Lucas Critique}
 	\begin{itemize}
@@ -1689,9 +1699,9 @@ Based on the course materials by A/Prof Stella Huangfu
 		\end{itemize}
 		\item For any given x, we can depict the lifetime budget constraint.
 	\end{itemize}
-	\begin{figure}[H]
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.55]
+		\begin{tikzpicture}[scale=0.45]
 			\draw [thick] (0,6.5) node [left]{\( xy \)} to (6.5,0) node [below]{\( y \)};
 			\draw [thick] (0,9) node[above]{\(c_2\)} -- (0,0) -- (9,0) node[right]{\(c_1\)};
 			\draw [dashed] (0,3.25) node[left]{\(c_2^*\)} -- (3.25,3.25) -- (3.25,0) node[below]{\(c_1^*\)};
@@ -1700,7 +1710,8 @@ Based on the course materials by A/Prof Stella Huangfu
 			\draw (3.25,-1) -- (3.25,-1.3) -- (6.5,-1.3) -- (6.5,-1);
 			\draw (4.875,-1.3) -- (4.875,-1.5) node [below] {\( y-c_1^*=k^* \)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption{The lifetime budget constraint and the optimal choice of \( k^* \).}
+	\end{marginfigure}
 	\begin{itemize}
 		\item The individual chooses \( (c_1,c_2) \) such that the indifference curve is tangent to the budget constraint. The optimal choice of \( k^* \) is
 		\[
@@ -1778,14 +1789,15 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item The lender chooses \((c_1, c_2)\) such that the indifference curve is tangent to the budget constraint.
 		\item We assume that preferences are such that as \(r\) increases, \( c_{1,L} \) decreases so that \( l \) increases. Let \( L \) denote the aggregate supply of loans.
 	\end{itemize}
-	\begin{figure}[H]
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.55]
+		\begin{tikzpicture}[scale=0.4]
 			\draw [thick] (0,9) node[above]{\(r\)} -- (0,0) -- (9,0) node [right] {Goods};
 			\draw [thick] (1,1) .. controls (4,2) and (7,4) .. (8,8);
 			\node at (7.5,8.5) {Supply of loans};
 		\end{tikzpicture}
-	\end{figure}
+		\caption{The aggregate supply of loans.}
+	\end{marginfigure}
 	\begin{itemize}
 		\item For a borrower,
 		\begin{itemize}
@@ -1827,17 +1839,18 @@ Based on the course materials by A/Prof Stella Huangfu
 		\item The borrower chooses \((c_1, c_2)\) such that the indifference curve is tangent to the budget constraint.
 		\item We assume that preferences are such that as \(r\) increases, \(c_{1,B}\) decreases so that \(b\) decreases. Let \(B\) denote the aggregate demand for loans.
 	\end{itemize}
-	\begin{figure}[H]
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.55]
-			\draw [thick] (0,9) node[above]{\(r\)} -- (0,0) -- (9,0) node [right] {Goods};
+		\begin{tikzpicture}[scale=0.4]
+			\draw [thick] (0,9) node[above]{\(r\)} -- (0,0) -- (9,0) node [below] {Goods};
 			\draw [thick] (1,1) .. controls (4,2) and (7,4) .. (8,8);
-			\node at (7.5,8.5) {Supply of loans};
+			\node [scale=0.8] at (7.5,8.5) {Supply of loans};
 			\draw [thick] (1,8) .. controls (2,4) and (5,2) .. (8,1);
-			\node at (9,2) {Demand of loans};
+			\node [scale=0.8] at (8.3,2.3) {Demand of loans};
 			\draw [dashed] (4.5,0) node [below]{\( L^* \)}-- (4.5,2.75) -- (0,2.75) node [left]{\( r^* \)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption{The equilibrium in the market for loans.}
+	\end{marginfigure}
 \section{Rate of Return Equality}
 	\begin{itemize}
 		\item Suppose that we introduce capital to our model with private debt.
