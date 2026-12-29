@@ -1471,14 +1471,16 @@ Based on the lectures by Dr James Graham
 		\item First, plot marginal utility at our consumption choice under certainty \( C_2^c \)
 		\item Note that because \( u^{\prime\prime} < 0 \) and \( u^{\prime\prime\prime} > 0 \), marginal utility is decreasing and convex (i.e. curved out from the origin)
 	\end{itemize}
-	\begin{figure}[H]
-		\begin{tikzpicture}[scale=0.55]
-			\draw [thick, <->] (0,9) node[left]{\(u^\prime,E(u^\prime)\)} -- (0,0) -- (11,0) node[below]{\(C_2\)};
-			\draw [thick] (1,8) .. controls (2,2) and (5.5,1.5) .. (9.5,1) node [right]{\( u'(C_2) \)};
-			\draw [dashed] (0,2.1) node [left]{\( \underbrace{u'(C_1^c) = u'(C_2^c)}_\text{Euler Equation} \)}-- (4.7,2.1) -- (4.7,0) node [below]{\( C_2^c \)};
+	\begin{marginfigure}
+		\centering
+		\begin{tikzpicture}[xscale=0.33, yscale=0.42]
+			\draw [thick, <->] (0,9) node[above]{\(u',E(u')\)} -- (0,0) -- (11,0) node[below]{\(C_2\)};
+			\draw [thick] (1,8) node [right]{\( u'(C_2) \)} .. controls (2,2) and (5.5,1.5) .. (9.5,1);
+			\draw [dashed] (0,2.1) node [left,scale=0.8]{\( u'(C_2^c) \)} -- (4.7,2.1) -- (4.7,0) node [below,scale=0.8]{\( C_2^c \)};
 			\filldraw[black] (4.7,2.1) circle (3pt) node [above right]{\( A \)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption[Marginal utility under certainty]{Marginal utility under certainty. The Euler equation gives \( u'(C_1^c) = u'(C_2^c) \) at \( A \).}
+	\end{marginfigure}
 	\begin{itemize}
 		\item Now suppose there are different \emph{states} of the world
 		\item These states affect income in period 2, with a chance of a good outcome and a chance of a bad outcome
@@ -1530,18 +1532,20 @@ Based on the lectures by Dr James Graham
 		\item Consumption is low/marginal utility is high in the bad state (1)
 		\item Consumption is high/marginal utility is low in the good state (2)
 	\end{itemize}
-	\begin{figure}[H]
-		\begin{tikzpicture}[scale=0.55]
-			\draw [thick, <->] (0,9) node[left]{\(u',E(u')\)} -- (0,0) -- (11,0) node[below]{\(C_2\)};
-			\draw [thick] (1,8) .. controls (2,2) and (5.5,1.5) .. (9.5,1) node [right]{\( u'(C_2) \)};
-			\draw [dashed] (0,2.1) node [left]{\( u'(C_1^c) = u'(C_2^c) \)} -- (4.7,2.1) -- (4.7,0) node [below]{\( C_2^c = E(C_2) \)};
+	\begin{marginfigure}
+		\centering
+		\begin{tikzpicture}[xscale=0.33, yscale=0.42]
+			\draw [thick, <->] (0,9) node[above]{\(u',E(u')\)} -- (0,0) -- (11,0) node[below]{\(C_2\)};
+			\draw [thick] (1,8) node [right]{\( u'(C_2) \)} .. controls (2,2) and (5.5,1.5) .. (9.5,1);
+			\draw [dashed] (0,2.1) node [left,scale=0.8]{\( u'(C_2^c) \)} -- (4.7,2.1) -- (4.7,0) node [below,scale=0.8]{\( C_2^c \)};
 			\filldraw[black] (4.7,2.1) circle (3pt) node [above right]{\( A \)};
-			\draw [dashed] (0,5.7) node [left]{\( u'(C_2^c - x) \)} -- (1.6,5.7) -- (1.6,0) node [below]{\( C_2^c - x \)};
+			\draw [dashed] (0,5.7) node [left,scale=0.8]{\( u'(C_2^c - x) \)} -- (1.6,5.7) -- (1.6,0) node [below,scale=0.8]{\( C_2^c - x \)};
 			\filldraw[black] (1.6,5.7) circle (3pt) node [above right]{\( (1) \)};
-			\draw [dashed] (0,1.2) node [below left]{\( u'(C_2^c + x) \)} -- (7.9,1.2) -- (7.9,0) node [below]{\( C_2^c + x \)};
+			\draw [dashed] (0,1.2) node [below left,scale=0.8]{\( u'(C_2^c + x) \)} -- (7.9,1.2) -- (7.9,0) node [below,scale=0.8]{\( C_2^c + x \)};
 			\filldraw[black] (7.9,1.2) circle (3pt) node [above right]{\( (2) \)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption[Marginal utility in the two states]{Marginal utility in the bad state (1) and the good state (2). At \( A \), \( C_2^c = E(C_2) \).}
+	\end{marginfigure}
 	\begin{itemize}
 		\item Notice that: \( E(u'(C_2)) > \underbrace{u'(C_2^c) = u'(C_1^c)}_\text{Euler Equation} \)
 		\item Therefore:
@@ -1550,21 +1554,23 @@ Based on the lectures by Dr James Graham
 			\item They accomplish this with higher (i.e. precautionary) savings \( S \)
 		\end{itemize}
 	\end{itemize}
-	\begin{figure}[H]
-		\begin{tikzpicture}[scale=0.55]
-			\draw [thick, <->] (0,9) node[left]{\(u',E(u')\)} -- (0,0) -- (11,0) node[below]{\(C_2\)};
-			\draw [thick] (1,8) .. controls (2,2) and (5.5,1.5) .. (9.5,1) node [right]{\( u'(C_2) \)};
-			\draw [dashed] (0,2.1) node [left]{\( u'(C_1^c) = u'(C_2^c) \)} -- (4.7,2.1) -- (4.7,0) node [below]{\( C_2^c = E(C_2) \)};
-			\filldraw[black] (4.7,2.1) circle (3pt) node [above right]{\( A \)};
-			\draw [dashed] (0,5.7) node [left]{\( u'(C_2^c - x) \)} -- (1.6,5.7) -- (1.6,0) node [below]{\( C_2^c - x \)};
+	\begin{marginfigure}
+		\centering
+		\begin{tikzpicture}[xscale=0.33, yscale=0.42]
+			\draw [thick, <->] (0,9) node[above]{\(u',E(u')\)} -- (0,0) -- (11,0) node[below]{\(C_2\)};
+			\draw [thick] (1,8) node [right]{\( u'(C_2) \)} .. controls (2,2) and (5.5,1.5) .. (9.5,1);
+			\draw [dashed] (0,2.1) node [left,scale=0.8]{\( u'(C_2^c) \)} -- (4.7,2.1) -- (4.7,0) node [below,scale=0.8]{\( C_2^c \)};
+			\filldraw[black] (4.7,2.1) circle (3pt) node [below left]{\( A \)};
+			\draw [dashed] (0,5.7) node [left,scale=0.8]{\( u'(C_2^c - x) \)} -- (1.6,5.7) -- (1.6,0) node [below,scale=0.8]{\( C_2^c - x \)};
 			\filldraw[black] (1.6,5.7) circle (3pt) node [above right]{\( (1) \)};
-			\draw [dashed] (0,1.2) node [below left]{\( u'(C_2^c + x) \)} -- (7.9,1.2) -- (7.9,0) node [below]{\( C_2^c + x \)};
+			\draw [dashed] (0,1.2) node [below left,scale=0.8]{\( u'(C_2^c + x) \)} -- (7.9,1.2) -- (7.9,0) node [below,scale=0.8]{\( C_2^c + x \)};
 			\filldraw[black] (7.9,1.2) circle (3pt) node [above right]{\( (2) \)};
 			\draw [dashed] (1.6,5.7) -- (7.9,1.2);
-			\draw [dashed] (0,3.5) node[left]{\( E(u'(C_2)) \)} -- (4.7,3.5)-- (4.7,2.1);
+			\draw [dashed] (0,3.5) node[left,scale=0.8]{\( E(u'(C_2)) \)} -- (4.7,3.5)-- (4.7,2.1);
 			\filldraw[black] (4.7,3.5) circle (3pt) node [above right]{\( B \)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption[Expected marginal utility under uncertainty]{Expected marginal utility at \( B \) is above \( u'(C_2^c) = u'(C_1^c) \) at \( A \).}
+	\end{marginfigure}
 	\begin{itemize}
 		\item Point \textcolor{myblue}{(A)} corresponds to marginal utility of the certain consumption \( C_2^c \)
 		\item This is the optimal consumption choice for the certainty case: \( u'(C_1^c) = u'(C_2^c) \)
@@ -1610,28 +1616,29 @@ Based on the lectures by Dr James Graham
 			\item Uncertainty only affects period 2, so the effect on asset prices comes through  \( E(u'(C_2)) \)
 		\end{itemize}
 	\end{itemize}
-	\begin{figure}[H]
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.8]
-			\draw [thick, <->] (0,9) node[left]{\(u',E(u')\)} -- (0,0) -- (11,0) node[below]{\(C_2\)};
-			\draw [thick] (1,8) .. controls (2,2) and (5.5,1.5) .. (9.5,1) node [right]{\( u'(C_2) \)};
-			\draw [dashed] (0,2) node [left]{\( E(c'(C_2)) \)} -- (5,2) -- (5,0) node [below]{\( E(C_2) \)};
+		\begin{tikzpicture}[xscale=0.33, yscale=0.42]
+			\draw [thick, <->] (0,9) node[above]{\(u',E(u')\)} -- (0,0) -- (11,0) node[below]{\(C_2\)};
+			\draw [thick] (1,8) node [right]{\( u'(C_2) \)} .. controls (2,2) and (5.5,1.5) .. (9.5,1);
+			\draw [dashed] (0,2) node [left,scale=0.8]{\( E(c'(C_2)) \)} -- (5,2) -- (5,0) node [below,scale=0.8]{\( E(C_2) \)};
 			\filldraw[black] (5,2) circle (3pt);
-			\draw[dashed,color=myred] (0,4) node [left]{\( E(c'(C_2^*)) \)} -- (5,4);
+			\draw[dashed,color=myred] (0,4) node [left,scale=0.8]{\( E(c'(C_2^*)) \)} -- (5,4);
 			\draw[dashed] (5,4) -- (5,2);
 			\filldraw[fill=myred,draw=black] (5,4) circle (3pt);
-			\draw [dashed] (1.2,7) -- (1.2,0) node [below]{\( C_2^c - x^* \)};
+			\draw [dashed] (1.2,7) -- (1.2,0) node [below,scale=0.8]{\( C_2^c - x^* \)};
 			\filldraw[fill=myred,draw=black] (1.2,7) circle (3pt);
-			\draw [dashed] (8.8,1.1) -- (8.8,0) node [below]{\( C_2^c + x^* \)};
+			\draw [dashed] (8.8,1.1) -- (8.8,0) node [below,scale=0.8]{\( C_2^c + x^* \)};
 			\filldraw[fill=myred,draw=black] (8.8,1.1) circle (3pt);
 			\draw [dashed,color=myred] (1.2,7) -- (8.8,1.1);
-			\draw [dashed] (3.2,3.2) -- (3.2,0) node [below]{\( C_2^c - x \)};
+			\draw [dashed] (3.2,3.2) -- (3.2,-1.1) node [below,scale=0.8]{\( C_2^c - x \)};
 			\filldraw[black] (3.2,3.2) circle (3pt);
-			\draw [dashed] (6.7,1.45) -- (6.7,0) node [below]{\( C_2^c + x \)};
+			\draw [dashed] (6.7,1.45) -- (6.7,-1.1) node [below,scale=0.8]{\( C_2^c + x \)};
 			\filldraw[black] (6.7,1.45) circle (3pt);
 			\draw [dashed] (3.2,3.2) -- (6.7,1.45);
 		\end{tikzpicture}
-	\end{figure}
+		\caption[A mean-preserving spread]{A larger spread, from \( x \) to \( x^* \), raises expected marginal utility.}
+	\end{marginfigure}
 	\begin{itemize}
 		\item Since \( E(c'(C_2)) \) increases, \( P_b \) increases also:
 		\[
@@ -1645,15 +1652,16 @@ Based on the lectures by Dr James Graham
 		\]
 		\item Illustrate optimal choices graphically by plotting the left-hand-side and right-hand-side of the asset pricing equation
 	\end{itemize}
-	\begin{figure}[H]
-		\begin{tikzpicture}[scale=0.55]
-			\draw [thick, <->] (0,9) node[left]{LHS, RHS} -- (0,0) -- (9,0) node[below]{\(P_b\)};
-			\draw [thick] (0,0) -- (8,8) node [right] {\( P_b \)};
+	\begin{marginfigure}
+		\centering
+		\begin{tikzpicture}[scale=0.42]
+			\draw [thick, <->] (0,9) node[above right]{LHS, RHS} -- (0,0) -- (9,0) node[below]{\(P_b\)};
+			\draw [thick] (0,0) -- (8,8) node [right,scale=0.8] {LHS};
 			\draw [thick] (1,5.5) to [in=120,out=-5] (7,1);
-			\node at (8.5,2) {\( \beta \frac{E(u'(Y_2 + B))}{u'(\overline{Y} - P_b B)} \)};
+			\node [scale=0.8] at (8.2,1.3) {RHS};
 			\draw [dashed] (4.3,0) node [below]{\( P_b \)}  -- (4.3,6.45);
 			\draw [thick,color=myred] (1,7) to [in=130,out=-5] (8,4);
-			\node at (9.5,5) {\( \beta \frac{E(u'(\textcolor{myred}{Y_2^*} + B))}{u'(\overline{Y} - P_b B)} \)};
+			\node [scale=0.8,color=myred] at (9.4,4) {RHS\(^*\)};
 			\draw [dashed,color=myred] (5.85,0) node [below]{\( P_b^* \)} -- (5.85,5.825);
 			\filldraw[fill=myred,draw=black] (5.85,5.825) circle (3pt);
 			\filldraw[black] (4.3,6.45) circle (3pt);
@@ -1661,7 +1669,8 @@ Based on the lectures by Dr James Graham
 			\draw [->,color=myred] (4.1,4.65) -- (4.1,6.2);
 			\draw [->,color=myred] (4.4,6.7) -- (5.8,6.1);
 		\end{tikzpicture}
-	\end{figure}
+		\caption[Uncertainty and asset prices]{The two sides of the asset pricing equation. A rise in uncertainty from \( Y_2 \) to \( Y_2^* \) shifts the right-hand side up, and the price rises from \( P_b \) to \( P_b^* \).}
+	\end{marginfigure}
 	\begin{itemize}
 		\item An increase in uncertainty \emph{increases} the price of assets
 		\item This is intuitive:
@@ -3110,22 +3119,24 @@ Based on the lectures by Dr James Graham
 \subsection{Graphical Illustration: No Additional Borrowing Costs}
 	\begin{itemize}
 		\item First, let's suppose that \( R^m = R \), so there is no additional cost for borrowing
+	\begin{marginfigure}
+		\centering
+		\begin{tikzpicture}[xscale=0.4, yscale=0.42]
+			\draw [thick] (0,6) -- (8,0);
+			\draw [thick] (3.5,5) node [above right,scale=0.8]{\( U(C_1(\theta),C_2) \)} to [in=175,out=-85] (8.5,1);
+			\draw [dashed] (0,2.2) node [left] {\( C_2^* \)}-- (5.1,2.2) -- (5.1,0) node [below] {\( C_1^* \)};
+			\filldraw[black] (5.1,2.2) circle (3pt);
+			\draw [dashed] (0,3.95) -- (2.75,3.95) -- (2.75,0) node [below,scale=0.8]{\( Y_1 - P^h H \)};
+			\filldraw[black] (2.75,3.95) circle (3pt);
+			\filldraw[black] (0,6) circle (3pt) node [left,scale=0.8]{\( C_2^\text{max} \)};
+			\filldraw[black] (8,0) circle (3pt) node [below,scale=0.8]{\( C_1^\text{max} \)};
+			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (9.5,0) node [right]{\(C_1\)};
+		\end{tikzpicture}
+		\caption[No additional borrowing costs]{The optimal choice when \( R^m = R \), so that \( \tilde{R}(B) = R \) everywhere.}
+	\end{marginfigure}
 		\item Given the cost of housing \( P^h H \), the optimal consumption choices are \( c_1^*,c_2^* \)
 		\item Because \( C_1^* > Y_1 - {P^h H} \), the household is currently borrowing
 	\end{itemize}
-	\begin{figure*}[H]
-		\begin{tikzpicture}[scale=0.55]
-			\draw [thick] (0,6) -- (8,0);
-			\draw [thick] (3.5,5) to [in=175,out=-85] (8.5,1) node [right]{\( U(C_1(\theta),C_2) \)};
-			\draw [dashed] (0,2.2) node [left] {\( C_2^* \)}-- (5.1,2.2) -- (5.1,0) node [below] {\( C_1^* \)};
-			\filldraw[black] (5.1,2.2) circle (3pt);
-			\draw [dashed] (0,3.95) -- (2.75,3.95) -- (2.75,0) node [below]{\( Y_1 - P^h H \)};
-			\filldraw[black] (2.75,3.95) circle (3pt);
-			\filldraw[black] (0,6) circle (3pt) node [left]{\( C_2^\text{max} = R(Y_1 - P^h H) + Y_2 + (1-\delta)P^h H \)};
-			\filldraw[black] (8,0) circle (3pt) node [below right]{\( C_1^\text{max} = Y_1 - P^h H + \frac{Y_2 + (1-\delta) P^h H}{R} \)};
-			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (16,0) node [right]{\(C_1\)};
-		\end{tikzpicture}
-	\end{figure*}
 \subsection{Graphical Illustration: Costly Mortgage Borrowing}
 	\begin{itemize}
 		\item Now suppose \( R^m > R \), so that borrowing to finance housing is expensive
@@ -3134,23 +3145,25 @@ Based on the lectures by Dr James Graham
 		\item Consumption above \( C_1 = Y_1 - P^h H \) implies lower \( C_2 \) due to higher borrowing cost \( R^m \)
 		\item When borrowing, both \( C_1 \) and \( C_2 \) are lower as cost of borrowing is spread across time
 	\end{itemize}
-	\begin{figure*}[H]
-		\begin{tikzpicture}[scale=0.55]
+	\begin{marginfigure}
+		\centering
+		\begin{tikzpicture}[xscale=0.4, yscale=0.42]
 			\draw [thick,color=gray] (3.5,5) to [in=175,out=-85] (8.5,1);
-			\draw [thick,color=myred] (3.45,4.1) to [in=180,out=-90] (8.75,0.75) node [right]{\( U(C_1(\theta),C_2) \)};
+			\draw [thick,color=myred] (3.45,4.1) node [above right=11pt and 0pt,scale=0.8]{\( U(C_1(\theta),C_2) \)} to [in=180,out=-90] (8.75,0.75);
 			\draw [thick] (0,6) -- (2.75,3.95);
 			\draw [thick, dashed] (2.75,3.95) -- (8,0);
 			\draw [thick, dashed] (0,8) -- (2.75,3.95);
 			\draw [thick] (2.75,3.95) -- (6,0);
-			\draw [dashed] (2.75,3.95) -- (2.75,0) node [below left]{\( Y_1 - P^h H \)};
+			\draw [dashed] (2.75,3.95) -- (2.75,0) node [below left=0pt and -5pt,scale=0.8]{\( Y_1 - P^h H \)};
 			\filldraw[black] (2.75,3.95) circle (3pt);
 			\draw [dashed] (0,2.4) node [left,color=myred] {\( C_2^* \)}-- (4.05,2.4) -- (4.05,0) node [below,color=myred] {\( C_1^* \)};
 			\filldraw[black] (4.05,2.4) circle (3pt);
-			\filldraw[black] (0,6) circle (3pt) node [left]{\( C_2^\text{max} = R(Y_1 - P^h H) + Y_2 + (1-\delta)P^h H \)};
-			\filldraw[black] (6,0) circle (3pt) node [below right]{\( C_1^\text{max} = Y_1 - P^h H + \frac{Y_2 + (1-\delta) P^h H}{\textcolor{myred}{R^m}} \)};
-			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (16,0) node [right]{\(C_1\)};
+			\filldraw[black] (0,6) circle (3pt) node [left,scale=0.8]{\( C_2^\text{max} \)};
+			\filldraw[black] (6,0) circle (3pt) node [below,scale=0.8]{\( C_1^\text{max} \)};
+			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (9.5,0) node [right]{\(C_1\)};
 		\end{tikzpicture}
-	\end{figure*}
+		\caption[Costly mortgage borrowing]{Costly borrowing, \( R^m > R \), steepens the budget constraint to the right of \( Y_1 - P^h H \).}
+	\end{marginfigure}
 	\subsection{Graphical Illustration: An Increase in the Cost of Mortgage Borrowing}
 	\begin{itemize}
 		\item Finally, suppose that the mortgage interest rate \textcolor{myred}{increases} from \( R^m \) to \( \textcolor{myred}{R^{m'}} \)
@@ -3158,25 +3171,27 @@ Based on the lectures by Dr James Graham
 		\item More costly borrowing reduces resources available for consumption after repaying debt
 		\item Again, spread the cost of borrowing across time, so both \( C_1 \) and \( C_2 \) decrease
 	\end{itemize}
-	\begin{figure*}[H]
-		\begin{tikzpicture}[scale=0.55]
+	\begin{marginfigure}
+		\centering
+		\begin{tikzpicture}[xscale=0.4, yscale=0.42]
 			\draw [thick,color=gray] (3.5,5) to [in=175,out=-85] (8.5,1);
 			\draw [thick,color=gray] (3.45,4.1) to [in=180,out=-90] (8.75,0.75);
-			\draw [thick,color=myred] (3.35,3.6) to [in=180,out=-90] (9.05,0.45) node [right]{\( U(C_1(\theta),C_2) \)};
+			\draw [thick,color=myred] (3.35,3.6) node [above right=17pt and 0pt,scale=0.8]{\( U(C_1(\theta),C_2) \)} to [in=180,out=-90] (9.05,0.45);
 			\draw [thick] (0,6) -- (2.75,3.95);
 			\draw [thick, dashed] (2.75,3.95) -- (8,0);
 			\draw [thick, dashed] (0,8) -- (2.75,3.95) -- (6,0);
 			\draw [thick, dashed] (0,9) -- (2.75,3.95);
 			\draw [thick] (2.75,3.95) -- (5,0);
-			\draw [dashed] (2.75,3.95) -- (2.75,0) node [below left]{\( Y_1 - P^h H \)};
+			\draw [dashed] (2.75,3.95) -- (2.75,0) node [below left=0pt and -1pt,scale=0.8]{\( Y_1 - P^h H \)};
 			\filldraw[black] (2.75,3.95) circle (3pt);
 			\draw [dashed] (0,2.3) node [left,color=myred] {\( C_2^* \)}-- (3.7,2.3) -- (3.7,0) node [below,color=myred] {\( C_1^* \)};
 			\filldraw[black] (3.7,2.3) circle (3pt);
-			\filldraw[black] (0,6) circle (3pt) node [left]{\( C_2^\text{max} = R(Y_1 - P^h H) + Y_2 + (1-\delta)P^h H \)};
-			\filldraw[black] (5,0) circle (3pt) node [below right]{\( C_1^\text{max} = Y_1 - P^h H + \frac{Y_2 + (1-\delta) P^h H}{\textcolor{myred}{R^{m'}}} \)};
-			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (16,0) node [right]{\(C_1\)};
+			\filldraw[black] (0,6) circle (3pt) node [left,scale=0.8]{\( C_2^\text{max} \)};
+			\filldraw[black] (5,0) circle (3pt) node [below right,scale=0.8]{\( C_1^\text{max} \)};
+			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (9.5,0) node [right]{\(C_1\)};
 		\end{tikzpicture}
-	\end{figure*}
+		\caption[An increase in the cost of mortgage borrowing]{A rise from \( R^m \) to \( \textcolor{myred}{R^{m'}} \) rotates the budget constraint, which lowers \( C_1^\text{max} \), \( C_1^* \) and \( C_2^* \).}
+	\end{marginfigure}
 \subsection{Mortgage Finance Costs, Borrowing, and Consumption: Emperical Evidence}
 	\begin{itemize}
 		\item \textcolor{myblue}{How do borrowing and consumption respond to changes in mortgage interest rates?}
@@ -3231,6 +3246,21 @@ Based on the lectures by Dr James Graham
 		\[
 			C_2 + R\textcolor{myblue}{\overline{\theta}} P_1^h H = Y_2 + (1-\delta) P_2^h H
 		\]
+	\begin{marginfigure}
+		\centering
+		\begin{tikzpicture}[xscale=0.4, yscale=0.42]
+			\draw [thick,gray] (3.5,5) to [in=175,out=-85] (8.5,1);
+			\draw [thick,myblue] (3.05,4.5) node [above right=7pt and 0pt,scale=0.8]{\( U(C_1(\theta),C_2) \)} to [in=175,out=-85] (8.75,0.75);
+			\draw [thick] (0,6) -- (3.3,3.5);
+			\draw [thick,dashed] (3.3,3.5) -- (8,0);
+			\draw [dashed] (0,3.5) node [left,scale=0.8] {\( C_2^* \)}-- (3.3,3.5) -- (3.3,0) node [below] {\( \overline{\theta} \)};
+			\filldraw[black] (3.3,3.5) circle (3pt);
+			\filldraw[black] (0,6) circle (3pt) node [left,scale=0.8]{\( C_2^\text{max} \)};
+			\filldraw[black] (8,0) circle (3pt) node [below,scale=0.8]{\( \theta^\text{max} \)};
+			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (9.5,0) node [right]{\( \theta \)};
+		\end{tikzpicture}
+		\caption[The loan to value constraint]{The loan to value constraint binds at \( \overline{\theta} \), where \( C_2^* = Y_2 - R\overline{\theta}P_1^h H + (1-\delta)P_2^h H \).}
+	\end{marginfigure}
 		\item When the household borrows nothing, \( \textcolor{myblue}{\theta}=0 \) and maximum consumption is:
 		\[
 			C_2^\text{max} = Y_2 + (1-\delta)P_2^h H
@@ -3242,37 +3272,26 @@ Based on the lectures by Dr James Graham
 		\item Because of the LTV constraint \( (\theta\leq\overline{\theta}) \), the household is restricted in its borrowing
 		\item This yields a truncated budget constrain in (\( \theta-C_2 \))-space
 		\item Noteq: Higher \( \theta \) implies higher \( C_1 \), so the indifference curve is convex in (\( \theta-C_2 \))-space
-		\item When constrained, consume more in period 2 and less in period 1 than if unconstrained
-	\begin{figure*}[H]
-		\begin{tikzpicture}[scale=0.55]
-			\draw [thick,gray] (3.5,5) to [in=175,out=-85] (8.5,1);
-			\draw [thick,myblue] (3.05,4.5) to [in=175,out=-85] (8.75,0.75) node [right]{\( U(C_1(\theta),C_2) \)};
-			\draw [thick] (0,6) -- (3.3,3.5);
-			\draw [thick,dashed] (3.3,3.5) -- (8,0);
-			\draw [dashed] (0,3.5) node [left] {\( C_2^* = Y_2 - R\overline{\theta}P_1^h H + P_2^h H (1-\delta)\)}-- (3.3,3.5) -- (3.3,0) node [below] {\( \overline{\theta} \)};
-			\filldraw[black] (3.3,3.5) circle (3pt);
-			\filldraw[black] (0,6) circle (3pt) node [left]{\( C_2^\text{max} = Y_2 + P_2^h H(1-\delta)\)};
-			\filldraw[black] (8,0) circle (3pt) node [below]{\( \theta^\text{max} = \frac{Y_2+P_2^h H(1-\delta)}{RP_1^h H} \)};
-			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (16,0) node [right]{\( \theta \)};
-		\end{tikzpicture}
-	\end{figure*}
-		\item Now consider a fall in the period 2 house price: \( P_2^h \rightarrow \textcolor{myred}{P_2^{h'}} \)
-	\begin{figure*}[H]
-		\begin{tikzpicture}[scale=0.55]
+	\begin{marginfigure}
+		\centering
+		\begin{tikzpicture}[xscale=0.4, yscale=0.44]
 			\draw [thick,gray] (3.05,4.5) to [in=175,out=-85] (8.75,0.75);
-			\draw [thick,myred] (3,3.5) to [in=175,out=-85] (9,0.5) node [right]{\( U(C_1(\theta),C_2) \)};
-			\draw [thick] (0,6) node [left]{\( C_2^\text{max} = Y_2 + P_2^h H(1-\delta)\)} -- (3.3,3.5);
+			\draw [thick,myred] (3,3.5) node [above right=13pt and 0pt,scale=0.8]{\( U(C_1(\theta),C_2) \)} to [in=175,out=-85] (9,0.5);
+			\draw [thick] (0,6) node [left,scale=0.8]{\( C_2^\text{max} \)} -- (3.3,3.5);
 			\draw [thick,dashed] (3.3,3.5) -- (8,0);
 			\draw [thick] (0,5) -- (3.3,2.5);
 			\draw [thick,dashed] (3.3,2.5) -- (7,0);
-			\draw [dashed] (0,3.5) node [left] {\( C_2^* = Y_2 - R\overline{\theta}P_1^h H + P_2^h H (1-\delta)\)}-- (3.3,3.5) -- (3.3,0) node [below] {\( \overline{\theta} \)};
-			\draw [dashed] (0,2.5) node [left] {\( \textcolor{myred}{C_2^{**}} = Y_2 - R\overline{\theta}P_1^h H + \textcolor{myred}{P_2^{h'}} H (1-\delta)\)}-- (3.3,2.5);
+			\draw [dashed] (0,3.5) node [left,scale=0.8] {\( C_2^* \)}-- (3.3,3.5) -- (3.3,0) node [below] {\( \overline{\theta} \)};
+			\draw [dashed] (0,2.5) node [left,scale=0.8] {\( \textcolor{myred}{C_2^{**}} \)}-- (3.3,2.5);
 			\filldraw[black] (3.3,2.5) circle (3pt);
-			\filldraw[black] (0,5) circle (3pt) node [left]{\( \textcolor{myred}{C_2^\text{max}} = Y_2 + \textcolor{myred}{P_2^{h'}} H(1-\delta)\)};
-			\filldraw[black] (7,0) circle (3pt) node [below]{\( \theta^\text{max} = \frac{Y_2+\textcolor{myred}{P_2^{h''}} H(1-\delta)}{RP_1^h H} \)};
-			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (16,0) node [right]{\( \theta \)};
+			\filldraw[black] (0,5) circle (3pt) node [left,scale=0.8]{\( \textcolor{myred}{C_2^\text{max}} \)};
+			\filldraw[black] (7,0) circle (3pt) node [below,scale=0.8]{\( \textcolor{myred}{\theta^\text{max}} \)};
+			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (9.5,0) node [right]{\( \theta \)};
 		\end{tikzpicture}
-	\end{figure*}
+		\caption[A fall in the house price]{A fall in the house price from \( P_2^h \) to \( \textcolor{myred}{P_2^{h'}} \) lowers \( C_2^\text{max} \), \( \theta^\text{max} \) and \( C_2^* \).}
+	\end{marginfigure}
+		\item When constrained, consume more in period 2 and less in period 1 than if unconstrained
+		\item Now consider a fall in the period 2 house price: \( P_2^h \rightarrow \textcolor{myred}{P_2^{h'}} \)
 		\item What is the difference between \textcolor{myred}{constrained} vs. \textcolor{myblue}{unconstrained} households?
 		\item The optimal consumption choices for each type of household are:
 		\[
@@ -3574,46 +3593,46 @@ Based on the lectures by Dr James Graham
 		\item For \emph{net seller} of assets, consume more in both periods
 		\item Higher indifference curve \( \Leftrightarrow \) higher utility \( \Leftrightarrow \) higher welfare
 	\end{itemize}
-	\begin{figure}[H]
-		\sidecaption{Higher indifference curve of asset price movements\label{fig:11.1}}
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.8]
+		\begin{tikzpicture}[scale=0.4]
 			\draw [thick,color=myred] (3.5,5) to [in=175,out=-85] (8.5,1);
 			\draw [thick,color=gray] (3.5,4.1) to [in=180,out=-90] (8.75,0.75);
 			\draw [thick] (0,6) -- (8,0);
 			\draw [thick,color=gray] (0,7.5) -- (6,0);
-			\draw [dashed] (0,3.75) node[left,scale=0.8]{\( Y_2 + A_1D_2 \)} -- (3,3.75) -- (3,0) node[below]{\( Y_1 \)};
+			\draw [dashed] (0,3.75) node[left,scale=0.8]{\( Y_2 + A_1D_2 \)} -- (3,3.75) -- (3,0) node[below left=0pt and -6pt,scale=0.8]{\( Y_1 \)};
 			\filldraw[black] (3,3.75) circle (3pt);
-			\draw [dashed] (4.1,0) node[below,scale=0.8]{\( C_1^* \)} -- (4.1,2.4);
+			\draw [dashed] (4.1,0) node[below left=0pt and -6pt,scale=0.8]{\( C_1^* \)} -- (4.1,2.4);
 			\filldraw[black] (4.1,2.4) circle (3pt);
-			\draw [dashed,myred] (5.1,0) node[below,scale=0.8]{\( C_1^{**} \)} -- (5.1,2.2);
+			\draw [dashed,myred] (5.1,0) node[below right=0pt and -6pt,scale=0.8]{\( C_1^{**} \)} -- (5.1,2.2);
 			\filldraw[myred] (5.1,2.2) circle (3pt);
-			\node [scale=0.8,align=left] at (7,7){\( \uparrow P_1\Rightarrow\uparrow P_1(A_1-A_2)\),\\\(\Rightarrow\uparrow C_1,C_2 \Rightarrow \uparrow V \)};
+			\node [scale=0.7,align=left] at (6.3,7.3){\( \uparrow P_1\Rightarrow\uparrow P_1(A_1-A_2)\),\\\(\Rightarrow\uparrow C_1,C_2 \Rightarrow \uparrow V \)};
 			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (9,0) node [right]{\(C_1\)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption{Higher indifference curve of asset price movements.\label{fig:11.1}}
+	\end{marginfigure}
 	\begin{itemize}
 		\item Increase in \( P_1 \) tilts budget constraint out
 		\item Investment in net assets is more expensive
 		\item For \emph{net buyer} of assets, consume less in both periods
 		\item Lower indifference curve \( \Leftrightarrow \) lower utility \( \Leftrightarrow \) lower welfare
 	\end{itemize}
-	\begin{figure}[H]
-		\sidecaption{Lower indifference curve of asset price movements\label{fig:11.2}}
+	\begin{marginfigure}
 		\centering
-		\begin{tikzpicture}[scale=0.8]
+		\begin{tikzpicture}[scale=0.4]
 			\draw [thick,color=myred] (0.1,7.5) to [in=180,out=-90] (4.7,3.9);
 			\draw [thick,color=gray] (1,7.2) to [in=175,out=-85] (4.7,3.9);
 			\draw [thick] (0,6) -- (8,0);
 			\draw [thick,color=gray] (0,7.5)-- (6,0);
-			\draw [dashed] (0,3.75) node[left,scale=0.8]{\( Y_2 + A_1D_2 \)} -- (3,3.75) -- (3,0) node[below]{\( Y_1 \)};
+			\draw [dashed] (0,3.75) node[left,scale=0.8]{\( Y_2 + A_1D_2 \)} -- (3,3.75) -- (3,0) node[below right=0pt and -4pt,scale=0.8]{\( Y_1 \)};
 			\filldraw[black] (3,3.75) circle (3pt);
-			\draw [dashed,myred] (1.5,0) node[below,scale=0.8]{\( C_1^{**} \)} -- (1.5,4.9);
+			\draw [dashed,myred] (1.5,0) node[below left=0pt and -1pt,scale=0.8]{\( C_1^{**} \)} -- (1.5,4.9);
 			\filldraw[myred] (1.5,4.9) circle (3pt);
-			\draw [dashed] (1.7,0) node[below right,scale=0.8]{\( C_1^* \)} -- (1.7,5.4);
+			\draw [dashed] (1.7,0) node[below right=0pt and -1pt,scale=0.8]{\( C_1^* \)} -- (1.7,5.4);
 			\filldraw[black] (1.7,5.4) circle (3pt);
-			\node [scale=0.8, align=left] at (7,7){\( \uparrow P_1\Rightarrow\downarrow P_1(A_1-A_2)\),\\\(\Rightarrow\downarrow C_1,C_2 \Rightarrow \downarrow V \)};
+			\node [scale=0.7, align=left] at (6.3,7.3){\( \uparrow P_1\Rightarrow\downarrow P_1(A_1-A_2)\),\\\(\Rightarrow\downarrow C_1,C_2 \Rightarrow \downarrow V \)};
 			\draw [thick] (0,9) node[above]{\( C_2 \)} -- (0,0) -- (9,0) node [right]{\(C_1\)};
 		\end{tikzpicture}
-	\end{figure}
+		\caption{Lower indifference curve of asset price movements.\label{fig:11.2}}
+	\end{marginfigure}
 \end{document}
